@@ -6,7 +6,7 @@
 
 ## System architecture
 
-`TaskTailor` and `VisionNode` both subscribe to `/task_name`. `TaskTailor` is designed to save the task JSON that `VisionNode` reads from disk. The `/done` notification is separate. This archive has not been validated end to end.
+**How does a saved task reach the camera?** `TaskTailor` and `VisionNode` both listen to `/task_name`. The left path describes how the archive intends to save a task file. The right path loads that file and sends coordinates when the robot is ready. This snapshot has not been verified end to end.
 
 [![Task preparation and ROS 1 vision callbacks](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -16,21 +16,27 @@
 ```mermaid
 flowchart TB
     A(["/task_name · String · task selection"])
-    B["TaskTailor.py · path_callback · saved images"]
-    C["VisionNode.py · name_callback · load_json"]
+    B["TaskTailor.py · Read the saved demonstration images"]
+    C["VisionNode.py · Load the selected task from disk"]
     D["UOIS + Siamese · Segment and match objects"]
-    E["Camera handshake · /camera_pose → /camera_ready"]
+    E["Camera handshake · Request a pose and wait for readiness"]
     F[("Task JSON · pick · place")]
-    G["Vision.coord_pub() · Advance task step"]
+    G["Vision.coord_pub() · Find the next object coordinates"]
     H(["/done · Preparation signal"])
     I(["/vision · Object coordinates"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,F source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class B,C,D,E,G operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class H,I result
     A -->|"task name"| B
     A -->|"task name"| C
     B -->|"PNG"| D
-    C -->|"request"| E
+    C -->|"/camera_pose"| E
     D -.->|"planned file write"| F
-    E -->|"robot_callback"| G
-    F -.->|"completion"| H
+    E -->|"/camera_ready"| G
+    F -.->|"notify when saved"| H
     G -->|"coordinates"| I
 ```
 
