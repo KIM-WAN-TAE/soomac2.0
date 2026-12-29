@@ -8,21 +8,34 @@ The team tracked the detected block and the drop zone separately. In the timed c
 
 ## System architecture
 
-The block task separates mission decisions from service execution. The mission requests a pose, sends the arm command and listens for completion before the next step.
+The mission combines the block pose and drop point. The return path uses `/zeus/string/service_done`. The client translates a topic message into a service request and relays the result. Gripper commands use a separate topic.
 
-[![Picking and placing blocks](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS block selection and arm execution](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["zeus_main_control"] -->|/zeus/string/block_order| B["Block vision"]
-B -->|/zeus/array/block_pose| A
-A -->|/zeus/custom/client_command| C["zeus_client"]
-C -->|/zeus_exec| D["zeus_server"]
-C -->|/zeus/string/service_done| A
-A -->|/zeus/string/gripper_command| E["Gripper"]
+flowchart TB
+    A(["Block vision · /zeus/array/block_pose"])
+    B(["Drop zone · /zeus/array/drop_point"])
+    C(["Arm feedback · joint_state · xy_state"])
+    D["zeus_main_control · cal_base_to_cam · advance_step"]
+    E["Block request · /zeus/string/block_order"]
+    F(["Gripper · /zeus/string/gripper_command"])
+    G["zeus_client · ZeusMainCommand"]
+    H["zeus_server · /zeus_exec · ZeusExecutor"]
+    I(["/zeus/string/binary_command · String · motion command"])
+    A -->|"pose"| D
+    B -->|"target"| D
+    C -->|"state"| D
+    D -->|"order"| E
+    D -->|"command"| F
+    D -->|"/zeus/custom/client_command"| G
+    G -->|"service call"| H
+    H -->|"publish"| I
+    E -.->|" request"| A
+    G -.->|" service_done"| D
 ```
 
 </details>
