@@ -2,9 +2,15 @@
 
 # ZEUS · Tool retrieval and return
 
+## Code overview
+
 The robot must find a requested tool, hand it over and put it back. A return depends on the original pickup location, which must remain available after the tool has moved.
 
-<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/tool-mask.png" width="480" alt="ZEUS · Tool retrieval and return">
+**Team implementation** · This integrates my tool orientation estimates with the team’s return logic. The initial pickup selects a storage slot that survives subsequent observations.
+
+[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -62,6 +68,44 @@ flowchart TB
 | [Coordinator](src/zeus_controller/zeus_controller/zeus_control_main.py) | Intent, tool pose and robot state | Select a target and track arm and gripper acknowledgements independently. |
 | [Detector](src/zeus_vision/zeus_vision/tool_detect.py) | Requested tool and RGB-D | Return the estimate on `/zeus/array/tool_pos`. This namespace differs from the standalone vision branch. |
 | [Arm client](src/zeus_controller/zeus_controller/zeus_client.py) | Structured motion target | Call `/zeus_exec` and report the service result to the coordinator. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch project/zeus-tools --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12 · NumPy** · From the repository root
+
+```bash
+PYTHONPATH=src/zeus_controller/zeus_controller/ python3 - <<'PY'
+from dh_module import fk
+joint = dict(theta=0, d=0, a=2, alpha=0)
+print(fk([joint, joint])[:3, 3].tolist())
+PY
+```
+
+Two unrotated links of length two yield `[4.0, 0.0, 0.0]`. This synthetic chain does not validate the physical calibration.
+
+### Run the system
+
+Install the ROS 2 package dependencies first. With hardware drivers off, check the input using `ros2 topic info /zeus/array/tool_pos`. A complete cycle requires executor and gripper feedback.
+
+```bash
+colcon build --base-paths src --packages-up-to zeus_controller
+source install/setup.bash
+ros2 run zeus_controller main_controller
+```
+
+## Reference image
+
+<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/tool-mask.png" width="480" alt="ZEUS · Tool retrieval and return">
 
 ## What to inspect
 
