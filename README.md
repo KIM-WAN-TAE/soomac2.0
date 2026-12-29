@@ -2,13 +2,21 @@
 
 # SooMAC · ROS 1 작업 선택과 카메라 관측
 
-## 코드 개요
+## 언제 사용하나요?
 
-사용자가 선택한 작업과 카메라 준비 상태를 연결한 초기 팀 구현입니다. 작업 이름을 바꾸는 과정과 실제 영상이 도착하는 경로를 구분해 볼 수 있습니다.
+사진에 기록된 물체의 위치 변화로 집기와 놓기 순서를 만들려던 ROS 1 초기 구현입니다. 저장된 작업을 읽는 부분과 카메라의 준비 신호를 추적할 때 유용합니다.
 
-**팀 구현과 역할** · 팀의 초기 작업 정의 흐름을 보존한 브랜치입니다. 서비스 응답으로 받은 작업 상태와 카메라에서 실제로 들어오는 영상은 독립적으로 확인할 수 있습니다.
+> **예시** · 카메라 화면은 보이는데 작업이 시작되지 않으면 작업 이름으로 선택한 JSON 파일과 `/camera_ready` 수신 여부를 따로 확인합니다.
 
-[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [작업 정의](srv/DefineTask.srv) | 서비스 요청은 작업 이름을 받고 완료 여부를 돌려줍니다. |
+| [사진 비교](src/vision/TaskTailor.py#L92-L101) | 물체별로 잘라 낸 영상을 비교해 가장 많이 이동한 대상을 찾도록 설계했습니다. |
+| [순서 실행](src/vision/VisionNode.py#L158-L199) | 저장된 집기·놓기 순서와 로봇 준비 신호를 연결합니다. |
+
+**팀 구현과 역할** · 팀의 초기 실험입니다. `TaskTailor.py`의 빈 목록에 인덱스로 쓰는 부분과 반복 범위 계산은 수정이 필요합니다. 아래 예제는 서비스 정의만 확인합니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -50,13 +58,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Task selection](src/vision/TaskTailor.py) | Task name | Inspect task loading and the completion topic. |
 | [Vision](src/vision/VisionNode.py) | Camera status and task events | Publish RGB and depth separately from vision results. |
 | [Control](src/control/ControlNode.py) | Action information | Inspect `/action_req` and `/start` against the [message types](msg/). |
+
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+
+</details>
 
 ## 빠른 실행
 

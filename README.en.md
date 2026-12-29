@@ -2,13 +2,21 @@
 
 # SooMAC · ROS 1 task selection and camera observations
 
-## Code overview
+## When to use it
 
-This team snapshot connects task selection with camera readiness. It exposes both the task lifecycle and the raw image streams, so each can be inspected separately.
+This ROS 1 prototype explores how before-and-after images can describe a pick-and-place task. Use it to trace saved task loading and camera readiness.
 
-**Team implementation** · This team snapshot preserves the early task-selection workflow. Service completion and camera readiness can be checked independently.
+> **Example** · If images appear but the task stays idle, check the selected JSON file and the arrival of `/camera_ready` separately.
 
-[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Specify](srv/DefineTask.srv) | The service takes a task name and returns a completion flag. |
+| [Compare](src/vision/TaskTailor.py#L92-L101) | The prototype matches object crops across images to identify which object moved farthest. |
+| [Advance](src/vision/VisionNode.py#L158-L199) | The vision node uses the robot’s readiness signal to advance through saved pick-and-place steps. |
+
+**Team and scope** · This is a team prototype. Indexed writes to an empty list and the iteration range in `TaskTailor.py` require repair. The example below checks the service schema only.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -50,13 +58,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Task selection](src/vision/TaskTailor.py) | Task name | Inspect task loading and the completion topic. |
 | [Vision](src/vision/VisionNode.py) | Camera status and task events | Publish RGB and depth separately from vision results. |
 | [Control](src/control/ControlNode.py) | Action information | Inspect `/action_req` and `/start` against the [message types](msg/). |
+
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+
+</details>
 
 ## Quick start
 
