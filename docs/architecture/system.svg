@@ -1,77 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
-<title id="title">DongSoo pose requests and motor commands</title><desc id="desc">The coordinator transforms the camera observation into an arm target. The server publishes separate arm and wrist commands, then reports movement completion to the coordinator.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
+<title id="title">DongSoo pose requests and motor commands</title><desc id="desc">The coordinator converts the detected position into the robot’s frame. The client sends one pose request to the executor, which publishes separate arm and wrist targets. The dashed line signals when the next move can start.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M190 96 L190 132 Q190 144 202 144 L372 144 Q384 144 384 156 L384 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M384 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="190" cy="96" r="3.7" fill="#365573"/>
-<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="96" r="3.7" fill="#365573"/>
-<path d="M770 96 L770 132 Q770 144 758 144 L588 144 Q576 144 576 156 L576 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M576 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="770" cy="96" r="3.7" fill="#365573"/>
-<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="236" r="3.7" fill="#365573"/>
-<path d="M480 376 L480 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="376" r="3.7" fill="#365573"/>
-<path d="M432 516 L432 524 Q432 536 420 536 L277 536 Q265 536 265 548 L265 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="516" r="3.7" fill="#365573"/>
-<path d="M528 516 L528 524 Q528 536 540 536 L683 536 Q695 536 695 548 L695 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="516" r="3.7" fill="#365573"/>
-<path d="M708 480 L926 480 Q938 480 938 468 L938 212 Q938 200 926 200 L715 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M709 200 l11.0 -5.5 l0 11 Z" fill="#365573"/>
-<circle cx="708" cy="480" r="3.7" fill="#365573"/>
-<text x="190" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">XYZ · roll</text>
-<text x="519" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">matrix</text>
-<text x="770" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pulses</text>
-<text x="583" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/command/array/pose</text>
-<text x="571" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">dongsoo_executor</text>
-<text x="265" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">joint targets</text>
-<text x="695" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">wrist target</text>
-<text x="927" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(-90 927 340)"> /info/string/movement_done</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="64" y="24" width="252" height="72" rx="36"/>
+<g id="key">
+<rect x="224" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="280.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="345" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="413.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<rect x="490" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="553.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+<path d="M619 31 h27" stroke="#425c75" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M651 31 l-8 -5 v10 Z" fill="#425c75"/>
+<text x="699.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Feedback</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M190 152 L190 188 Q190 200 202 200 L372 200 Q384 200 384 212 L384 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M384 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="190" cy="152" r="3.7" fill="#425c75"/>
+<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
+<path d="M770 152 L770 188 Q770 200 758 200 L588 200 Q576 200 576 212 L576 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M576 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="770" cy="152" r="3.7" fill="#425c75"/>
+<path d="M480 292 L480 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="292" r="3.7" fill="#425c75"/>
+<path d="M480 432 L480 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="432" r="3.7" fill="#425c75"/>
+<path d="M432 572 L432 580 Q432 592 420 592 L277 592 Q265 592 265 604 L265 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="572" r="3.7" fill="#425c75"/>
+<path d="M528 572 L528 580 Q528 592 540 592 L683 592 Q695 592 695 604 L695 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="572" r="3.7" fill="#425c75"/>
+<path d="M708 536 L926 536 Q938 536 938 524 L938 268 Q938 256 926 256 L715 256" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M709 256 l11.0 -5.5 l0 11 Z" fill="#425c75"/>
+<circle cx="708" cy="536" r="3.7" fill="#425c75"/>
+<text x="190" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">XYZ · roll</text>
+<text x="519" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">matrix</text>
+<text x="770" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pulses</text>
+<text x="583" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/command/array/pose</text>
+<text x="571" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">dongsoo_executor</text>
+<text x="265" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">joint targets</text>
+<text x="695" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">wrist target</text>
+<text x="927" y="396" font-size="17" font-weight="700" fill="#425c75" transform="rotate(-90 927 396)">/info/string/movement_done</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="64" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="190" y="58" font-size="21" font-weight="700" fill="#132f4b">Tool detector</text>
-<text x="190" y="82" font-size="17.3" font-weight="400" fill="#284762">/info/array/target_obj_array</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="354" y="24" width="252" height="72" rx="36"/>
+<text x="190" y="114" font-size="21" font-weight="700" fill="#2b435e">Tool detector</text>
+<text x="190" y="138" font-size="17.3" font-weight="400" fill="#2b435e">/info/array/target_obj_array</text>
+<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="354" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Camera transform</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">/info/matrix/camera</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="644" y="24" width="252" height="72" rx="36"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Camera transform</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">/info/matrix/camera</text>
+<g id="node-C" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="644" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="770" y="58" font-size="21" font-weight="700" fill="#132f4b">Joint feedback</text>
-<text x="770" y="82" font-size="17.5" font-weight="400" fill="#284762">/motor/position</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="164" width="456" height="72" rx="9"/>
+<text x="770" y="114" font-size="21" font-weight="700" fill="#2b435e">Joint feedback</text>
+<text x="770" y="138" font-size="17.5" font-weight="400" fill="#2b435e">/motor/position</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="220" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">dongsoo_command_centor.py</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Transform point · choose next pose</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="304" width="456" height="72" rx="9"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">dongsoo_command_centor.py</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">Convert camera coordinates into a target pose</text>
+<g id="node-E" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="360" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">DongsooClient</text>
-<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">Queue pose and wrist goals</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="444" width="456" height="72" rx="9"/>
+<text x="480" y="394" font-size="21" font-weight="700" fill="#123f77">DongsooClient</text>
+<text x="480" y="418" font-size="17.5" font-weight="400" fill="#123f77">Queue the pose, wrist target and duration</text>
+<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="500" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">dongsoo_server.py</text>
-<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">IK · trajectory interpolation</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="584" width="352" height="72" rx="36"/>
+<text x="480" y="534" font-size="21" font-weight="700" fill="#123f77">dongsoo_server.py</text>
+<text x="480" y="558" font-size="17.5" font-weight="400" fill="#123f77">Solve joint angles and interpolate the motion</text>
+<g id="node-G" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="89" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="618" font-size="21" font-weight="700" fill="#132f4b">/motor/command_position</text>
-<text x="265" y="642" font-size="17.5" font-weight="400" fill="#284762">Int32MultiArray · arm</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="584" width="352" height="72" rx="36"/>
+<text x="265" y="674" font-size="21" font-weight="700" fill="#085949">/motor/command_position</text>
+<text x="265" y="698" font-size="17.5" font-weight="400" fill="#085949">Arm motor targets · Int32MultiArray</text>
+<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="519" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="618" font-size="20.3" font-weight="700" fill="#132f4b">/motor/command_dxl5_position</text>
-<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">Int32MultiArray · wrist</text>
+<text x="695" y="674" font-size="20.3" font-weight="700" fill="#085949">/motor/command_dxl5_position</text>
+<text x="695" y="698" font-size="17.5" font-weight="400" fill="#085949">Wrist target · Int32MultiArray</text>
 </g></svg>

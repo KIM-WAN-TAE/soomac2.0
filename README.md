@@ -6,7 +6,7 @@
 
 ## System architecture
 
-The coordinator transforms the camera observation into an arm target. The server publishes separate arm and wrist commands, then reports movement completion to the coordinator.
+**How does a camera target move the arm and wrist?** The coordinator converts the detected position into the robot’s frame. The client sends one pose request to the executor, which publishes separate arm and wrist targets. The dashed line signals when the next move can start.
 
 [![DongSoo pose requests and motor commands](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -18,11 +18,17 @@ flowchart TB
     A(["Tool detector · /info/array/target_obj_array"])
     B(["Camera transform · /info/matrix/camera"])
     C(["Joint feedback · /motor/position"])
-    D["dongsoo_command_centor.py · Transform point · choose next pose"]
-    E["DongsooClient · Queue pose and wrist goals"]
-    F["dongsoo_server.py · IK · trajectory interpolation"]
-    G(["/motor/command_position · Int32MultiArray · arm"])
-    H(["/motor/command_dxl5_position · Int32MultiArray · wrist"])
+    D["dongsoo_command_centor.py · Convert camera coordinates into a target pose"]
+    E["DongsooClient · Queue the pose, wrist target and duration"]
+    F["dongsoo_server.py · Solve joint angles and interpolate the motion"]
+    G(["/motor/command_position · Arm motor targets · Int32MultiArray"])
+    H(["/motor/command_dxl5_position · Wrist target · Int32MultiArray"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,E,F operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class G,H result
     A -->|"XYZ · roll"| D
     B -->|"matrix"| D
     C -->|"pulses"| D
@@ -30,7 +36,7 @@ flowchart TB
     E -->|"dongsoo_executor"| F
     F -->|"joint targets"| G
     F -->|"wrist target"| H
-    F -.->|" /info/string/movement_done"| D
+    F -.->|"/info/string/movement_done"| D
 ```
 
 </details>
