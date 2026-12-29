@@ -6,24 +6,41 @@ The team integrated tool selection, camera transforms and arm control. This bran
 
 ## System architecture
 
-The command coordinator joins language intent, a camera transform and tool observations. Hardware completion arrives on independent arm and gripper channels.
+The coordinator combines the tool pose with the camera transform. It tracks arm and gripper completion independently before publishing `/task/done`.
 
-[![Tool delivery with DongSoo](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![DongSoo tool request and acknowledgements](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["/aiot/string/llm_cmd"] --> B["Command coordinator"]
-C["/aiot/matrix/camera"] --> B
-B -->|/aiot/string/tool_info| D["Tool detector"]
-D -->|/aiot/array/tool_pose| B
-B -->|/aiot/custom/command| E["DongSoo client"]
-E --> F["dongsoo_executor"]
-E -->|/aiot/string/client_done| B
-B --> G["Gripper"]
-G -->|/aiot/string/gripper_done| B
+flowchart TB
+    A(["Language command · /aiot/string/llm_cmd"])
+    B(["Camera transform · /aiot/matrix/camera"])
+    C(["Motor feedback · present_motor_pulse"])
+    D["dongsoo_command_centor.py · llm_callback · cam_coor_callback"]
+    E["tool_detect.py · /aiot/string/tool_info"]
+    F["dongsoo_client_node · /aiot/custom/command"]
+    G["Gripper · /aiot/string/gripper_command"]
+    H["cam_callback · /aiot/array/tool_pose"]
+    I["dongsoo_server_node · dongsoo_executor"]
+    J["Gripper callback · /aiot/string/gripper_done"]
+    K{"Coordinator · loop() · /aiot/string/client_done"}
+    L(["/task/done · String · task complete"])
+    A -->|"JSON"| D
+    B -->|"matrix"| D
+    C -->|"state"| D
+    D -->|"tool request"| E
+    D -->|"arm request"| F
+    D -->|"gripper request"| G
+    E -->|"RGB-D pose"| H
+    F -->|"DongSooExecutor"| I
+    G -->|"completion"| J
+    H -->|"target pose"| K
+    I -->|"result via client"| K
+    J -->|"gripper state"| K
+    K -->|"finished"| L
+    K -.->|" dispatch next step"| D
 ```
 
 </details>
