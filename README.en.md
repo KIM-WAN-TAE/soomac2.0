@@ -6,21 +6,31 @@ This early ROS 2 experiment separates the conversion of camera observations into
 
 ## System architecture
 
-The task layer requests an end-effector pose. A service boundary isolates motor commands and movement feedback from the camera and task code.
+The coordinator transforms the camera observation into an arm target. The server publishes separate arm and wrist commands, then reports movement completion to the coordinator.
 
-[![Pose requests and motor execution](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![DongSoo pose requests and motor commands](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Object coordinates and camera matrix"] --> B["Command coordinator"]
-B -->|/command/array/pose| C["DongSoo client"]
-C -->|dongsoo_executor| D["DongSoo server"]
-D --> E["/motor/command_position"]
-D --> F["/motor/command_dxl5_position"]
-D -->|/info/string/movement_done| B
+flowchart TB
+    A(["Tool detector · /info/array/target_obj_array"])
+    B(["Camera transform · /info/matrix/camera"])
+    C(["Joint feedback · /motor/position"])
+    D["dongsoo_command_centor.py · Transform point · choose next pose"]
+    E["DongsooClient · Queue pose and wrist goals"]
+    F["dongsoo_server.py · IK · trajectory interpolation"]
+    G(["/motor/command_position · Int32MultiArray · arm"])
+    H(["/motor/command_dxl5_position · Int32MultiArray · wrist"])
+    A -->|"XYZ · roll"| D
+    B -->|"matrix"| D
+    C -->|"pulses"| D
+    D -->|"/command/array/pose"| E
+    E -->|"dongsoo_executor"| F
+    F -->|"joint targets"| G
+    F -->|"wrist target"| H
+    F -.->|" /info/string/movement_done"| D
 ```
 
 </details>
