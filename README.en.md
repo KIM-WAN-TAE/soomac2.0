@@ -33,7 +33,7 @@ This is my fork of the [Dongguk University SooMAC team project](https://github.c
 
 This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects above use different message interfaces.
 
-`VisionNode` requests a camera pose. `ControlNode` signals readiness, then the vision callback advances a step and publishes coordinates. RGB and depth also stream independently.
+**When does the camera send the next target?** `VisionNode` requests a camera pose. When `ControlNode` responds on `/camera_ready`, vision advances one step and publishes the object coordinates. Color and depth images continue to stream independently.
 
 [![SooMAC ROS 1 camera and motion handshake](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -45,24 +45,30 @@ flowchart TB
     A(["/task_name · String · load task JSON"])
     B(["RealSense · Color + depth"])
     C(["/task_complete · Bool · reset"])
-    D["VisionNode.py · Info · Vision · image_pub()"]
-    E["Camera request · /camera_pose · Bool"]
+    D["VisionNode.py · Load the task and publish camera frames"]
+    E["Request camera pose · /camera_pose · Bool"]
     F["Object coordinates · /vision"]
     G(["Image topics · /rgb_frame · /depth_frame"])
-    H["ControlNode.py · camera_pose() · vision() · state_done()"]
-    J(["/action_req · action_info"])
-    K(["/start · action_info"])
+    H["ControlNode.py · Move to the camera pose and handle targets"]
+    J(["/action_req · Request a motion · action_info"])
+    K(["/start · Start a motion · action_info"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,E,F,H operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class G,J,K result
     A -->|"name_callback"| D
     B -->|"RGB-D"| D
     C -->|"task_callback"| D
     D -->|"request"| E
     D -->|"coord_pub()"| F
     D -->|"image_pub()"| G
-    E -->|"Bool"| H
-    F -->|"coordinates"| H
+    E -->|"pose request"| H
+    F -->|"target coordinates"| H
     H -->|"action_pub()"| J
     H -->|"mode_start()"| K
-    H -.->|" /camera_ready · Bool"| D
+    H -.->|"/camera_ready · ready for next step"| D
 ```
 
 </details>

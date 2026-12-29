@@ -1,99 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
-<title id="title">SooMAC ROS 1 camera and motion handshake</title><desc id="desc">VisionNode requests a camera pose. ControlNode signals readiness, then the vision callback advances a step and publishes coordinates. RGB and depth also stream independently.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
+<title id="title">SooMAC ROS 1 camera and motion handshake</title><desc id="desc">VisionNode requests a camera pose. When ControlNode responds on /camera_ready, vision advances one step and publishes the object coordinates. Color and depth images continue to stream independently.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M190 96 L190 132 Q190 144 202 144 L372 144 Q384 144 384 156 L384 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M384 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="190" cy="96" r="3.7" fill="#365573"/>
-<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="96" r="3.7" fill="#365573"/>
-<path d="M770 96 L770 132 Q770 144 758 144 L588 144 Q576 144 576 156 L576 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M576 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="770" cy="96" r="3.7" fill="#365573"/>
-<path d="M384 236 L384 244 Q384 256 372 256 L202 256 Q190 256 190 268 L190 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M190 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="384" cy="236" r="3.7" fill="#365573"/>
-<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="236" r="3.7" fill="#365573"/>
-<path d="M576 236 L576 244 Q576 256 588 256 L758 256 Q770 256 770 268 L770 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="576" cy="236" r="3.7" fill="#365573"/>
-<path d="M190 376 L190 412 Q190 424 202 424 L420 424 Q432 424 432 436 L432 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="190" cy="376" r="3.7" fill="#365573"/>
-<path d="M480 376 L480 412 Q480 424 492 424 L516 424 Q528 424 528 436 L528 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="376" r="3.7" fill="#365573"/>
-<path d="M432 516 L432 524 Q432 536 420 536 L277 536 Q265 536 265 548 L265 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="516" r="3.7" fill="#365573"/>
-<path d="M528 516 L528 524 Q528 536 540 536 L683 536 Q695 536 695 548 L695 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="516" r="3.7" fill="#365573"/>
-<path d="M252 480 L34 480 Q22 480 22 468 L22 212 Q22 200 34 200 L245 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M251 200 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
-<circle cx="252" cy="480" r="3.7" fill="#365573"/>
-<text x="190" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">name_callback</text>
-<text x="521" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">RGB-D</text>
-<text x="770" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">task_callback</text>
-<text x="190" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">request</text>
-<text x="544" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">coord_pub()</text>
-<text x="770" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">image_pub()</text>
-<text x="190" y="402" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Bool</text>
-<text x="480" y="402" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">coordinates</text>
-<text x="265" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">action_pub()</text>
-<text x="695" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">mode_start()</text>
-<text x="33" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 340)"> /camera_ready · Bool</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="64" y="24" width="252" height="72" rx="36"/>
+<g id="key">
+<rect x="224" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="280.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="345" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="413.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<rect x="490" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="553.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+<path d="M619 31 h27" stroke="#425c75" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M651 31 l-8 -5 v10 Z" fill="#425c75"/>
+<text x="699.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Feedback</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M190 152 L190 188 Q190 200 202 200 L372 200 Q384 200 384 212 L384 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M384 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="190" cy="152" r="3.7" fill="#425c75"/>
+<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
+<path d="M770 152 L770 188 Q770 200 758 200 L588 200 Q576 200 576 212 L576 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M576 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="770" cy="152" r="3.7" fill="#425c75"/>
+<path d="M384 292 L384 300 Q384 312 372 312 L202 312 Q190 312 190 324 L190 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="384" cy="292" r="3.7" fill="#425c75"/>
+<path d="M480 292 L480 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="292" r="3.7" fill="#425c75"/>
+<path d="M576 292 L576 300 Q576 312 588 312 L758 312 Q770 312 770 324 L770 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="576" cy="292" r="3.7" fill="#425c75"/>
+<path d="M190 432 L190 468 Q190 480 202 480 L420 480 Q432 480 432 492 L432 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="190" cy="432" r="3.7" fill="#425c75"/>
+<path d="M480 432 L480 468 Q480 480 492 480 L516 480 Q528 480 528 492 L528 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="432" r="3.7" fill="#425c75"/>
+<path d="M432 572 L432 580 Q432 592 420 592 L277 592 Q265 592 265 604 L265 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="572" r="3.7" fill="#425c75"/>
+<path d="M528 572 L528 580 Q528 592 540 592 L683 592 Q695 592 695 604 L695 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="572" r="3.7" fill="#425c75"/>
+<path d="M252 536 L34 536 Q22 536 22 524 L22 268 Q22 256 34 256 L245 256" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M251 256 l-11.0 5.5 l0 -11 Z" fill="#425c75"/>
+<circle cx="252" cy="536" r="3.7" fill="#425c75"/>
+<text x="190" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">name_callback</text>
+<text x="521" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">RGB-D</text>
+<text x="770" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">task_callback</text>
+<text x="190" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">request</text>
+<text x="544" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">coord_pub()</text>
+<text x="770" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">image_pub()</text>
+<text x="190" y="458" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pose request</text>
+<text x="480" y="458" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">target coordinates</text>
+<text x="265" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">action_pub()</text>
+<text x="695" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">mode_start()</text>
+<text x="33" y="396" font-size="15.6" font-weight="700" fill="#425c75" transform="rotate(90 33 396)">/camera_ready · ready for next step</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="64" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="190" y="58" font-size="21" font-weight="700" fill="#132f4b">/task_name</text>
-<text x="190" y="82" font-size="17.5" font-weight="400" fill="#284762">String · load task JSON</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="354" y="24" width="252" height="72" rx="36"/>
+<text x="190" y="114" font-size="21" font-weight="700" fill="#2b435e">/task_name</text>
+<text x="190" y="138" font-size="17.5" font-weight="400" fill="#2b435e">String · load task JSON</text>
+<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="354" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">RealSense</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">Color + depth</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="644" y="24" width="252" height="72" rx="36"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">RealSense</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Color + depth</text>
+<g id="node-C" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="644" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="770" y="58" font-size="21" font-weight="700" fill="#132f4b">/task_complete</text>
-<text x="770" y="82" font-size="17.5" font-weight="400" fill="#284762">Bool · reset</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="164" width="456" height="72" rx="9"/>
+<text x="770" y="114" font-size="21" font-weight="700" fill="#2b435e">/task_complete</text>
+<text x="770" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Bool · reset</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="220" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">VisionNode.py</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Info · Vision · image_pub()</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="56" y="304" width="268" height="72" rx="9"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">VisionNode.py</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">Load the task and publish camera frames</text>
+<g id="node-E" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="56" y="360" width="268" height="72" rx="9"/>
 </g>
-<text x="190" y="338" font-size="21" font-weight="700" fill="#132f4b">Camera request</text>
-<text x="190" y="362" font-size="17.5" font-weight="400" fill="#284762">/camera_pose · Bool</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="346" y="304" width="268" height="72" rx="9"/>
+<text x="190" y="394" font-size="21" font-weight="700" fill="#123f77">Request camera pose</text>
+<text x="190" y="418" font-size="17.5" font-weight="400" fill="#123f77">/camera_pose · Bool</text>
+<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="346" y="360" width="268" height="72" rx="9"/>
 </g>
-<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">Object coordinates</text>
-<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">/vision</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="644" y="304" width="252" height="72" rx="36"/>
+<text x="480" y="394" font-size="21" font-weight="700" fill="#123f77">Object coordinates</text>
+<text x="480" y="418" font-size="17.5" font-weight="400" fill="#123f77">/vision</text>
+<g id="node-G" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="644" y="360" width="252" height="72" rx="36"/>
 </g>
-<text x="770" y="338" font-size="21" font-weight="700" fill="#132f4b">Image topics</text>
-<text x="770" y="362" font-size="17.5" font-weight="400" fill="#284762">/rgb_frame · /depth_frame</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="444" width="456" height="72" rx="9"/>
+<text x="770" y="394" font-size="21" font-weight="700" fill="#085949">Image topics</text>
+<text x="770" y="418" font-size="17.5" font-weight="400" fill="#085949">/rgb_frame · /depth_frame</text>
+<g id="node-H" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="500" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">ControlNode.py</text>
-<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">camera_pose() · vision() · state_done()</text>
-<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="584" width="352" height="72" rx="36"/>
+<text x="480" y="534" font-size="21" font-weight="700" fill="#123f77">ControlNode.py</text>
+<text x="480" y="558" font-size="17.5" font-weight="400" fill="#123f77">Move to the camera pose and handle targets</text>
+<g id="node-J" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="89" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="618" font-size="21" font-weight="700" fill="#132f4b">/action_req</text>
-<text x="265" y="642" font-size="17.5" font-weight="400" fill="#284762">action_info</text>
-<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="584" width="352" height="72" rx="36"/>
+<text x="265" y="674" font-size="21" font-weight="700" fill="#085949">/action_req</text>
+<text x="265" y="698" font-size="17.5" font-weight="400" fill="#085949">Request a motion · action_info</text>
+<g id="node-K" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="519" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="618" font-size="21" font-weight="700" fill="#132f4b">/start</text>
-<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">action_info</text>
+<text x="695" y="674" font-size="21" font-weight="700" fill="#085949">/start</text>
+<text x="695" y="698" font-size="17.5" font-weight="400" fill="#085949">Start a motion · action_info</text>
 </g></svg>
