@@ -6,21 +6,32 @@ This team snapshot connects task selection with camera readiness. It exposes bot
 
 ## System architecture
 
-This ROS 1 snapshot preserves the task and camera interfaces from the original team workspace. Inspect the topics before using newer ROS 2 examples.
+`TaskTailor` and `VisionNode` both subscribe to `/task_name`. `TaskTailor` is designed to save the task JSON that `VisionNode` reads from disk. The `/done` notification is separate. This archive has not been validated end to end.
 
-[![Task selection and camera readiness](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Task preparation and ROS 1 vision callbacks](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["/task_name"] --> B["TaskTailor"]
-A --> C["VisionNode"]
-D["/camera_ready and /task_complete"] --> C
-C --> E["/rgb_frame and /depth_frame"]
-C --> F["/vision"]
-B --> G["/done"]
+flowchart TB
+    A(["/task_name · String · task selection"])
+    B["TaskTailor.py · path_callback · saved images"]
+    C["VisionNode.py · name_callback · load_json"]
+    D["UOIS + Siamese · Segment and match objects"]
+    E["Camera handshake · /camera_pose → /camera_ready"]
+    F[("Task JSON · pick · place")]
+    G["Vision.coord_pub() · Advance task step"]
+    H(["/done · Preparation signal"])
+    I(["/vision · Object coordinates"])
+    A -->|"task name"| B
+    A -->|"task name"| C
+    B -->|"PNG"| D
+    C -->|"request"| E
+    D -.->|"planned file write"| F
+    E -->|"robot_callback"| G
+    F -.->|"completion"| H
+    G -->|"coordinates"| I
 ```
 
 </details>
