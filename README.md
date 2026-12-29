@@ -8,24 +8,37 @@
 
 ## System architecture
 
-Block and tool detection are separate ROS 2 paths. Their outputs use different representations. Verify frame conventions and topic mappings before connecting a controller.
+The block path recovers a surface frame. The tool path estimates a 3D center and roll. The two ROS 2 nodes subscribe to different request topics.
 
-[![Two grasp frames from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Block frames and tool orientation from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Aligned RGB and depth"] --> B["Instance mask"]
-B --> C["Block top-face points"]
-C --> D["Outlier rejection and plane fit"]
-D --> E["PCA axes and camera reference"]
-E --> F["Block pose matrix"]
-B --> G["Tool mask and oriented box"]
-G --> H["Compare end bands"]
-H --> I["Handle direction and depth"]
-I --> J["Tool position and roll"]
+flowchart TB
+    A(["Block request · /zeus/string/block_order"])
+    B(["Tool request · /info/string/obj_name"])
+    C["block_detect_node.py · Aligned RGB-D · block mask"]
+    D["tool_detect.py · Aligned RGB-D · tool mask"]
+    E["Surface points · Deproject · remove outliers"]
+    F["Oriented box · Convex hull · major axis"]
+    G["Plane + PCA · RANSAC · camera X reference"]
+    H["choose_handle_tip · Compare both end bands"]
+    I["Block frame · Origin · orthogonal axes"]
+    J["Tool center · Median depth · roll"]
+    K(["/zeus/array/block_pose · /zeus/xyzrpy/block_pose"])
+    L(["/info/array/target_obj_array · x, y, z (m) · roll (°)"])
+    A -->|"block order"| C
+    B -->|"tool name"| D
+    C -->|"depth + intrinsics"| E
+    D -->|"mask"| F
+    E -->|"3D points"| G
+    F -->|"end bands"| H
+    G -->|"normal + major axis"| I
+    H -->|"handle → tip"| J
+    I -->|"matrix · XYZRPY"| K
+    J -->|"Float32MultiArray"| L
 ```
 
 </details>
@@ -40,18 +53,31 @@ I --> J["Tool position and roll"]
 
 ### Tool orientation
 
-[![Finding the handle of a tool](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+A box provides an unsigned axis. The two end regions identify the handle and tip. Depth supplies the 3D center independently of the direction score.
+
+[![Disambiguating the tool axis](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Convex hull of tool mask"] --> B["Oriented box and major axis"]
-B --> C["Sample bands near both ends"]
-C --> D["Compare width, thickness and taper"]
-D --> E["Choose handle and tip"]
-E --> F["Combine direction with depth"]
+flowchart TB
+    A(["Tool instance mask · Convex hull · oriented rectangle"])
+    B["Major-axis projection · Form bands at opposite ends"]
+    C["Head band · Width · radius · taper"]
+    D["Tail band · Width · radius · taper"]
+    E{"choose_handle_tip · Width first · combine scores for close widths"}
+    F["Directed axis · Handle → tip · smooth roll"]
+    G(["Aligned depth · Median depth · intrinsics"])
+    H(["/info/array/target_obj_array · 3D midpoint (m) · roll (°)"])
+    A -->|"mask points"| B
+    B -->|"end A"| C
+    B -->|"end B"| D
+    C -->|"shape A"| E
+    D -->|"shape B"| E
+    E -->|"handle · tip"| F
+    F -->|"midpoint · roll"| H
+    G -->|"deprojection"| H
 ```
 
 </details>
