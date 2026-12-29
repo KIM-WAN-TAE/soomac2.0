@@ -2,9 +2,15 @@
 
 # ZEUS · Grasp poses for blocks and tools
 
-I developed the perception logic for defining a grasp frame. Blocks use the top plane and its major axis. Tools use the shape difference between their ends. Tool pose estimation succeeded in 18 of 20 trials.
+## Code overview
 
-<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/block-axes.png" width="680" alt="ZEUS · Grasp poses for blocks and tools">
+These ROS 2 nodes convert RealSense color and depth frames into a block pose or a tool midpoint and roll angle. Tool pose estimation succeeded in 18 of 20 trials.
+
+**Contribution** · I required at least 50 plane inliers for blocks and used end width, radius and pointedness to identify tool handles. The two ROS nodes expose different pose formats.
+
+[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -95,6 +101,48 @@ flowchart TB
 ```
 
 </details>
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch project/zeus-vision --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import ast
+for path in ('block_detect_node.py', 'tool_detect.py'):
+    tree = ast.parse((Path('src/vision_node/vision_node') / path).read_text())
+    for call in ast.walk(tree):
+        if isinstance(call, ast.Call) and getattr(call.func, 'attr', '') in ('create_subscription', 'create_publisher'):
+            print(path, call.func.attr, ast.unparse(call.args[1]))
+PY
+```
+
+Inspect the topic declarations without a camera. Look for `/zeus/array/block_pose` and `/info/array/target_obj_array`.
+
+### Run the system
+
+Install the ROS 2 package dependencies first. Install RealSense bindings, Open3D and Ultralytics, then set each `WEIGHTS` path. For tools use `ros2 run vision_node vision_node` separately.
+
+```bash
+colcon build --base-paths src --packages-up-to vision_node
+source install/setup.bash
+ros2 run vision_node block_detect_node
+```
+
+## Reference image
+
+<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/block-axes.png" width="680" alt="ZEUS · Grasp poses for blocks and tools">
 
 ## What to inspect
 

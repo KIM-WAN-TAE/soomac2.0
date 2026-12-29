@@ -2,9 +2,15 @@
 
 # ZEUS · 블록과 공구의 파지 자세 추정
 
-제가 맡은 비전 과제는 서로 다른 물체에 맞춰 그리퍼 기준점을 정하는 일이었습니다. 블록은 윗면의 평면과 장축을, 공구는 양 끝의 폭과 두께 차이를 이용했습니다. 공구 자세 추정은 20회 중 18회 성공했습니다.
+## 코드 개요
 
-<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/block-axes.png" width="680" alt="ZEUS · Grasp poses for blocks and tools">
+RealSense로 촬영한 색상·깊이 영상에서 블록의 3차원 자세 또는 공구의 중심과 회전각을 계산해 ROS 2로 발행합니다. 공구 자세 추정은 20회 중 18회 성공했습니다.
+
+**주요 기여** · 블록은 평면 지지점 50개와 장축 방향을 검사하고, 공구는 양 끝의 폭·반경·뾰족함을 비교해 손잡이 방향을 정했습니다. 두 노드의 출력 형식과 좌표 기준이 다릅니다.
+
+[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -95,6 +101,48 @@ flowchart TB
 ```
 
 </details>
+
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch project/zeus-vision --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import ast
+for path in ('block_detect_node.py', 'tool_detect.py'):
+    tree = ast.parse((Path('src/vision_node/vision_node') / path).read_text())
+    for call in ast.walk(tree):
+        if isinstance(call, ast.Call) and getattr(call.func, 'attr', '') in ('create_subscription', 'create_publisher'):
+            print(path, call.func.attr, ast.unparse(call.args[1]))
+PY
+```
+
+카메라 없이 구독·발행 토픽을 출력합니다. 블록은 `/zeus/array/block_pose`, 공구는 `/info/array/target_obj_array`를 확인하세요.
+
+### 실제 구동 조건과 순서
+
+먼저 ROS 2 패키지 의존성을 설치합니다. RealSense, Open3D, Ultralytics와 각 노드의 `WEIGHTS` 경로를 준비합니다. 공구 모드는 `ros2 run vision_node vision_node`로 별도 실행합니다.
+
+```bash
+colcon build --base-paths src --packages-up-to vision_node
+source install/setup.bash
+ros2 run vision_node block_detect_node
+```
+
+## 실험 화면
+
+<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/block-axes.png" width="680" alt="ZEUS · Grasp poses for blocks and tools">
 
 ## 코드에서 확인할 지점
 
