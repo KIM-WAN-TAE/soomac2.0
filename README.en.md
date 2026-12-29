@@ -2,13 +2,21 @@
 
 # ZEUS · Early arm control integration
 
-## Code overview
+## When to use it
 
-This prototype lets the client coordinate block requests and arm feedback. Compare it with the block challenge branch to see which decisions moved into the mission coordinator.
+Trace a ZEUS block pickup from detection to arm motion and gripper closure. Use this branch to isolate whether the arm or the gripper has stalled.
 
-**Team implementation** · The early team client combines perception requests and execution. Separate block and drop targets make it possible to distinguish pickup errors from placement errors.
+> **Example** · A successful motion service call does not confirm that the fingers closed. The gripper command and angle topics need their own checks.
 
-[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Select](src/zeus_controller/zeus_controller/zeus_client.py#L608-L646) | Read block and destination coordinates independently. |
+| [Move](src/zeus_controller/zeus_controller/zeus_server.py#L90-L169) | Send six position and orientation values through `/zeus_exec`. |
+| [Grip](src/zeus_controller/zeus_controller/zeus_client.py#L578-L606) | Publish gripper commands and target angles independently of arm execution. |
+
+**Team and scope** · This team prototype coordinates perception and execution in the client. The later block mission moves sequencing into a separate controller.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -49,13 +57,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | `/zeus/array/block_pose` and `/zeus/array/drop_point` | Track perception and arm state while dispatching the task. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | ZeusExecutor request | Use joint and Cartesian feedback when handling motion commands. |
 | [Vision](src/zeus_vision/zeus_vision/) | Camera data | Compare the available block detection variants before choosing an entry point. |
+
+[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+
+</details>
 
 ## Quick start
 

@@ -2,13 +2,21 @@
 
 # ZEUS · 초기 제어기와 서비스 연동
 
-## 코드 개요
+## 언제 사용하나요?
 
-초기 구현에서는 클라이언트가 블록 인식 요청과 팔의 상태를 함께 관리했습니다. 공통 미션 브랜치와 비교하면 과제 순서와 하드웨어 명령이 어떻게 분리됐는지 볼 수 있습니다.
+ZEUS 로봇이 블록을 본 뒤 목표 위치까지 팔을 옮기고 손가락을 닫는 과정을 추적합니다. 팔 이동과 그리퍼 동작 중 어느 쪽에서 멈췄는지 구분할 때 유용합니다.
 
-**팀 구현과 역할** · 초기 팀 클라이언트는 인식 요청과 실행 요청을 함께 다룹니다. 블록 위치와 낙하 지점을 따로 추적해 두 단계의 오류를 구분할 수 있습니다.
+> **예시** · 팔 이동 서비스가 성공해도 손가락이 닫혔다는 뜻은 아닙니다. 그리퍼 명령과 각도 토픽은 따로 확인해야 합니다.
 
-[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [대상 선택](src/zeus_controller/zeus_controller/zeus_client.py#L608-L646) | 블록이 있는 위치와 블록을 놓을 지점을 별도 입력으로 받습니다. |
+| [팔 이동](src/zeus_controller/zeus_controller/zeus_server.py#L90-L169) | 위치와 방향을 포함한 여섯 값을 `/zeus_exec` 서비스로 전달합니다. |
+| [그리퍼 제어](src/zeus_controller/zeus_controller/zeus_client.py#L578-L606) | 손가락 명령과 각도 설정을 팔 이동 서비스와 별도 토픽으로 보냅니다. |
+
+**팀 구현과 역할** · 팀의 초기 클라이언트가 인식과 실행을 함께 조율하는 방식입니다. 이후 공통 미션 브랜치에서 작업 순서 관리를 분리했습니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -49,13 +57,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | `/zeus/array/block_pose` and `/zeus/array/drop_point` | Track perception and arm state while dispatching the task. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | ZeusExecutor request | Use joint and Cartesian feedback when handling motion commands. |
 | [Vision](src/zeus_vision/zeus_vision/) | Camera data | Compare the available block detection variants before choosing an entry point. |
+
+[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+
+</details>
 
 ## 빠른 실행
 
