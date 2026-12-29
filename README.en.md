@@ -8,6 +8,11 @@ This early ROS 2 experiment separates the conversion of camera observations into
 
 The task layer requests an end-effector pose. A service boundary isolates motor commands and movement feedback from the camera and task code.
 
+[![Pose requests and motor execution](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["Object coordinates and camera matrix"] --> B["Command coordinator"]
@@ -17,6 +22,8 @@ D --> E["/motor/command_position"]
 D --> F["/motor/command_dxl5_position"]
 D -->|/info/string/movement_done| B
 ```
+
+</details>
 
 ### Component interfaces
 
