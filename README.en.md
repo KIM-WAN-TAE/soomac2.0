@@ -2,13 +2,21 @@
 
 # ZEUS · Tool retrieval and return
 
-## Code overview
+## When to use it
 
-The robot must find a requested tool, hand it over and put it back. A return depends on the original pickup location, which must remain available after the tool has moved.
+This robot retrieves a tool and returns it to its original storage slot. It keeps the initial pickup location separate from where the user hands the tool back.
 
-**Team implementation** · This integrates my tool orientation estimates with the team’s return logic. The initial pickup selects a storage slot that survives subsequent observations.
+> **Example** · If the nippers came from the middle slot but are handed back on the right, the return target stays in the middle. The first pickup associates the tool name with the nearest slot.
 
-[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Select](src/zeus_controller/zeus_controller/zeus_control_main.py#L189-L211) | Read the requested tool and action, then wait for the matching observation. |
+| [Remember](src/zeus_controller/zeus_controller/zeus_control_main.py#L91-L109) | `return_goal_memory()` records the nearest slot at the initial pickup. |
+| [Confirm](src/zeus_controller/zeus_controller/zeus_control_main.py#L146-L162) | Separate callbacks share a waiting flag. A `done` or `success` reply from either the arm or the gripper marks the step complete. |
+
+**Team and scope** · My tool orientation estimates feed the team’s retrieval and return logic. The slot coordinates are specific to the competition workbench.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -61,13 +69,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Coordinator](src/zeus_controller/zeus_controller/zeus_control_main.py) | Intent, tool pose and robot state | Select a target and track arm and gripper acknowledgements independently. |
 | [Detector](src/zeus_vision/zeus_vision/tool_detect.py) | Requested tool and RGB-D | Return the estimate on `/zeus/array/tool_pos`. This namespace differs from the standalone vision branch. |
 | [Arm client](src/zeus_controller/zeus_controller/zeus_client.py) | Structured motion target | Call `/zeus_exec` and report the service result to the coordinator. |
+
+[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+
+</details>
 
 ## Quick start
 

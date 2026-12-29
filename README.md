@@ -2,13 +2,21 @@
 
 # ZEUS 자유 미션 · 공구 요청부터 반납까지
 
-## 코드 개요
+## 언제 사용하나요?
 
-사용자가 요청한 도구를 찾아 전달하고 다시 돌려놓는 과제입니다. 반납할 때는 처음 집었던 위치가 필요하므로 현재 검출한 자세와 반납용 위치를 구분합니다.
+공구를 건네준 뒤 원래 보관 칸에 되돌려 놓는 로봇입니다. 공구를 집는 순간의 위치와 사용자가 돌려줄 때의 위치를 구분합니다.
 
-**팀 구현과 역할** · 제가 맡은 공구 방향 추정과 팀의 반납 로직이 만나는 지점입니다. 최초 파지 위치에서 보관 슬롯을 정해 두면 전달 후 새로 검출한 위치와 섞이지 않습니다.
+> **예시** · 니퍼가 가운데 칸에 있었는데 사용자가 오른쪽에서 돌려줘도 복귀 목적지는 가운데입니다. 처음 집을 때 가장 가까운 보관 칸을 공구 이름과 함께 저장하기 때문입니다.
 
-[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [요청 연결](src/zeus_controller/zeus_controller/zeus_control_main.py#L189-L211) | 명령에서 도구와 작업을 읽고 해당 공구의 검출 결과를 기다립니다. |
+| [위치 기억](src/zeus_controller/zeus_controller/zeus_control_main.py#L91-L109) | `return_goal_memory()`가 처음 집은 위치에서 가장 가까운 보관 칸을 선택합니다. |
+| [동작 확인](src/zeus_controller/zeus_controller/zeus_control_main.py#L146-L162) | 팔과 그리퍼의 응답을 별도 토픽으로 받습니다. 대기 중 어느 쪽에서든 `done` 또는 `success`가 오면 같은 완료 상태로 바뀝니다. |
+
+**팀 구현과 역할** · 제가 맡은 공구 방향 추정이 팀의 전달·반납 로직에 연결되는 부분입니다. 보관 칸 좌표는 대회 작업대 기준입니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -61,13 +69,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Coordinator](src/zeus_controller/zeus_controller/zeus_control_main.py) | Intent, tool pose and robot state | Select a target and track arm and gripper acknowledgements independently. |
 | [Detector](src/zeus_vision/zeus_vision/tool_detect.py) | Requested tool and RGB-D | Return the estimate on `/zeus/array/tool_pos`. This namespace differs from the standalone vision branch. |
 | [Arm client](src/zeus_controller/zeus_controller/zeus_client.py) | Structured motion target | Call `/zeus_exec` and report the service result to the coordinator. |
+
+[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+
+</details>
 
 ## 빠른 실행
 
