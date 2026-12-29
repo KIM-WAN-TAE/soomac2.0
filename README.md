@@ -31,21 +31,38 @@
 
 ## System architecture
 
-The default branch contains the original ROS 1 team system. The ROS 2 ZEUS work is documented in the project branches above. These versions have different message contracts.
+This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects above use different message interfaces.
 
-[![Camera-guided manipulation](docs/architecture/system.svg)](docs/architecture/system.svg)
+`VisionNode` requests a camera pose. `ControlNode` signals readiness, then the vision callback advances a step and publishes coordinates. RGB and depth also stream independently.
+
+[![SooMAC ROS 1 camera and motion handshake](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Task selection"] -->|/task_name| B["VisionNode"]
-C["RealSense RGB and depth"] --> B
-D["Camera readiness"] -->|/camera_ready| B
-B --> E["/vision"]
-B --> F["/rgb_frame and /depth_frame"]
-G["ControlNode"] --> H["/action_req and /start"]
+flowchart TB
+    A(["/task_name · String · load task JSON"])
+    B(["RealSense · Color + depth"])
+    C(["/task_complete · Bool · reset"])
+    D["VisionNode.py · Info · Vision · image_pub()"]
+    E["Camera request · /camera_pose · Bool"]
+    F["Object coordinates · /vision"]
+    G(["Image topics · /rgb_frame · /depth_frame"])
+    H["ControlNode.py · camera_pose() · vision() · state_done()"]
+    J(["/action_req · action_info"])
+    K(["/start · action_info"])
+    A -->|"name_callback"| D
+    B -->|"RGB-D"| D
+    C -->|"task_callback"| D
+    D -->|"request"| E
+    D -->|"coord_pub()"| F
+    D -->|"image_pub()"| G
+    E -->|"Bool"| H
+    F -->|"coordinates"| H
+    H -->|"action_pub()"| J
+    H -->|"mode_start()"| K
+    H -.->|" /camera_ready · Bool"| D
 ```
 
 </details>
@@ -55,7 +72,7 @@ G["ControlNode"] --> H["/action_req and /start"]
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [VisionNode](src/vision/VisionNode.py) | Task name, camera status and RGB-D | Expose vision results and image streams for inspection. |
-| [ControlNode](src/control/ControlNode.py) | Control requests | Publish action requests separately from perception. Check the message definitions before replay. |
+| [ControlNode](src/control/ControlNode.py) | `/vision`, `/camera_pose` and motion feedback | Publish `/camera_ready` for the next observation and send motion requests on `/action_req` and `/start`. |
 | [Interfaces](msg/) | ROS 1 message definitions | Compare with the [service definitions](srv/) before changing a node boundary. |
 
 ## 블록은 평면에서, 공구는 손잡이에서 기준을 찾습니다

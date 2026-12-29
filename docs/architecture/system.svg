@@ -1,102 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
-<title id="title">Camera-guided manipulation</title><desc id="desc">ROS 2 block and tool nodes live on separate ZEUS branches.</desc>
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
-<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">SOOMAC   /   ROS 1   /   COMPONENT VIEW</text>
-<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">Camera-guided manipulation</text>
-<g transform="translate(895 0)">
-<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
-<path d="M45 99H264M59 93H121L114 78H66ZM76 74L103 27L128 37L104 76ZM132 18L202 42L198 60L122 39ZM205 58L216 70M189 77L215 62L237 77M189 77V89M237 77V89" fill="none" stroke="#74a6cd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="90" cy="73" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="90" cy="73" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="117" cy="28" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="117" cy="28" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="201" cy="50" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="201" cy="50" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<path d="M197 81L212 74L228 81V95L212 102L197 95ZM197 81L212 88L228 81M212 88V102" fill="none" stroke="#76e5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
+<title id="title">SooMAC ROS 1 camera and motion handshake</title><desc id="desc">VisionNode requests a camera pose. ControlNode signals readiness, then the vision callback advances a step and publishes coordinates. RGB and depth also stream independently.</desc>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
+<path d="M190 96 L190 132 Q190 144 202 144 L372 144 Q384 144 384 156 L384 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M384 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="96" r="3.7" fill="#365573"/>
+<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="96" r="3.7" fill="#365573"/>
+<path d="M770 96 L770 132 Q770 144 758 144 L588 144 Q576 144 576 156 L576 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M576 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="96" r="3.7" fill="#365573"/>
+<path d="M384 236 L384 244 Q384 256 372 256 L202 256 Q190 256 190 268 L190 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="384" cy="236" r="3.7" fill="#365573"/>
+<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="236" r="3.7" fill="#365573"/>
+<path d="M576 236 L576 244 Q576 256 588 256 L758 256 Q770 256 770 268 L770 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="576" cy="236" r="3.7" fill="#365573"/>
+<path d="M190 376 L190 412 Q190 424 202 424 L420 424 Q432 424 432 436 L432 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="376" r="3.7" fill="#365573"/>
+<path d="M480 376 L480 412 Q480 424 492 424 L516 424 Q528 424 528 436 L528 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="376" r="3.7" fill="#365573"/>
+<path d="M432 516 L432 524 Q432 536 420 536 L277 536 Q265 536 265 548 L265 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="432" cy="516" r="3.7" fill="#365573"/>
+<path d="M528 516 L528 524 Q528 536 540 536 L683 536 Q695 536 695 548 L695 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="528" cy="516" r="3.7" fill="#365573"/>
+<path d="M252 480 L34 480 Q22 480 22 468 L22 212 Q22 200 34 200 L245 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M251 200 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
+<circle cx="252" cy="480" r="3.7" fill="#365573"/>
+<text x="190" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">name_callback</text>
+<text x="521" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">RGB-D</text>
+<text x="770" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">task_callback</text>
+<text x="190" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">request</text>
+<text x="544" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">coord_pub()</text>
+<text x="770" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">image_pub()</text>
+<text x="190" y="402" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Bool</text>
+<text x="480" y="402" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">coordinates</text>
+<text x="265" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">action_pub()</text>
+<text x="695" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">mode_start()</text>
+<text x="33" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 340)"> /camera_ready · Bool</text>
+<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="64" y="24" width="252" height="72" rx="36"/>
 </g>
-<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
-<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
-<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">TASK AND PERCEPTION</text>
-<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(70 213) scale(0.9167)">
-<path d="M3 4h18v13H9l-5 4v-4H3ZM7 9h10M7 13h6" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="190" y="58" font-size="21" font-weight="700" fill="#132f4b">/task_name</text>
+<text x="190" y="82" font-size="17.5" font-weight="400" fill="#284762">String · load task JSON</text>
+<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="354" y="24" width="252" height="72" rx="36"/>
 </g>
-<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">TASK SELECTION</text>
-<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Task name</text>
-<text x="70" y="299" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/task_name</text>
-<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(470 213) scale(0.9167)">
-<path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">RealSense</text>
+<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">Color + depth</text>
+<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="644" y="24" width="252" height="72" rx="36"/>
 </g>
-<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">VISIONNODE</text>
-<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">RGB-D perception</text>
-<text x="470" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">RealSense camera</text>
-<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(870 213) scale(0.9167)">
-<path d="M12 2l10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="770" y="58" font-size="21" font-weight="700" fill="#132f4b">/task_complete</text>
+<text x="770" y="82" font-size="17.5" font-weight="400" fill="#284762">Bool · reset</text>
+<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="164" width="456" height="72" rx="9"/>
 </g>
-<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">IMAGE STREAMS</text>
-<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Color and depth</text>
-<text x="870" y="299" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/rgb_frame · /depth_frame</text>
-<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
-<rect x="46" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
-<text x="93" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="479">CONTROL AND FEEDBACK</text>
-<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(70 499) scale(0.9167)">
-<path d="M1 12h5l3-9 5 18 3-9h6" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">VisionNode.py</text>
+<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Info · Vision · image_pub()</text>
+<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="56" y="304" width="268" height="72" rx="9"/>
 </g>
-<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">EXECUTION STATE</text>
-<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Motion completion</text>
-<text x="70" y="585" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/state_done</text>
-<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(470 499) scale(0.9167)">
-<path d="M4 7h16v13H4ZM12 7V3m-2 0h4M8 12h1m6 0h1m-7 4h6M1 11v5m22-5v5" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="190" y="338" font-size="21" font-weight="700" fill="#132f4b">Camera request</text>
+<text x="190" y="362" font-size="17.5" font-weight="400" fill="#284762">/camera_pose · Bool</text>
+<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="346" y="304" width="268" height="72" rx="9"/>
 </g>
-<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">CONTROLNODE</text>
-<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Action coordination</text>
-<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Task and camera state</text>
-<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(870 499) scale(0.9167)">
-<path d="M3 21h11M6 20l1-4 5-6-4-3M12 20l-1-4 5-7-6-5M5 3h5v5H5ZM5 6H3v5l2 2m-2-2-2 2M10 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">Object coordinates</text>
+<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">/vision</text>
+<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="644" y="304" width="252" height="72" rx="36"/>
 </g>
-<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">ACTION REQUESTS</text>
-<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Arm commands</text>
-<text x="870" y="585" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/action_req · /start</text>
-<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">task</text>
-<path d="M751 261L847 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 261) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">images</text>
-<path d="M586 326L586 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(586 481) rotate(90.0)" fill="#405573"/>
-<text x="573" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="168">/vision</text>
-<path d="M614 482L614 327" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(614 327) rotate(-90.0)" fill="#b14c18"/>
-<text x="627" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#b14c18" font-weight="600" letter-spacing="0" text-anchor="start" data-limit="168">/camera_ready</text>
-<path d="M351 547L447 547" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 547) rotate(0.0)" fill="#b14c18"/>
-<text x="400.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#b14c18" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">status</text>
-<path d="M751 547L847 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 547) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">actions</text>
-<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
-<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
-<path d="M248 681L293 681" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(293 681) rotate(0.0)" fill="#b14c18"/>
-<text x="305" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#b14c18" font-weight="600" letter-spacing="0" text-anchor="start">Return path</text>
-<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="710">ROS 2 block and tool nodes live on separate ZEUS branches.</text>
-</svg>
+<text x="770" y="338" font-size="21" font-weight="700" fill="#132f4b">Image topics</text>
+<text x="770" y="362" font-size="17.5" font-weight="400" fill="#284762">/rgb_frame · /depth_frame</text>
+<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="444" width="456" height="72" rx="9"/>
+</g>
+<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">ControlNode.py</text>
+<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">camera_pose() · vision() · state_done()</text>
+<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="89" y="584" width="352" height="72" rx="36"/>
+</g>
+<text x="265" y="618" font-size="21" font-weight="700" fill="#132f4b">/action_req</text>
+<text x="265" y="642" font-size="17.5" font-weight="400" fill="#284762">action_info</text>
+<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="519" y="584" width="352" height="72" rx="36"/>
+</g>
+<text x="695" y="618" font-size="21" font-weight="700" fill="#132f4b">/start</text>
+<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">action_info</text>
+</g></svg>
