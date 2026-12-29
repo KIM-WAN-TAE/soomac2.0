@@ -2,13 +2,21 @@
 
 # SooMAC | 블록과 공구의 파지 자세 추정
 
-## 코드 개요
+## 언제 사용하나요?
 
-ROS 1 패키지는 작업 선택, RGB-D 관측, 팔 제어를 연결합니다. ROS 2 대회 코드는 블록 파지와 공구 전달을 별도 브랜치로 나눕니다.
+로봇팔이 카메라로 물체를 찾고 집어서 옮기는 과정을 다룹니다. 현재 브랜치에는 ROS 1 기반 작업 선택과 팔 제어가 있고, ZEUS 대회에서 사용한 ROS 2 인식 코드는 별도 브랜치에 있습니다.
 
-**주요 기여** · 이 브랜치에는 팀의 ROS 1 작업 정의와 영상 노드가 있습니다. 제가 담당한 ROS 2 블록·공구 자세 추정은 [비전 브랜치](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision)에 따로 있습니다.
+> **예시** · 영상이 계속 들어와도 팔이 다음 물체를 집지 않는다면 먼저 준비 신호를 확인합니다. 카메라가 영상을 보내는 주기와 로봇이 다음 좌표를 요청하는 시점이 다르기 때문입니다.
 
-[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [작업 선택](src/vision/VisionNode.py#L88-L103) | 작업 이름으로 저장된 순서를 읽습니다. 각 단계에는 집을 대상과 놓을 위치가 있습니다. |
+| [다음 좌표 요청](src/control/ControlNode.py#L210-L225) | 팔이 관측 자세에 도착해 `/camera_ready`를 보내면 비전 노드가 다음 단계의 좌표를 계산합니다. |
+| [대회용 인식](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision) | ZEUS 브랜치에서는 블록 윗면의 기울기와 공구 손잡이 방향을 각각 구해 그리퍼의 접근 방향을 정합니다. |
+
+**주요 기여** · 대회팀을 이끌며 블록과 공구의 파지 자세 추정을 맡았습니다. 아래 구조도는 팀의 ROS 1 시스템을 설명합니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -56,13 +64,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [VisionNode](src/vision/VisionNode.py) | Task name, camera status and RGB-D | Expose vision results and image streams for inspection. |
 | [ControlNode](src/control/ControlNode.py) | `/vision`, `/camera_pose` and motion feedback | Publish `/camera_ready` for the next observation and send motion requests on `/action_req` and `/start`. |
 | [Interfaces](msg/) | ROS 1 message definitions | Compare with the [service definitions](srv/) before changing a node boundary. |
+
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+
+</details>
 
 ## 빠른 실행
 
@@ -90,6 +103,8 @@ PY
 서비스 정의에서 요청 `string TaskName`과 응답 `bool Done`을 읽습니다. 이 검사는 카메라를 열지 않습니다.
 
 ### 실제 구동 조건과 순서
+
+사진에서 새 작업을 만드는 [TaskTailor.py](src/vision/TaskTailor.py#L50-L76)는 빈 목록에 인덱스로 값을 쓰고 반복 범위를 잘못 계산합니다. 이 경로를 사용하려면 두 부분을 먼저 수정해야 합니다. 아래 영상 노드는 이미 저장된 작업을 사용합니다.
 
 루트에 catkin용 CMakeLists.txt가 없어 팀의 ROS 1 환경에서 `soomac.msg`와 서비스를 먼저 생성해야 합니다. 먼저 `VisionNode.py`의 `folder_path`를 로컬 작업 폴더로 바꿉니다. RealSense, cv_bridge, PyTorch, Siamese 가중치와 ROS 마스터를 준비하고 `PYTHONPATH=src:src/vision:$PYTHONPATH python3 src/vision/VisionNode.py`로 영상 노드를 시작합니다. `rostopic hz /rgb_frame`과 `rostopic hz /depth_frame`을 각각 확인하세요.
 

@@ -1,14 +1,22 @@
-[한국어](README.md) · **English**　 /　[Profile](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/README.en.md)
+[한국어](README.md) · **English**　 /　[Profile](https://github.com/KIM-WAN-TAE?tab=repositories)
 
 # SooMAC | Grasp pose estimation for blocks and tools
 
-## Code overview
+## When to use it
 
-The ROS 1 package connects task selection, RGB-D observations and arm commands. The ROS 2 competition branches separate block picking from tool delivery.
+This repository connects camera observations to pick-and-place actions. The default branch runs the original ROS 1 task flow. The ZEUS competition branches contain the later ROS 2 perception and control work.
 
-**Contribution** · The default branch holds the team’s ROS 1 task and camera nodes. My block and tool pose estimators live on the separate [ROS 2 vision branch](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision).
+> **Example** · If the camera is streaming but the arm never reaches for the next object, check the readiness signal. Image delivery and task progression run on different clocks.
 
-[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Select a task](src/vision/VisionNode.py#L88-L103) | Load a named sequence of pickup and placement instructions. |
+| [Request a target](src/control/ControlNode.py#L210-L225) | When the arm reaches its viewing pose, `/camera_ready` lets the vision node compute the next target. |
+| [Estimate a grasp](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision) | The ZEUS branch uses a block’s top plane or a tool’s handle direction to orient the gripper. |
+
+**My contribution** · I led the competition team and developed block and tool grasp estimation. The diagram below describes the team’s ROS 1 system.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -56,13 +64,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [VisionNode](src/vision/VisionNode.py) | Task name, camera status and RGB-D | Expose vision results and image streams for inspection. |
 | [ControlNode](src/control/ControlNode.py) | `/vision`, `/camera_pose` and motion feedback | Publish `/camera_ready` for the next observation and send motion requests on `/action_req` and `/start`. |
 | [Interfaces](msg/) | ROS 1 message definitions | Compare with the [service definitions](srv/) before changing a node boundary. |
+
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+
+</details>
 
 ## Quick start
 
@@ -90,6 +103,8 @@ PY
 The service definition contains a `string TaskName` request and a `bool Done` response. This check opens no camera.
 
 ### Run the system
+
+The camera node below reads a saved task. Generating one from photos requires two fixes in [TaskTailor.py](src/vision/TaskTailor.py#L50-L76). It assigns into an empty list by index and subtracts an integer from the file list when constructing the loop.
 
 The root has no catkin CMakeLists.txt. First generate the `soomac` messages and service in the team’s ROS 1 workspace. Point `folder_path` in `VisionNode.py` at your local task directory. With RealSense, cv_bridge, PyTorch, Siamese weights and a running ROS master, use `PYTHONPATH=src:src/vision:$PYTHONPATH python3 src/vision/VisionNode.py`. Check both `rostopic hz /rgb_frame` and `rostopic hz /depth_frame`.
 
