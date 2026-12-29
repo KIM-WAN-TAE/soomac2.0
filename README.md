@@ -2,7 +2,15 @@
 
 # ZEUS · 초기 제어기와 서비스 연동
 
+## 코드 개요
+
 초기 구현에서는 클라이언트가 블록 인식 요청과 팔의 상태를 함께 관리했습니다. 공통 미션 브랜치와 비교하면 과제 순서와 하드웨어 명령이 어떻게 분리됐는지 볼 수 있습니다.
+
+**팀 구현과 역할** · 초기 팀 클라이언트는 인식 요청과 실행 요청을 함께 다룹니다. 블록 위치와 낙하 지점을 따로 추적해 두 단계의 오류를 구분할 수 있습니다.
+
+[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -48,6 +56,41 @@ flowchart TB
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | `/zeus/array/block_pose` and `/zeus/array/drop_point` | Track perception and arm state while dispatching the task. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | ZeusExecutor request | Use joint and Cartesian feedback when handling motion commands. |
 | [Vision](src/zeus_vision/zeus_vision/) | Camera data | Compare the available block detection variants before choosing an entry point. |
+
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch archive/zeus-controller --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('src/zeus_interfaces/srv/ZeusExecutor.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+출력에서 요청 필드와 응답 필드가 나뉩니다. 클라이언트와 서버가 같은 서비스 정의로 빌드됐는지 대조하세요.
+
+### 실제 구동 조건과 순서
+
+먼저 ROS 2 패키지 의존성을 설치합니다. 격리된 테스트 환경에서 `server_zeus`를 먼저 실행하고 `ros2 service type /zeus_exec`를 확인합니다. 장비 연결 전까지 실제 전송 노드는 끕니다.
+
+```bash
+colcon build --base-paths src --packages-up-to zeus_controller
+source install/setup.bash
+ros2 run zeus_controller client_zeus
+```
 
 ## 코드에서 확인할 지점
 

@@ -2,7 +2,15 @@
 
 # ZEUS · Early arm control integration
 
+## Code overview
+
 This prototype lets the client coordinate block requests and arm feedback. Compare it with the block challenge branch to see which decisions moved into the mission coordinator.
+
+**Team implementation** · The early team client combines perception requests and execution. Separate block and drop targets make it possible to distinguish pickup errors from placement errors.
+
+[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -48,6 +56,41 @@ flowchart TB
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | `/zeus/array/block_pose` and `/zeus/array/drop_point` | Track perception and arm state while dispatching the task. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | ZeusExecutor request | Use joint and Cartesian feedback when handling motion commands. |
 | [Vision](src/zeus_vision/zeus_vision/) | Camera data | Compare the available block detection variants before choosing an entry point. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch archive/zeus-controller --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('src/zeus_interfaces/srv/ZeusExecutor.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+Compare the printed request and response fields against the interface built on both client and server.
+
+### Run the system
+
+Install the ROS 2 package dependencies first. Use an isolated graph with the hardware bridge off. Start `ros2 run zeus_controller server_zeus` and check `ros2 service type /zeus_exec` before starting the client.
+
+```bash
+colcon build --base-paths src --packages-up-to zeus_controller
+source install/setup.bash
+ros2 run zeus_controller client_zeus
+```
 
 ## What to inspect
 
