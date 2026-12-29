@@ -2,13 +2,21 @@
 
 # ZEUS 공통 미션 · 블록 파지와 적재
 
-## 코드 개요
+## 언제 사용하나요?
 
-무작위로 놓인 블록을 제한 시간 안에 집기 위해 블록 위치와 낙하 지점을 따로 관리했습니다. 팀은 공통 미션에서 5분간 41개 중 24개를 집어 8팀 중 2위를 기록했습니다.
+색상별로 블록을 분류하는 대회 과제입니다. 카메라로 찾은 블록을 로봇 기준 위치로 변환하고, 그리퍼가 집은 뒤 지정된 위치로 옮깁니다.
 
-**팀 구현과 역할** · 블록의 파지 위치와 색상별 낙하 지점을 분리했습니다. 제 비전 모듈이 전달한 자세를 팀 제어기에서 어떻게 변환하고 다음 단계로 넘기는지 보여 줍니다.
+> **예시** · 카메라가 팔과 함께 움직이면 같은 블록도 화면 속 위치가 달라집니다. 검출 순간의 관절각으로 카메라 위치를 다시 계산해야 로봇 기준의 목표가 일정하게 유지됩니다.
 
-[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [좌표 변환](src/zeus_controller/zeus_controller/zeus_main_control.py#L88-L93) | 관절각을 순서대로 적용해 로봇 기준에서 카메라가 어디를 보는지 구합니다. |
+| [집기와 놓기](src/zeus_controller/zeus_controller/zeus_main_control.py#L365-L418) | 블록 자세와 낙하 위치를 별도로 저장해 다음 동작의 목표를 선택합니다. |
+| [완료 확인](src/zeus_controller/zeus_controller/zeus_client.py#L107-L125) | 실행 결과가 돌아오면 다음 단계로 넘어갑니다. 멈춘 경우 `/zeus/string/service_done`을 확인합니다. |
+
+**팀 구현과 역할** · 블록 자세 추정을 맡아 팀 제어기와 연동했습니다. 팀은 5분 동안 41개 중 24개를 집어 8팀 중 2위를 기록했습니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -52,13 +60,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Mission](src/zeus_controller/zeus_controller/zeus_main_control.py) | Block pose and arm state | Issue separate arm and gripper requests. Inspect the active phase when a pose arrives. |
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | ZeusMainCommand | Translate the topic request into a ZeusExecutor call and relay completion. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | Execution request and robot state | Publish the low-level command on `/zeus/string/binary_command`. |
+
+[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+
+</details>
 
 ## 빠른 실행
 

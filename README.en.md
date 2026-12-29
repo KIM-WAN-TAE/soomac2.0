@@ -2,13 +2,21 @@
 
 # ZEUS · Block picking and placement
 
-## Code overview
+## When to use it
 
-The team tracked the detected block and the drop zone separately. In the timed challenge, we picked 24 of 41 blocks in five minutes and placed second among eight teams.
+This competition task sorts blocks by color. It converts a camera observation into an arm target, then moves the picked block to its assigned drop zone.
 
-**Team implementation** · The team controller keeps the pickup and drop targets separate. This branch shows how it transforms poses from my vision work and advances on feedback.
+> **Example** · A wrist camera sees a stationary block move when the arm moves. Recomputing the camera transform from joint angles keeps the block target in the robot’s base frame.
 
-[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Transform](src/zeus_controller/zeus_controller/zeus_main_control.py#L88-L93) | Chain the joint transforms to recover the camera pose relative to the base. |
+| [Pick and place](src/zeus_controller/zeus_controller/zeus_main_control.py#L365-L418) | Keep the pickup pose and drop location separate so the active step selects the correct target. |
+| [Advance](src/zeus_controller/zeus_controller/zeus_client.py#L107-L125) | Wait for execution feedback. If the sequence stops, inspect `/zeus/string/service_done`. |
+
+**Team and scope** · I integrated block pose estimation with the team controller. The team picked 24 of 41 blocks in five minutes and placed second among eight teams.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -52,13 +60,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Mission](src/zeus_controller/zeus_controller/zeus_main_control.py) | Block pose and arm state | Issue separate arm and gripper requests. Inspect the active phase when a pose arrives. |
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | ZeusMainCommand | Translate the topic request into a ZeusExecutor call and relay completion. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | Execution request and robot state | Publish the low-level command on `/zeus/string/binary_command`. |
+
+[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+
+</details>
 
 ## Quick start
 
