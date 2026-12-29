@@ -2,13 +2,21 @@
 
 # AIoT · Tool delivery integration
 
-## Code overview
+## When to use it
 
-The team integrated tool selection, camera transforms and arm control. This branch shows where language requests enter the hardware workflow and how the coordinator tracks progress.
+This controller turns a request such as “bring the nippers” into a pickup sequence. Use it to trace why a correctly interpreted request might still stall before motion.
 
-**Team implementation** · The team coordinator joins asynchronous tool selection and camera data. It uses a camera transform to express the tool point in the robot frame.
+> **Example** · A point 30 cm in front of the camera need not be 30 cm in front of the robot base. The camera position and orientation determine the actual arm target.
 
-[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Select](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py#L181-L202) | Use the tool and mode in the language command to choose the task sequence. |
+| [Transform](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py#L13-L17) | Apply the camera-to-base transform to the measured point. |
+| [Confirm](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py#L136-L155) | Arm and gripper replies update the same waiting state. An arm reply of `fail` or `error` marks the step as failed. |
+
+**Team and scope** · This branch integrates the team controller and perception module. The example checks the coordinate calculation before connecting hardware.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -61,13 +69,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Coordinator](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) | Intent, transform and tool pose | Dispatch arm and gripper requests using separate message types. |
 | [Tool detector](src/dongsoo_vision_pkg/dongsoo_vision_pkg/tool_detect.py) | Tool selection | Publish a pose under the AIoT namespace. |
 | [Client](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py) | DongSooCommand | Invoke the executor and report client completion. |
+
+[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py)
+
+</details>
 
 ## Quick start
 

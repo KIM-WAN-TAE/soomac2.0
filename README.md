@@ -2,13 +2,21 @@
 
 # AIoT · 공구 전달 로봇 통합
 
-## 코드 개요
+## 언제 사용하나요?
 
-공구 이름을 받아 카메라 좌표를 로봇 기준으로 변환한 뒤 팔과 그리퍼를 순서대로 움직이는 팀 시스템입니다. 자연어 인터페이스와 실제 장비 제어 사이의 연결을 확인할 수 있습니다.
+“니퍼 가져다줘”라는 요청을 받은 뒤 실제 공구의 위치를 찾아 팔과 그리퍼가 순서대로 움직이게 합니다. 요청이 정상적으로 해석됐는데도 로봇이 움직이지 않을 때 연결 상태를 확인할 수 있습니다.
 
-**팀 구현과 역할** · 도구 이름, 카메라 좌표, 팔·그리퍼 응답의 도착 시점이 다릅니다. 팀 제어기는 변환이 준비된 뒤에만 도구 위치를 로봇 기준으로 해석합니다.
+> **예시** · 카메라에서 앞쪽으로 30 cm인 위치가 로봇 받침대에서도 앞쪽으로 30 cm인 것은 아닙니다. 카메라 위치와 기울기를 적용한 뒤에야 팔이 쓸 수 있는 목표가 됩니다.
 
-[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [도구 선택](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py#L181-L202) | 언어 명령에서 도구 이름과 작업 모드를 읽고 처리 순서를 선택합니다. |
+| [위치 변환](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py#L13-L17) | 카메라에서 받은 점에 변환 행렬을 곱해 로봇 기준 좌표를 얻습니다. |
+| [실행 확인](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py#L136-L155) | 팔과 그리퍼의 완료 신호는 같은 대기 상태를 갱신합니다. 팔에서 `fail`이나 `error`가 오면 실패로 처리합니다. |
+
+**팀 구현과 역할** · 팀 제어기와 도구 인식 모듈 사이의 연결을 다룹니다. 아래 예제로 장비를 연결하기 전에 좌표 계산부터 확인할 수 있습니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -61,13 +69,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Coordinator](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) | Intent, transform and tool pose | Dispatch arm and gripper requests using separate message types. |
 | [Tool detector](src/dongsoo_vision_pkg/dongsoo_vision_pkg/tool_detect.py) | Tool selection | Publish a pose under the AIoT namespace. |
 | [Client](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py) | DongSooCommand | Invoke the executor and report client completion. |
+
+[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py)
+
+</details>
 
 ## 빠른 실행
 
