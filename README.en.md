@@ -2,13 +2,21 @@
 
 # DongSoo · Pose requests and motor execution
 
-## Code overview
+## When to use it
 
-This early ROS 2 experiment separates the conversion of camera observations into task requests from the calculation of motor setpoints.
+Use this ROS 2 branch to trace how one target becomes arm and wrist commands. A dummy node can supply feedback without motors.
 
-**Team implementation** · The team’s dummy node mirrors motor feedback topics. It lets a developer inspect arm and wrist requests independently before connecting the bus.
+> **Example** · If the arm reaches the target but the wrist does not rotate, inspect the two outputs separately. They come from one request but travel on different channels.
 
-[`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Request](src/dongsoo_interfaces/srv/DongSooExecutor.srv) | Send position, viewing direction, duration and wrist angle in one service call. |
+| [Plan](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py#L141-L231) | The server calculates intermediate arm and wrist targets independently. |
+| [Simulate](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py#L100-L118) | The dummy node publishes position, velocity and current for testing feedback consumers. |
+
+**Team and scope** · This is the team’s early control design. Check the request format first, then use the dummy node to test the feedback path.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -49,13 +57,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Coordinator](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_command_centor.py) | Target array and camera transform | Request a pose while listening for motion completion. |
 | [Client](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_client.py) | Pose, orientation and duration | Forward structured requests to the executor. |
 | [Server](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) | Gripper transform and joint feedback | Route arm and wrist commands separately and publish completion. |
+
+[`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
+
+</details>
 
 ## Quick start
 

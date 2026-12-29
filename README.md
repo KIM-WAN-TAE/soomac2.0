@@ -2,13 +2,21 @@
 
 # DongSoo · 자세 명령과 모터 실행 분리
 
-## 코드 개요
+## 언제 사용하나요?
 
-초기 ROS 2 실험입니다. 카메라에서 관측한 물체 좌표를 작업 명령으로 바꾸는 부분과 실제 모터 목표값을 내보내는 부분 사이에 서비스 경계를 뒀습니다.
+물체 위치를 받은 뒤 로봇의 팔과 손목이 어떤 명령을 받는지 확인하는 ROS 2 코드입니다. 실제 모터 대신 모의 노드로 피드백을 시험할 수 있습니다.
 
-**팀 구현과 역할** · 팀 코드에는 실제 모터와 같은 피드백 토픽을 사용하는 모의 노드가 있습니다. 손목 요청과 팔 위치 요청이 서로 다른 채널로 도착하는지 장비 없이 확인할 수 있습니다.
+> **예시** · 팔은 목표에 도착했는데 손목만 돌지 않는다면 위치 명령과 손목 명령을 따로 확인합니다. 같은 요청에서 두 명령이 서로 다른 경로로 나갑니다.
 
-[`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [작업 요청](src/dongsoo_interfaces/srv/DongSooExecutor.srv) | 위치, 바라볼 방향, 이동 시간과 손목 각도를 하나의 서비스 요청으로 전달합니다. |
+| [경로 계산](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py#L141-L231) | 서버가 팔 관절과 손목의 중간 목표를 각각 계산합니다. |
+| [모의 피드백](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py#L100-L118) | 가상 모터가 위치·속도·전류를 발행해 제어기의 수신 동작을 확인할 수 있습니다. |
+
+**팀 구현과 역할** · 팀의 초기 제어 구조입니다. 빠른 실행은 요청 형식을 확인합니다. 모의 노드로 피드백을 시험하는 방법은 그 아래에 있습니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -49,13 +57,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Coordinator](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_command_centor.py) | Target array and camera transform | Request a pose while listening for motion completion. |
 | [Client](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_client.py) | Pose, orientation and duration | Forward structured requests to the executor. |
 | [Server](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) | Gripper transform and joint feedback | Route arm and wrist commands separately and publish completion. |
+
+[`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
+
+</details>
 
 ## 빠른 실행
 
