@@ -8,6 +8,11 @@
 
 This early design places block selection, drop-zone handling and service calls in the client. Later branches move the mission logic into its own coordinator.
 
+[![Early ZEUS arm controller](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart TD
 A["Block pose and drop point"] --> B["ZeusClientNode"]
@@ -16,6 +21,8 @@ B -->|/zeus_exec| D["Zeus server"]
 B --> E["Gripper command and target angle"]
 D --> F["Binary command topic"]
 ```
+
+</details>
 
 ### Component interfaces
 
