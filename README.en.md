@@ -2,9 +2,15 @@
 
 # ZEUS · Block picking and placement
 
+## Code overview
+
 The team tracked the detected block and the drop zone separately. In the timed challenge, we picked 24 of 41 blocks in five minutes and placed second among eight teams.
 
-<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/block-task.png" width="680" alt="ZEUS · Block picking and placement">
+**Team implementation** · The team controller keeps the pickup and drop targets separate. This branch shows how it transforms poses from my vision work and advances on feedback.
+
+[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -53,6 +59,44 @@ flowchart TB
 | [Mission](src/zeus_controller/zeus_controller/zeus_main_control.py) | Block pose and arm state | Issue separate arm and gripper requests. Inspect the active phase when a pose arrives. |
 | [Client](src/zeus_controller/zeus_controller/zeus_client.py) | ZeusMainCommand | Translate the topic request into a ZeusExecutor call and relay completion. |
 | [Server](src/zeus_controller/zeus_controller/zeus_server.py) | Execution request and robot state | Publish the low-level command on `/zeus/string/binary_command`. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch project/zeus-blocks --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12 · NumPy** · From the repository root
+
+```bash
+PYTHONPATH=src/zeus_controller/zeus_controller/ python3 - <<'PY'
+from dh_module import fk
+joint = dict(theta=0, d=0, a=2, alpha=0)
+print(fk([joint, joint])[:3, 3].tolist())
+PY
+```
+
+Two unrotated links of length two yield `[4.0, 0.0, 0.0]`. This synthetic chain does not validate the physical calibration.
+
+### Run the system
+
+Install the ROS 2 package dependencies first. With hardware drivers off, check the input using `ros2 topic info /zeus/array/block_pose`. A complete cycle requires executor and gripper feedback.
+
+```bash
+colcon build --base-paths src --packages-up-to zeus_controller
+source install/setup.bash
+ros2 run zeus_controller main_control
+```
+
+## Reference image
+
+<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/soomac2.0/master/docs/portfolio/block-task.png" width="680" alt="ZEUS · Block picking and placement">
 
 ## What to inspect
 
