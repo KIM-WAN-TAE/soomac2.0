@@ -2,6 +2,10 @@
 
 # SooMAC | 블록과 공구의 파지 자세 추정
 
+**2025.11 · 제우스 로봇 챌린지 산업통상자원부 장관상**
+
+로봇팔 대회팀 팀장으로 공통 미션의 블록 자세 추정과 자유 미션의 공구 방향 인식을 담당했습니다.
+
 [동국대학교 SooMAC 팀 저장소](https://github.com/dongguk-soomac/soomac)의 개인 포크입니다. 기본 브랜치에는 팀의 비전·제어·GUI 코드가 있습니다. 제가 작업한 ROS 2 비전 코드는 **[project/zeus-vision 브랜치](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision/src/vision_node)**에서 확인할 수 있습니다.
 
 [블록 검출 구현 기록](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [블록 자세 추정](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect.py) · [공구 방향 추정](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py)

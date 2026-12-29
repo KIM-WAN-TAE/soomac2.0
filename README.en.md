@@ -2,6 +2,10 @@
 
 # SooMAC | Grasp pose estimation for blocks and tools
 
+**November 2025 · Minister of Trade, Industry and Energy Award, ZEUS Robot Challenge**
+
+I led the robot arm team and worked on block pose estimation for the common task and tool orientation for the open task.
+
 This is my fork of the [Dongguk University SooMAC team project](https://github.com/dongguk-soomac/soomac). The default branch contains shared vision, control and GUI code. My ROS 2 vision work is on the **[project/zeus-vision branch](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision/src/vision_node)**.
 
 [Block detection contribution](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Block pose](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect.py) · [Tool orientation](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py)
