@@ -2,36 +2,19 @@
 
 # SooMAC | Grasp pose estimation for blocks and tools
 
-**November 2025 · Minister of Trade, Industry and Energy Award, ZEUS Robot Challenge**
+## Code overview
 
-I led the robot arm team and worked on block pose estimation for the common task and tool orientation for the open task.
+The ROS 1 package connects task selection, RGB-D observations and arm commands. The ROS 2 competition branches separate block picking from tool delivery.
 
-This is my fork of the [Dongguk University SooMAC team project](https://github.com/dongguk-soomac/soomac). The default branch contains shared vision, control and GUI code. My ROS 2 vision work is on the **[project/zeus-vision branch](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision/src/vision_node)**.
+**Contribution** · The default branch holds the team’s ROS 1 task and camera nodes. My block and tool pose estimators live on the separate [ROS 2 vision branch](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision).
 
-[Block detection contribution](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Block pose](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect.py) · [Tool orientation](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py)
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
 
-## Two different grasp experiments
-
-| Block task | Tool orientation |
-| --- | --- |
-| <img src="docs/portfolio/block-task.png" alt="Block challenge workspace" width="390"> | <img src="docs/portfolio/tool-mask.png" alt="Tool instance mask and oriented box" width="300"> |
-| Our team picked **24 of 41 blocks in five minutes**, second among eight teams. | The tool pose estimator succeeded in **18 of 20 trials**. This measures pose estimation before robot execution. |
-
-[View the 2621 × 968 point plots](docs/portfolio/block-axes.png) · [Original gripper photo](docs/portfolio/tool-grasp.png)
-
-## Related branches
-
-- [`project/zeus-vision`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/README.en.md) · Block planes and tool orientation
-- [`project/zeus-blocks`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-blocks/README.en.md) · Block challenge integration
-- [`project/zeus-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-tools/README.en.md) · Tool delivery from request to completion
-- [`project/aiot-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/aiot-tools/README.en.md) · AIoT perception and control
-- [`archive/zeus-controller`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/archive/zeus-controller/README.en.md) · Early ZEUS client and server
-- [`archive/dongsoo-motion`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/archive/dongsoo-motion/README.en.md) · DongSoo pose and motor control
-- [`archive/ros1-task-tailor`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/archive/ros1-task-tailor/README.en.md) · ROS 1 task and camera interfaces
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
-This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects above use different message interfaces.
+This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects use different message interfaces.
 
 **When does the camera send the next target?** `VisionNode` requests a camera pose. When `ControlNode` responds on `/camera_ready`, vision advances one step and publishes the object coordinates. Color and depth images continue to stream independently.
 
@@ -80,6 +63,64 @@ flowchart TB
 | [VisionNode](src/vision/VisionNode.py) | Task name, camera status and RGB-D | Expose vision results and image streams for inspection. |
 | [ControlNode](src/control/ControlNode.py) | `/vision`, `/camera_pose` and motion feedback | Publish `/camera_ready` for the next observation and send motion requests on `/action_req` and `/start`. |
 | [Interfaces](msg/) | ROS 1 message definitions | Compare with the [service definitions](srv/) before changing a node boundary. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch master --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('srv/DefineTask.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+The service definition contains a `string TaskName` request and a `bool Done` response. This check opens no camera.
+
+### Run the system
+
+The root has no catkin CMakeLists.txt. First generate the `soomac` messages and service in the team’s ROS 1 workspace. Point `folder_path` in `VisionNode.py` at your local task directory. With RealSense, cv_bridge, PyTorch, Siamese weights and a running ROS master, use `PYTHONPATH=src:src/vision:$PYTHONPATH python3 src/vision/VisionNode.py`. Check both `rostopic hz /rgb_frame` and `rostopic hz /depth_frame`.
+
+## Team and competition
+
+**November 2025 · Minister of Trade, Industry and Energy Award, ZEUS Robot Challenge**
+
+I led the robot arm team in the ZEUS challenge.
+
+This is my fork of the [Dongguk University SooMAC team project](https://github.com/dongguk-soomac/soomac). The default branch contains shared vision, control and GUI code. My ROS 2 vision work is on the **[project/zeus-vision branch](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision/src/vision_node)**.
+
+[Block detection contribution](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [Block pose](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect.py) · [Tool orientation](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py)
+
+## Two different grasp experiments
+
+| Block task | Tool orientation |
+| --- | --- |
+| <img src="docs/portfolio/block-task.png" alt="Block challenge workspace" width="390"> | <img src="docs/portfolio/tool-mask.png" alt="Tool instance mask and oriented box" width="300"> |
+| Our team picked **24 of 41 blocks in five minutes**, second among eight teams. | The tool pose estimator succeeded in **18 of 20 trials**. This measures pose estimation before robot execution. |
+
+[View the 2621 × 968 point plots](docs/portfolio/block-axes.png) · [Original gripper photo](docs/portfolio/tool-grasp.png)
+
+## Related branches
+
+- [`project/zeus-vision`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/README.en.md) · Block planes and tool orientation
+- [`project/zeus-blocks`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-blocks/README.en.md) · Block challenge integration
+- [`project/zeus-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-tools/README.en.md) · Tool delivery from request to completion
+- [`project/aiot-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/aiot-tools/README.en.md) · AIoT perception and control
+- [`archive/zeus-controller`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/archive/zeus-controller/README.en.md) · Early ZEUS client and server
+- [`archive/dongsoo-motion`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/archive/dongsoo-motion/README.en.md) · DongSoo pose and motor control
+- [`archive/ros1-task-tailor`](https://github.com/KIM-WAN-TAE/soomac2.0/blob/archive/ros1-task-tailor/README.en.md) · ROS 1 task and camera interfaces
 
 ## Choosing a grasp reference
 

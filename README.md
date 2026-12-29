@@ -2,36 +2,19 @@
 
 # SooMAC | 블록과 공구의 파지 자세 추정
 
-**2025.11 · 제우스 로봇 챌린지 산업통상자원부 장관상**
+## 코드 개요
 
-로봇팔 대회팀 팀장으로 공통 미션의 블록 자세 추정과 자유 미션의 공구 방향 인식을 담당했습니다.
+ROS 1 패키지는 작업 선택, RGB-D 관측, 팔 제어를 연결합니다. ROS 2 대회 코드는 블록 파지와 공구 전달을 별도 브랜치로 나눕니다.
 
-[동국대학교 SooMAC 팀 저장소](https://github.com/dongguk-soomac/soomac)의 개인 포크입니다. 기본 브랜치에는 팀의 비전·제어·GUI 코드가 있습니다. 제가 작업한 ROS 2 비전 코드는 **[project/zeus-vision 브랜치](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision/src/vision_node)**에서 확인할 수 있습니다.
+**주요 기여** · 이 브랜치에는 팀의 ROS 1 작업 정의와 영상 노드가 있습니다. 제가 담당한 ROS 2 블록·공구 자세 추정은 [비전 브랜치](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision)에 따로 있습니다.
 
-[블록 검출 구현 기록](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [블록 자세 추정](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect.py) · [공구 방향 추정](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py)
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
 
-## 두 가지 파지 실험
-
-| Block task | Tool orientation |
-| --- | --- |
-| <img src="docs/portfolio/block-task.png" alt="Block challenge workspace" width="390"> | <img src="docs/portfolio/tool-mask.png" alt="Tool instance mask and oriented box" width="300"> |
-| 공통 미션에서 팀이 **5분간 41개 중 24개**를 집어 8팀 중 2위를 기록했습니다. | 공구의 파지 자세를 **20회 중 18회** 올바르게 추정했습니다. 로봇이 집기 전의 자세 추정 단계만 평가한 수치입니다. |
-
-[점 분포와 축 비교 원본 · 2621 × 968](docs/portfolio/block-axes.png) · [실제 그리퍼와 공구 원본](docs/portfolio/tool-grasp.png)
-
-## 브랜치별 구현
-
-- [`project/zeus-vision`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision) · 블록 평면 추정과 공구 손잡이 구분
-- [`project/zeus-blocks`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-blocks) · 블록 공통 미션의 비전·제어 연동
-- [`project/zeus-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-tools) · 언어 명령부터 공구 전달 완료까지
-- [`project/aiot-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/aiot-tools) · AIoT 로봇팔의 공구 인식과 서비스 호출
-- [`archive/zeus-controller`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/archive/zeus-controller) · 초기 ZEUS 클라이언트와 서버
-- [`archive/dongsoo-motion`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/archive/dongsoo-motion) · DongSoo 좌표 변환과 모터 제어
-- [`archive/ros1-task-tailor`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/archive/ros1-task-tailor) · ROS 1 작업 선택과 이미지 수집
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
-This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects above use different message interfaces.
+This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects use different message interfaces.
 
 **When does the camera send the next target?** `VisionNode` requests a camera pose. When `ControlNode` responds on `/camera_ready`, vision advances one step and publishes the object coordinates. Color and depth images continue to stream independently.
 
@@ -80,6 +63,64 @@ flowchart TB
 | [VisionNode](src/vision/VisionNode.py) | Task name, camera status and RGB-D | Expose vision results and image streams for inspection. |
 | [ControlNode](src/control/ControlNode.py) | `/vision`, `/camera_pose` and motion feedback | Publish `/camera_ready` for the next observation and send motion requests on `/action_req` and `/start`. |
 | [Interfaces](msg/) | ROS 1 message definitions | Compare with the [service definitions](srv/) before changing a node boundary. |
+
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch master --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('srv/DefineTask.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+서비스 정의에서 요청 `string TaskName`과 응답 `bool Done`을 읽습니다. 이 검사는 카메라를 열지 않습니다.
+
+### 실제 구동 조건과 순서
+
+루트에 catkin용 CMakeLists.txt가 없어 팀의 ROS 1 환경에서 `soomac.msg`와 서비스를 먼저 생성해야 합니다. 먼저 `VisionNode.py`의 `folder_path`를 로컬 작업 폴더로 바꿉니다. RealSense, cv_bridge, PyTorch, Siamese 가중치와 ROS 마스터를 준비하고 `PYTHONPATH=src:src/vision:$PYTHONPATH python3 src/vision/VisionNode.py`로 영상 노드를 시작합니다. `rostopic hz /rgb_frame`과 `rostopic hz /depth_frame`을 각각 확인하세요.
+
+## 팀과 대회 기록
+
+**2025.11 · 제우스 로봇 챌린지 산업통상자원부 장관상**
+
+로봇팔 대회팀에서 팀장을 맡았습니다.
+
+[동국대학교 SooMAC 팀 저장소](https://github.com/dongguk-soomac/soomac)의 개인 포크입니다. 기본 브랜치에는 팀의 비전·제어·GUI 코드가 있습니다. 제가 작업한 ROS 2 비전 코드는 **[project/zeus-vision 브랜치](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision/src/vision_node)**에서 확인할 수 있습니다.
+
+[블록 검출 구현 기록](https://github.com/KIM-WAN-TAE/soomac2.0/commit/4fc963944) · [블록 자세 추정](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/block_detect.py) · [공구 방향 추정](https://github.com/KIM-WAN-TAE/soomac2.0/blob/project/zeus-vision/src/vision_node/vision_node/tool_detect.py)
+
+## 두 가지 파지 실험
+
+| Block task | Tool orientation |
+| --- | --- |
+| <img src="docs/portfolio/block-task.png" alt="Block challenge workspace" width="390"> | <img src="docs/portfolio/tool-mask.png" alt="Tool instance mask and oriented box" width="300"> |
+| 공통 미션에서 팀이 **5분간 41개 중 24개**를 집어 8팀 중 2위를 기록했습니다. | 공구의 파지 자세를 **20회 중 18회** 올바르게 추정했습니다. 로봇이 집기 전의 자세 추정 단계만 평가한 수치입니다. |
+
+[점 분포와 축 비교 원본 · 2621 × 968](docs/portfolio/block-axes.png) · [실제 그리퍼와 공구 원본](docs/portfolio/tool-grasp.png)
+
+## 브랜치별 구현
+
+- [`project/zeus-vision`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-vision) · 블록 평면 추정과 공구 손잡이 구분
+- [`project/zeus-blocks`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-blocks) · 블록 공통 미션의 비전·제어 연동
+- [`project/zeus-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/zeus-tools) · 언어 명령부터 공구 전달 완료까지
+- [`project/aiot-tools`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/project/aiot-tools) · AIoT 로봇팔의 공구 인식과 서비스 호출
+- [`archive/zeus-controller`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/archive/zeus-controller) · 초기 ZEUS 클라이언트와 서버
+- [`archive/dongsoo-motion`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/archive/dongsoo-motion) · DongSoo 좌표 변환과 모터 제어
+- [`archive/ros1-task-tailor`](https://github.com/KIM-WAN-TAE/soomac2.0/tree/archive/ros1-task-tailor) · ROS 1 작업 선택과 이미지 수집
 
 ## 블록은 평면에서, 공구는 손잡이에서 기준을 찾습니다
 
