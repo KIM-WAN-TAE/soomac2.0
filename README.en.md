@@ -2,7 +2,15 @@
 
 # SooMAC · ROS 1 task selection and camera observations
 
+## Code overview
+
 This team snapshot connects task selection with camera readiness. It exposes both the task lifecycle and the raw image streams, so each can be inspected separately.
+
+**Team implementation** · This team snapshot preserves the early task-selection workflow. Service completion and camera readiness can be checked independently.
+
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -49,6 +57,35 @@ flowchart TB
 | [Task selection](src/vision/TaskTailor.py) | Task name | Inspect task loading and the completion topic. |
 | [Vision](src/vision/VisionNode.py) | Camera status and task events | Publish RGB and depth separately from vision results. |
 | [Control](src/control/ControlNode.py) | Action information | Inspect `/action_req` and `/start` against the [message types](msg/). |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch archive/ros1-task-tailor --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('srv/DefineTask.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+The service definition contains a `string TaskName` request and a `bool Done` response. This check opens no camera.
+
+### Run the system
+
+The root has no catkin CMakeLists.txt. First generate the `soomac` messages and service in the team’s ROS 1 workspace. Point `folder_path` in `VisionNode.py` at your local task directory. With RealSense, cv_bridge, PyTorch, Siamese weights and a running ROS master, use `PYTHONPATH=src:src/vision:$PYTHONPATH python3 src/vision/VisionNode.py`. Check both `rostopic hz /rgb_frame` and `rostopic hz /depth_frame`.
 
 ## What to inspect
 

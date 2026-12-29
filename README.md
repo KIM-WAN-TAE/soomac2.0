@@ -2,7 +2,15 @@
 
 # SooMAC · ROS 1 작업 선택과 카메라 관측
 
+## 코드 개요
+
 사용자가 선택한 작업과 카메라 준비 상태를 연결한 초기 팀 구현입니다. 작업 이름을 바꾸는 과정과 실제 영상이 도착하는 경로를 구분해 볼 수 있습니다.
+
+**팀 구현과 역할** · 팀의 초기 작업 정의 흐름을 보존한 브랜치입니다. 서비스 응답으로 받은 작업 상태와 카메라에서 실제로 들어오는 영상은 독립적으로 확인할 수 있습니다.
+
+[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -49,6 +57,35 @@ flowchart TB
 | [Task selection](src/vision/TaskTailor.py) | Task name | Inspect task loading and the completion topic. |
 | [Vision](src/vision/VisionNode.py) | Camera status and task events | Publish RGB and depth separately from vision results. |
 | [Control](src/control/ControlNode.py) | Action information | Inspect `/action_req` and `/start` against the [message types](msg/). |
+
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch archive/ros1-task-tailor --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('srv/DefineTask.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+서비스 정의에서 요청 `string TaskName`과 응답 `bool Done`을 읽습니다. 이 검사는 카메라를 열지 않습니다.
+
+### 실제 구동 조건과 순서
+
+루트에 catkin용 CMakeLists.txt가 없어 팀의 ROS 1 환경에서 `soomac.msg`와 서비스를 먼저 생성해야 합니다. 먼저 `VisionNode.py`의 `folder_path`를 로컬 작업 폴더로 바꿉니다. RealSense, cv_bridge, PyTorch, Siamese 가중치와 ROS 마스터를 준비하고 `PYTHONPATH=src:src/vision:$PYTHONPATH python3 src/vision/VisionNode.py`로 영상 노드를 시작합니다. `rostopic hz /rgb_frame`과 `rostopic hz /depth_frame`을 각각 확인하세요.
 
 ## 코드에서 확인할 지점
 
