@@ -2,13 +2,21 @@
 
 # ZEUS · Grasp poses for blocks and tools
 
-## Code overview
+## When to use it
 
-These ROS 2 nodes convert RealSense color and depth frames into a block pose or a tool midpoint and roll angle. Tool pose estimation succeeded in 18 of 20 trials.
+After detecting an object, the robot still needs a wrist orientation. A block calls for alignment with its top face. A tool calls for a grasp on the handle, away from the working end.
 
-**Contribution** · I required at least 50 plane inliers for blocks and used end width, radius and pointedness to identify tool handles. The two ROS nodes expose different pose formats.
+> **Example** · Rotate a screwdriver by 180 degrees and its long axis looks the same. Comparing the two ends resolves which way the handle points.
 
-[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Block pose](src/vision_node/vision_node/block_detect_node.py#L79-L100) | Fit a plane to depth points. Reject the estimate if fewer than 50 points support that plane. |
+| [Handle direction](src/vision_node/vision_node/tool_detect.py#L143-L193) | For standard tools, compare end widths first. When widths are close, include thickness and pointedness. |
+| [Output](src/vision_node/setup.py) | The block node publishes a 3D pose. The tool node publishes a camera-frame midpoint and roll angle. |
+
+**My contribution** · I implemented both estimators. The tool pose was correct in 18 of 20 trials. That measurement ends before physical pickup.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -55,13 +63,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Block geometry](src/vision_node/vision_node/block_detect.py) | Masked depth and camera intrinsics | Estimate a surface frame. Resolve the sign of the principal axis relative to the camera. |
 | [Block node](src/vision_node/vision_node/block_detect_node.py) | `/zeus/string/block_order` and RGB-D | Publish matrix and pose on `/zeus/array/block_pose` and `/zeus/xyzrpy/block_pose`. |
 | [Tool node](src/vision_node/vision_node/tool_detect.py) | `/info/string/obj_name` and RGB-D | Send XYZ in meters and roll in degrees to `/info/array/target_obj_array`. |
+
+[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
+
+</details>
 
 ### Tool orientation
 

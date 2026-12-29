@@ -2,13 +2,21 @@
 
 # ZEUS · 블록과 공구의 파지 자세 추정
 
-## 코드 개요
+## 언제 사용하나요?
 
-RealSense로 촬영한 색상·깊이 영상에서 블록의 3차원 자세 또는 공구의 중심과 회전각을 계산해 ROS 2로 발행합니다. 공구 자세 추정은 20회 중 18회 성공했습니다.
+카메라에서 물체를 찾은 뒤 로봇 손목을 어느 방향으로 돌릴지 결정합니다. 블록은 윗면에 맞춰 잡고 공구는 날을 피해 손잡이 쪽으로 접근해야 합니다.
 
-**주요 기여** · 블록은 평면 지지점 50개와 장축 방향을 검사하고, 공구는 양 끝의 폭·반경·뾰족함을 비교해 손잡이 방향을 정했습니다. 두 노드의 출력 형식과 좌표 기준이 다릅니다.
+> **예시** · 드라이버를 180도 돌려도 길쭉한 외곽선의 축은 같습니다. 그래서 축을 찾은 뒤 양 끝의 모양을 한 번 더 비교해 손잡이가 있는 방향을 결정합니다.
 
-[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [블록 자세](src/vision_node/vision_node/block_detect_node.py#L79-L100) | 깊이 영상에서 윗면을 지지하는 점을 찾습니다. 평면 위에 남은 점이 50개 미만이면 자세를 반환하지 않습니다. |
+| [손잡이 판별](src/vision_node/vision_node/tool_detect.py#L143-L193) | 일반 공구는 양 끝의 폭 차이를 먼저 봅니다. 차이가 작으면 두께와 뾰족함을 함께 비교합니다. |
+| [출력 선택](src/vision_node/setup.py) | 블록 노드는 3차원 자세를, 공구 노드는 카메라 기준 중심점과 손목 회전각을 발행합니다. |
+
+**주요 기여** · 두 인식 방식을 구현했습니다. 공구 방향 평가에서 20회 중 18회 올바른 자세를 추정했습니다. 팔이 물체를 들기 전까지의 평가입니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -55,13 +63,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Block geometry](src/vision_node/vision_node/block_detect.py) | Masked depth and camera intrinsics | Estimate a surface frame. Resolve the sign of the principal axis relative to the camera. |
 | [Block node](src/vision_node/vision_node/block_detect_node.py) | `/zeus/string/block_order` and RGB-D | Publish matrix and pose on `/zeus/array/block_pose` and `/zeus/xyzrpy/block_pose`. |
 | [Tool node](src/vision_node/vision_node/tool_detect.py) | `/info/string/obj_name` and RGB-D | Send XYZ in meters and roll in degrees to `/info/array/target_obj_array`. |
+
+[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
+
+</details>
 
 ### Tool orientation
 
