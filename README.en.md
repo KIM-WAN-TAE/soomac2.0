@@ -2,7 +2,15 @@
 
 # AIoT · Tool delivery integration
 
+## Code overview
+
 The team integrated tool selection, camera transforms and arm control. This branch shows where language requests enter the hardware workflow and how the coordinator tracks progress.
+
+**Team implementation** · The team coordinator joins asynchronous tool selection and camera data. It uses a camera transform to express the tool point in the robot frame.
+
+[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -60,6 +68,40 @@ flowchart TB
 | [Coordinator](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) | Intent, transform and tool pose | Dispatch arm and gripper requests using separate message types. |
 | [Tool detector](src/dongsoo_vision_pkg/dongsoo_vision_pkg/tool_detect.py) | Tool selection | Publish a pose under the AIoT namespace. |
 | [Client](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py) | DongSooCommand | Invoke the executor and report client completion. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch project/aiot-tools --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12 · NumPy** · From the repository root
+
+```bash
+PYTHONPATH=src/dongsoo_control_pkg/dongsoo_control_pkg/ python3 - <<'PY'
+from dh_module import fk
+joint = dict(theta=0, d=0, a=2, alpha=0)
+print(fk([joint, joint])[:3, 3].tolist())
+PY
+```
+
+Two unrotated links of length two yield `[4.0, 0.0, 0.0]`. This synthetic chain does not validate the physical calibration.
+
+### Run the system
+
+Install the ROS 2 package dependencies first. With hardware drivers off, check the input using `ros2 topic info /aiot/array/tool_pose`. A complete cycle requires executor and gripper feedback.
+
+```bash
+colcon build --base-paths src --packages-up-to dongsoo_control_pkg
+source install/setup.bash
+ros2 run dongsoo_control_pkg command_centor_node
+```
 
 ## What to inspect
 
