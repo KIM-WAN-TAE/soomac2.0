@@ -10,6 +10,11 @@ I developed the perception logic for defining a grasp frame. Blocks use the top 
 
 Block and tool detection are separate ROS 2 paths. Their outputs use different representations. Verify frame conventions and topic mappings before connecting a controller.
 
+[![Two grasp frames from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["Aligned RGB and depth"] --> B["Instance mask"]
@@ -23,6 +28,8 @@ H --> I["Handle direction and depth"]
 I --> J["Tool position and roll"]
 ```
 
+</details>
+
 ### Component interfaces
 
 | Component | Input | Output and design decision |
@@ -33,6 +40,11 @@ I --> J["Tool position and roll"]
 
 ### Tool orientation
 
+[![Finding the handle of a tool](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["Convex hull of tool mask"] --> B["Oriented box and major axis"]
@@ -41,6 +53,8 @@ C --> D["Compare width, thickness and taper"]
 D --> E["Choose handle and tip"]
 E --> F["Combine direction with depth"]
 ```
+
+</details>
 
 ## What to inspect
 
