@@ -33,6 +33,11 @@ This is my fork of the [Dongguk University SooMAC team project](https://github.c
 
 The default branch contains the original ROS 1 team system. The ROS 2 ZEUS work is documented in the project branches above. These versions have different message contracts.
 
+[![Camera-guided manipulation](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["Task selection"] -->|/task_name| B["VisionNode"]
@@ -42,6 +47,8 @@ B --> E["/vision"]
 B --> F["/rgb_frame and /depth_frame"]
 G["ControlNode"] --> H["/action_req and /start"]
 ```
+
+</details>
 
 ### Component interfaces
 
