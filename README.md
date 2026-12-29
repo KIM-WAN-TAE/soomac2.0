@@ -8,7 +8,7 @@
 
 ## System architecture
 
-The controller saves the pickup pose for a later return. Arm service results and gripper completion arrive on separate topics.
+**How does the robot know where to return a tool?** The controller saves the pickup pose in `return_goal_memory` before moving the tool. It can reuse that pose during return. The arm and gripper acknowledge their own commands, so the controller can tell which step has finished.
 
 [![ZEUS tool selection and return](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -20,15 +20,23 @@ flowchart TB
     A(["Language command · /zeus/string/llm_cmd"])
     B(["Measurement · /zeus/float/length_val"])
     C(["Arm feedback · joint_state · xy_state"])
-    D["zeus_control_main · llm_callback · return_goal_memory"]
+    D["zeus_control_main · Save the pickup pose for a later return"]
     E["tool_detect.py · /zeus/string/tool_info"]
     F["zeus_client · /zeus/custom/client_command"]
     G["Gripper · /zeus/string/gripper_command"]
-    H["tool_callback · /zeus/array/tool_pos"]
+    H["Tool pose callback · /zeus/array/tool_pos"]
     I["zeus_server · /zeus_exec"]
     J["Gripper callback · /zeus/string/gripper_done"]
-    K{"Controller · advance_step · /zeus/string/service_done"}
+    K{"Controller · advance_step · Check arm result on /zeus/string/service_done"}
     L(["/task/done · String · task complete"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,E,F,G,H,I,J operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class K decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class L result
     A -->|"JSON"| D
     B -->|"cm"| D
     C -->|"state"| D
@@ -39,10 +47,10 @@ flowchart TB
     F -->|"ZeusExecutor"| I
     G -->|"completion"| J
     H -->|"target pose"| K
-    I -->|"result via client"| K
+    I -->|"arm result via client"| K
     J -->|"gripper state"| K
     K -->|"finished"| L
-    K -.->|" dispatch next step"| D
+    K -.->|"start the next step"| D
 ```
 
 </details>
