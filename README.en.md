@@ -2,7 +2,15 @@
 
 # DongSoo · Pose requests and motor execution
 
+## Code overview
+
 This early ROS 2 experiment separates the conversion of camera observations into task requests from the calculation of motor setpoints.
+
+**Team implementation** · The team’s dummy node mirrors motor feedback topics. It lets a developer inspect arm and wrist requests independently before connecting the bus.
+
+[`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -48,6 +56,41 @@ flowchart TB
 | [Coordinator](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_command_centor.py) | Target array and camera transform | Request a pose while listening for motion completion. |
 | [Client](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_client.py) | Pose, orientation and duration | Forward structured requests to the executor. |
 | [Server](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) | Gripper transform and joint feedback | Route arm and wrist commands separately and publish completion. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch archive/dongsoo-motion --single-branch https://github.com/KIM-WAN-TAE/soomac2.0.git
+cd soomac2.0
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+request, response = Path('src/dongsoo_interfaces/srv/DongSooExecutor.srv').read_text().split('---')
+print(request.strip())
+print('response', response.strip())
+PY
+```
+
+Expect a three-value position, look, time and wrist fields, followed by `bool success`.
+
+### Run the system
+
+Install the ROS 2 package dependencies first. Keep the hardware driver off. In a second sourced terminal, inspect `ros2 topic echo /motor/position --once`.
+
+```bash
+colcon build --base-paths src --packages-up-to dongsoo_py_pkg
+source install/setup.bash
+ros2 run dongsoo_py_pkg motor_dummy
+```
 
 ## What to inspect
 
