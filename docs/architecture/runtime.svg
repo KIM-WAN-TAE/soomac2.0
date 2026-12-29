@@ -1,77 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
-<title id="title">Disambiguating the tool axis</title><desc id="desc">A box provides an unsigned axis. The two end regions identify the handle and tip. Depth supplies the 3D center independently of the direction score.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
+<title id="title">Disambiguating the tool axis</title><desc id="desc">A rotated rectangle shows the long axis but leaves two possible directions. The detector first compares widths at opposite ends. A close match brings thickness and taper into the decision. Depth then locates the midpoint in 3D.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="96" r="3.7" fill="#365573"/>
-<path d="M432 236 L432 244 Q432 256 420 256 L277 256 Q265 256 265 268 L265 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="236" r="3.7" fill="#365573"/>
-<path d="M528 236 L528 244 Q528 256 540 256 L683 256 Q695 256 695 268 L695 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="236" r="3.7" fill="#365573"/>
-<path d="M265 376 L265 412 Q265 424 277 424 L420 424 Q432 424 432 436 L432 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="376" r="3.7" fill="#365573"/>
-<path d="M695 376 L695 412 Q695 424 683 424 L540 424 Q528 424 528 436 L528 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="376" r="3.7" fill="#365573"/>
-<path d="M480 516 L480 538 Q480 550 468 550 L277 550 Q265 550 265 562 L265 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="516" r="3.7" fill="#365573"/>
-<path d="M265 656 L265 692 Q265 704 277 704 L420 704 Q432 704 432 716 L432 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="656" r="3.7" fill="#365573"/>
-<path d="M695 656 L695 692 Q695 704 683 704 L540 704 Q528 704 528 716 L528 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="656" r="3.7" fill="#365573"/>
-<text x="544" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">mask points</text>
-<text x="265" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">end A</text>
-<text x="695" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">end B</text>
-<text x="265" y="402" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">shape A</text>
-<text x="695" y="402" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">shape B</text>
-<text x="372" y="540" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">handle · tip</text>
-<text x="265" y="682" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">midpoint · roll</text>
-<text x="695" y="682" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">deprojection</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="24" width="440" height="72" rx="36"/>
+<g id="key">
+<rect x="237" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="293.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="358" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="426.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<path d="M502 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
+<text x="563.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check</text>
+<rect x="633" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="696.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
+<path d="M432 292 L432 300 Q432 312 420 312 L277 312 Q265 312 265 324 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="292" r="3.7" fill="#425c75"/>
+<path d="M528 292 L528 300 Q528 312 540 312 L683 312 Q695 312 695 324 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="292" r="3.7" fill="#425c75"/>
+<path d="M265 432 L265 468 Q265 480 277 480 L420 480 Q432 480 432 492 L432 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="432" r="3.7" fill="#425c75"/>
+<path d="M695 432 L695 468 Q695 480 683 480 L540 480 Q528 480 528 492 L528 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="432" r="3.7" fill="#425c75"/>
+<path d="M480 572 L480 594 Q480 606 468 606 L277 606 Q265 606 265 618 L265 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="572" r="3.7" fill="#425c75"/>
+<path d="M265 712 L265 748 Q265 760 277 760 L420 760 Q432 760 432 772 L432 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="712" r="3.7" fill="#425c75"/>
+<path d="M695 712 L695 748 Q695 760 683 760 L540 760 Q528 760 528 772 L528 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="712" r="3.7" fill="#425c75"/>
+<text x="544" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">mask points</text>
+<text x="265" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">end A</text>
+<text x="695" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">end B</text>
+<text x="265" y="458" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">shape A</text>
+<text x="695" y="458" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">shape B</text>
+<text x="372" y="596" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">handle · tip</text>
+<text x="265" y="738" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">midpoint · roll</text>
+<text x="695" y="738" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">recover 3D location</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="260" y="80" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Tool instance mask</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">Convex hull · oriented rectangle</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="164" width="456" height="72" rx="9"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Tool mask</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Fit a rotated rectangle to the outline</text>
+<g id="node-B" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="220" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">Major-axis projection</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Form bands at opposite ends</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="304" width="368" height="72" rx="9"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">Project along the long axis</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">Sample a narrow region at each end</text>
+<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="360" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="338" font-size="21" font-weight="700" fill="#132f4b">Head band</text>
-<text x="265" y="362" font-size="17.5" font-weight="400" fill="#284762">Width · radius · taper</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="304" width="368" height="72" rx="9"/>
+<text x="265" y="394" font-size="21" font-weight="700" fill="#123f77">First end</text>
+<text x="265" y="418" font-size="17.5" font-weight="400" fill="#123f77">Width, radius and taper</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="511" y="360" width="368" height="72" rx="9"/>
 </g>
-<text x="695" y="338" font-size="21" font-weight="700" fill="#132f4b">Tail band</text>
-<text x="695" y="362" font-size="17.5" font-weight="400" fill="#284762">Width · radius · taper</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M275 444 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
+<text x="695" y="394" font-size="21" font-weight="700" fill="#123f77">Opposite end</text>
+<text x="695" y="418" font-size="17.5" font-weight="400" fill="#123f77">Width, radius and taper</text>
+<g id="node-E" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M275 500 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
 </g>
-<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">choose_handle_tip</text>
-<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">Width first · combine scores for close widths</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="584" width="368" height="72" rx="9"/>
+<text x="480" y="534" font-size="21" font-weight="700" fill="#7a4505">choose_handle_tip</text>
+<text x="480" y="558" font-size="17.5" font-weight="400" fill="#7a4505">Compare widths, then resolve close scores</text>
+<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="640" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="618" font-size="21" font-weight="700" fill="#132f4b">Directed axis</text>
-<text x="265" y="642" font-size="17.5" font-weight="400" fill="#284762">Handle → tip · smooth roll</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="584" width="352" height="72" rx="36"/>
+<text x="265" y="674" font-size="21" font-weight="700" fill="#123f77">Handle-to-tip direction</text>
+<text x="265" y="698" font-size="17.5" font-weight="400" fill="#123f77">Smooth the roll angle</text>
+<g id="node-G" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="519" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="618" font-size="21" font-weight="700" fill="#132f4b">Aligned depth</text>
-<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">Median depth · intrinsics</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="724" width="440" height="72" rx="36"/>
+<text x="695" y="674" font-size="21" font-weight="700" fill="#2b435e">Aligned depth</text>
+<text x="695" y="698" font-size="17.5" font-weight="400" fill="#2b435e">Median depth and camera calibration</text>
+<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="260" y="780" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">/info/array/target_obj_array</text>
-<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">3D midpoint (m) · roll (°)</text>
+<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">/info/array/target_obj_array</text>
+<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">3D midpoint (m) · roll (°)</text>
 </g></svg>

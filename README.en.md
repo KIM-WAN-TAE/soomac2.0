@@ -8,7 +8,7 @@ I developed the perception logic for defining a grasp frame. Blocks use the top 
 
 ## System architecture
 
-The block path recovers a surface frame. The tool path estimates a 3D center and roll. The two ROS 2 nodes subscribe to different request topics.
+**Why do blocks and tools need different grasp estimates?** Read the two columns independently. A block has a flat top that defines a 3D frame. A tool has two ends, so the detector compares their shapes to identify the handle and estimate the roll angle.
 
 [![Block frames and tool orientation from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -19,16 +19,22 @@ The block path recovers a surface frame. The tool path estimates a 3D center and
 flowchart TB
     A(["Block request · /zeus/string/block_order"])
     B(["Tool request · /info/string/obj_name"])
-    C["block_detect_node.py · Aligned RGB-D · block mask"]
-    D["tool_detect.py · Aligned RGB-D · tool mask"]
-    E["Surface points · Deproject · remove outliers"]
-    F["Oriented box · Convex hull · major axis"]
-    G["Plane + PCA · RANSAC · camera X reference"]
-    H["choose_handle_tip · Compare both end bands"]
-    I["Block frame · Origin · orthogonal axes"]
-    J["Tool center · Median depth · roll"]
-    K(["/zeus/array/block_pose · /zeus/xyzrpy/block_pose"])
+    C["block_detect_node.py · Extract the block from aligned RGB-D"]
+    D["tool_detect.py · Extract the tool from aligned RGB-D"]
+    E["Top surface points · Reconstruct 3D points and remove outliers"]
+    F["Oriented box · Find the long axis of the tool mask"]
+    G["Plane fit and principal axes · Fit with RANSAC and align to camera X"]
+    H["choose_handle_tip · Compare the two ends of the tool"]
+    I["Block frame · Origin and three perpendicular axes"]
+    J["Tool center and angle · Use median depth and handle direction"]
+    K(["/zeus/array/block_pose · Pose also on /zeus/xyzrpy/block_pose"])
     L(["/info/array/target_obj_array · x, y, z (m) · roll (°)"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,D,E,F,G,H,I,J operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class K,L result
     A -->|"block order"| C
     B -->|"tool name"| D
     C -->|"depth + intrinsics"| E
@@ -37,8 +43,8 @@ flowchart TB
     F -->|"end bands"| H
     G -->|"normal + major axis"| I
     H -->|"handle → tip"| J
-    I -->|"matrix · XYZRPY"| K
-    J -->|"Float32MultiArray"| L
+    I -->|"matrix and pose"| K
+    J -->|"position and roll"| L
 ```
 
 </details>
@@ -53,7 +59,7 @@ flowchart TB
 
 ### Tool orientation
 
-A box provides an unsigned axis. The two end regions identify the handle and tip. Depth supplies the 3D center independently of the direction score.
+**Which end is the handle?** A rotated rectangle shows the long axis but leaves two possible directions. The detector first compares widths at opposite ends. A close match brings thickness and taper into the decision. Depth then locates the midpoint in 3D.
 
 [![Disambiguating the tool axis](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -62,14 +68,22 @@ A box provides an unsigned axis. The two end regions identify the handle and tip
 
 ```mermaid
 flowchart TB
-    A(["Tool instance mask · Convex hull · oriented rectangle"])
-    B["Major-axis projection · Form bands at opposite ends"]
-    C["Head band · Width · radius · taper"]
-    D["Tail band · Width · radius · taper"]
-    E{"choose_handle_tip · Width first · combine scores for close widths"}
-    F["Directed axis · Handle → tip · smooth roll"]
-    G(["Aligned depth · Median depth · intrinsics"])
+    A(["Tool mask · Fit a rotated rectangle to the outline"])
+    B["Project along the long axis · Sample a narrow region at each end"]
+    C["First end · Width, radius and taper"]
+    D["Opposite end · Width, radius and taper"]
+    E{"choose_handle_tip · Compare widths, then resolve close scores"}
+    F["Handle-to-tip direction · Smooth the roll angle"]
+    G(["Aligned depth · Median depth and camera calibration"])
     H(["/info/array/target_obj_array · 3D midpoint (m) · roll (°)"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,G source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class B,C,D,F operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class E decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class H result
     A -->|"mask points"| B
     B -->|"end A"| C
     B -->|"end B"| D
@@ -77,7 +91,7 @@ flowchart TB
     D -->|"shape B"| E
     E -->|"handle · tip"| F
     F -->|"midpoint · roll"| H
-    G -->|"deprojection"| H
+    G -->|"recover 3D location"| H
 ```
 
 </details>
