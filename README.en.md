@@ -8,6 +8,11 @@ This team snapshot connects task selection with camera readiness. It exposes bot
 
 This ROS 1 snapshot preserves the task and camera interfaces from the original team workspace. Inspect the topics before using newer ROS 2 examples.
 
+[![Task selection and camera readiness](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["/task_name"] --> B["TaskTailor"]
@@ -17,6 +22,8 @@ C --> E["/rgb_frame and /depth_frame"]
 C --> F["/vision"]
 B --> G["/done"]
 ```
+
+</details>
 
 ### Component interfaces
 
