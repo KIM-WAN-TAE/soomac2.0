@@ -8,7 +8,7 @@ The team tracked the detected block and the drop zone separately. In the timed c
 
 ## System architecture
 
-The mission combines the block pose and drop point. The return path uses `/zeus/string/service_done`. The client translates a topic message into a service request and relays the result. Gripper commands use a separate topic.
+**What triggers the next block movement?** The mission requests a block and combines its pose with the drop location. The arm client calls `/zeus_exec` and reports the result on `/zeus/string/service_done`. Follow the dashed return path to see when the mission can advance.
 
 [![ZEUS block selection and arm execution](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -20,22 +20,28 @@ flowchart TB
     A(["Block vision · /zeus/array/block_pose"])
     B(["Drop zone · /zeus/array/drop_point"])
     C(["Arm feedback · joint_state · xy_state"])
-    D["zeus_main_control · cal_base_to_cam · advance_step"]
+    D["zeus_main_control · Choose a pickup pose and the next task step"]
     E["Block request · /zeus/string/block_order"]
     F(["Gripper · /zeus/string/gripper_command"])
-    G["zeus_client · ZeusMainCommand"]
-    H["zeus_server · /zeus_exec · ZeusExecutor"]
+    G["zeus_client · Convert topic data to a request"]
+    H["zeus_server · Execute arm motion · /zeus_exec"]
     I(["/zeus/string/binary_command · String · motion command"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,E,G,H operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class F,I result
     A -->|"pose"| D
     B -->|"target"| D
     C -->|"state"| D
     D -->|"order"| E
     D -->|"command"| F
     D -->|"/zeus/custom/client_command"| G
-    G -->|"service call"| H
+    G -->|"ZeusExecutor"| H
     H -->|"publish"| I
-    E -.->|" request"| A
-    G -.->|" service_done"| D
+    E -.->|"request block"| A
+    G -.->|"service_done"| D
 ```
 
 </details>

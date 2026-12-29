@@ -1,90 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
-<title id="title">ZEUS block selection and arm execution</title><desc id="desc">The mission combines the block pose and drop point. The client translates a topic message into a service request and relays the result. Gripper commands use a separate topic.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
+<title id="title">ZEUS block selection and arm execution</title><desc id="desc">The mission requests a block and combines its pose with the drop location. The arm client calls /zeus_exec and reports the result on /zeus/string/service_done. Follow the dashed return path to see when the mission can advance.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M190 96 L190 132 Q190 144 202 144 L372 144 Q384 144 384 156 L384 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M384 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="190" cy="96" r="3.7" fill="#365573"/>
-<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="96" r="3.7" fill="#365573"/>
-<path d="M770 96 L770 132 Q770 144 758 144 L588 144 Q576 144 576 156 L576 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M576 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="770" cy="96" r="3.7" fill="#365573"/>
-<path d="M384 236 L384 244 Q384 256 372 256 L202 256 Q190 256 190 268 L190 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M190 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="384" cy="236" r="3.7" fill="#365573"/>
-<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="236" r="3.7" fill="#365573"/>
-<path d="M576 236 L576 244 Q576 256 588 256 L758 256 Q770 256 770 268 L770 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="576" cy="236" r="3.7" fill="#365573"/>
-<path d="M770 376 L770 398 Q770 410 758 410 L707 410 Q695 410 695 422 L695 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="770" cy="376" r="3.7" fill="#365573"/>
-<path d="M695 516 L695 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="516" r="3.7" fill="#365573"/>
-<path d="M56 340 L34 340 Q22 340 22 328 L22 72 Q22 60 34 60 L57 60" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M63 60 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
-<circle cx="56" cy="340" r="3.7" fill="#365573"/>
-<path d="M904 340 L926 340 Q938 340 938 328 L938 212 Q938 200 926 200 L715 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M709 200 l11.0 -5.5 l0 11 Z" fill="#365573"/>
-<circle cx="904" cy="340" r="3.7" fill="#365573"/>
-<text x="190" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pose</text>
-<text x="517" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">target</text>
-<text x="770" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state</text>
-<text x="190" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">order</text>
-<text x="534" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">command</text>
-<text x="770" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/zeus/custom/client_command</text>
-<text x="732" y="400" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">service call</text>
-<text x="739" y="555" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">publish</text>
-<text x="33" y="200" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 200)"> request</text>
-<text x="927" y="270" font-size="17" font-weight="700" fill="#365573" transform="rotate(-90 927 270)"> service_done</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="64" y="24" width="252" height="72" rx="36"/>
+<g id="key">
+<rect x="224" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="280.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="345" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="413.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<rect x="490" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="553.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+<path d="M619 31 h27" stroke="#425c75" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M651 31 l-8 -5 v10 Z" fill="#425c75"/>
+<text x="699.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Feedback</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M190 152 L190 188 Q190 200 202 200 L372 200 Q384 200 384 212 L384 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M384 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="190" cy="152" r="3.7" fill="#425c75"/>
+<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
+<path d="M770 152 L770 188 Q770 200 758 200 L588 200 Q576 200 576 212 L576 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M576 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="770" cy="152" r="3.7" fill="#425c75"/>
+<path d="M384 292 L384 300 Q384 312 372 312 L202 312 Q190 312 190 324 L190 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="384" cy="292" r="3.7" fill="#425c75"/>
+<path d="M480 292 L480 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="292" r="3.7" fill="#425c75"/>
+<path d="M576 292 L576 300 Q576 312 588 312 L758 312 Q770 312 770 324 L770 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="576" cy="292" r="3.7" fill="#425c75"/>
+<path d="M770 432 L770 454 Q770 466 758 466 L707 466 Q695 466 695 478 L695 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="770" cy="432" r="3.7" fill="#425c75"/>
+<path d="M695 572 L695 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="572" r="3.7" fill="#425c75"/>
+<path d="M56 396 L34 396 Q22 396 22 384 L22 128 Q22 116 34 116 L57 116" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M63 116 l-11.0 5.5 l0 -11 Z" fill="#425c75"/>
+<circle cx="56" cy="396" r="3.7" fill="#425c75"/>
+<path d="M904 396 L926 396 Q938 396 938 384 L938 268 Q938 256 926 256 L715 256" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M709 256 l11.0 -5.5 l0 11 Z" fill="#425c75"/>
+<circle cx="904" cy="396" r="3.7" fill="#425c75"/>
+<text x="190" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pose</text>
+<text x="517" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">target</text>
+<text x="770" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state</text>
+<text x="190" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">order</text>
+<text x="534" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">command</text>
+<text x="770" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/zeus/custom/client_command</text>
+<text x="732" y="456" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">ZeusExecutor</text>
+<text x="739" y="611" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">publish</text>
+<text x="33" y="256" font-size="17" font-weight="700" fill="#425c75" transform="rotate(90 33 256)">request block</text>
+<text x="927" y="326" font-size="17" font-weight="700" fill="#425c75" transform="rotate(-90 927 326)">service_done</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="64" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="190" y="58" font-size="21" font-weight="700" fill="#132f4b">Block vision</text>
-<text x="190" y="82" font-size="17.5" font-weight="400" fill="#284762">/zeus/array/block_pose</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="354" y="24" width="252" height="72" rx="36"/>
+<text x="190" y="114" font-size="21" font-weight="700" fill="#2b435e">Block vision</text>
+<text x="190" y="138" font-size="17.5" font-weight="400" fill="#2b435e">/zeus/array/block_pose</text>
+<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="354" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Drop zone</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">/zeus/array/drop_point</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="644" y="24" width="252" height="72" rx="36"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Drop zone</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">/zeus/array/drop_point</text>
+<g id="node-C" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="644" y="80" width="252" height="72" rx="36"/>
 </g>
-<text x="770" y="58" font-size="21" font-weight="700" fill="#132f4b">Arm feedback</text>
-<text x="770" y="82" font-size="17.5" font-weight="400" fill="#284762">joint_state · xy_state</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="164" width="456" height="72" rx="9"/>
+<text x="770" y="114" font-size="21" font-weight="700" fill="#2b435e">Arm feedback</text>
+<text x="770" y="138" font-size="17.5" font-weight="400" fill="#2b435e">joint_state · xy_state</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="220" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">zeus_main_control</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">cal_base_to_cam · advance_step</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="56" y="304" width="268" height="72" rx="9"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">zeus_main_control</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">Choose a pickup pose and the next task step</text>
+<g id="node-E" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="56" y="360" width="268" height="72" rx="9"/>
 </g>
-<text x="190" y="338" font-size="21" font-weight="700" fill="#132f4b">Block request</text>
-<text x="190" y="362" font-size="17.5" font-weight="400" fill="#284762">/zeus/string/block_order</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="354" y="304" width="252" height="72" rx="36"/>
+<text x="190" y="394" font-size="21" font-weight="700" fill="#123f77">Block request</text>
+<text x="190" y="418" font-size="17.5" font-weight="400" fill="#123f77">/zeus/string/block_order</text>
+<g id="node-F" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="354" y="360" width="252" height="72" rx="36"/>
 </g>
-<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">Gripper</text>
-<text x="480" y="362" font-size="15.4" font-weight="400" fill="#284762">/zeus/string/gripper_command</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="636" y="304" width="268" height="72" rx="9"/>
+<text x="480" y="394" font-size="21" font-weight="700" fill="#085949">Gripper</text>
+<text x="480" y="418" font-size="15.4" font-weight="400" fill="#085949">/zeus/string/gripper_command</text>
+<g id="node-G" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="636" y="360" width="268" height="72" rx="9"/>
 </g>
-<text x="770" y="338" font-size="21" font-weight="700" fill="#132f4b">zeus_client</text>
-<text x="770" y="362" font-size="17.5" font-weight="400" fill="#284762">ZeusMainCommand</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="444" width="368" height="72" rx="9"/>
+<text x="770" y="394" font-size="21" font-weight="700" fill="#123f77">zeus_client</text>
+<text x="770" y="418" font-size="17.5" font-weight="400" fill="#123f77">Convert topic data to a request</text>
+<g id="node-H" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="511" y="500" width="368" height="72" rx="9"/>
 </g>
-<text x="695" y="478" font-size="21" font-weight="700" fill="#132f4b">zeus_server</text>
-<text x="695" y="502" font-size="17.5" font-weight="400" fill="#284762">/zeus_exec · ZeusExecutor</text>
-<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="584" width="352" height="72" rx="36"/>
+<text x="695" y="534" font-size="21" font-weight="700" fill="#123f77">zeus_server</text>
+<text x="695" y="558" font-size="17.5" font-weight="400" fill="#123f77">Execute arm motion · /zeus_exec</text>
+<g id="node-I" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="519" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="618" font-size="21" font-weight="700" fill="#132f4b">/zeus/string/binary_command</text>
-<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">String · motion command</text>
+<text x="695" y="674" font-size="21" font-weight="700" fill="#085949">/zeus/string/binary_command</text>
+<text x="695" y="698" font-size="17.5" font-weight="400" fill="#085949">String · motion command</text>
 </g></svg>
