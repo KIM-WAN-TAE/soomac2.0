@@ -10,6 +10,11 @@ The robot must find a requested tool, hand it over and put it back. A return dep
 
 The controller owns task progress. The vision node resolves one requested tool, while the arm service and gripper return independent completion signals.
 
+[![Tool retrieval and return](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["/zeus/string/llm_cmd"] --> B["zeus_control_main"]
@@ -22,6 +27,8 @@ B --> F["Gripper"]
 F -->|/zeus/string/gripper_done| B
 B --> G["/task/done"]
 ```
+
+</details>
 
 ### Component interfaces
 

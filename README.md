@@ -10,6 +10,11 @@
 
 The controller owns task progress. The vision node resolves one requested tool, while the arm service and gripper return independent completion signals.
 
+[![Tool retrieval and return](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart TD
 A["/zeus/string/llm_cmd"] --> B["zeus_control_main"]
@@ -22,6 +27,8 @@ B --> F["Gripper"]
 F -->|/zeus/string/gripper_done| B
 B --> G["/task/done"]
 ```
+
+</details>
 
 ### Component interfaces
 
