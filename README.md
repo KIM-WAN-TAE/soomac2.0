@@ -6,7 +6,7 @@
 
 ## System architecture
 
-The client owns task progress in this prototype. It sends motion through `/zeus_exec` and addresses the gripper separately. The server uses joint and Cartesian feedback.
+**Which commands go to the arm and which go to the gripper?** `ZeusClientNode` reads the detected block, its destination and the current arm state. Follow the right branch for motion through `/zeus_exec`. The other two branches send gripper commands and target angles.
 
 [![ZEUS client and executor](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -18,11 +18,17 @@ flowchart TB
     A(["Block pose · /zeus/array/block_pose"])
     B(["Drop zone · /zeus/array/drop_point"])
     C(["Arm feedback · joint_state · xy_state"])
-    D["ZeusClientNode · Select block · transform pose · sequence moves"]
+    D["ZeusClientNode · Choose the block and plan the next move"]
     E(["Gripper · /zeus/string/gripper_command"])
-    F(["Wrist angle · /zeus/string/target_angle"])
-    G["zeus_server · ZeusExecutor"]
+    F(["Gripper target angle · /zeus/string/target_angle"])
+    G["zeus_server · Execute the arm request"]
     H(["/zeus/string/binary_command · String · arm motion"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,G operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class E,F,H result
     A -->|"pose"| D
     B -->|"target"| D
     C -->|"state"| D
@@ -30,7 +36,7 @@ flowchart TB
     D -->|"angle"| F
     D -->|"/zeus_exec"| G
     G -->|"publish"| H
-    C -.->|" joint_state · xy_state"| G
+    C -.->|"joint and Cartesian feedback"| G
 ```
 
 </details>
