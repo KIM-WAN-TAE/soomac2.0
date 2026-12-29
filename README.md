@@ -6,7 +6,7 @@
 
 ## System architecture
 
-The coordinator combines the tool pose with the camera transform. It tracks arm and gripper completion independently before publishing `/task/done`.
+**How does a tool request turn into a completed delivery?** Read the three paths as separate exchanges. Vision returns the selected tool’s pose, the arm client reports motion completion and the gripper acknowledges its command. The coordinator uses the response for the active step before deciding whether to continue or publish `/task/done`.
 
 [![DongSoo tool request and acknowledgements](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -18,15 +18,23 @@ flowchart TB
     A(["Language command · /aiot/string/llm_cmd"])
     B(["Camera transform · /aiot/matrix/camera"])
     C(["Motor feedback · present_motor_pulse"])
-    D["dongsoo_command_centor.py · llm_callback · cam_coor_callback"]
+    D["dongsoo_command_centor.py · Choose the tool and dispatch the current step"]
     E["tool_detect.py · /aiot/string/tool_info"]
     F["dongsoo_client_node · /aiot/custom/command"]
     G["Gripper · /aiot/string/gripper_command"]
-    H["cam_callback · /aiot/array/tool_pose"]
+    H["Tool pose callback · /aiot/array/tool_pose"]
     I["dongsoo_server_node · dongsoo_executor"]
     J["Gripper callback · /aiot/string/gripper_done"]
-    K{"Coordinator · loop() · /aiot/string/client_done"}
+    K{"Coordinator · loop() · Check arm result on /aiot/string/client_done"}
     L(["/task/done · String · task complete"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,E,F,G,H,I,J operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class K decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class L result
     A -->|"JSON"| D
     B -->|"matrix"| D
     C -->|"state"| D
@@ -37,10 +45,10 @@ flowchart TB
     F -->|"DongSooExecutor"| I
     G -->|"completion"| J
     H -->|"target pose"| K
-    I -->|"result via client"| K
+    I -->|"arm result via client"| K
     J -->|"gripper state"| K
     K -->|"finished"| L
-    K -.->|" dispatch next step"| D
+    K -.->|"start the next step"| D
 ```
 
 </details>
