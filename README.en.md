@@ -8,6 +8,11 @@ The team integrated tool selection, camera transforms and arm control. This bran
 
 The command coordinator joins language intent, a camera transform and tool observations. Hardware completion arrives on independent arm and gripper channels.
 
+[![Tool delivery with DongSoo](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["/aiot/string/llm_cmd"] --> B["Command coordinator"]
@@ -20,6 +25,8 @@ E -->|/aiot/string/client_done| B
 B --> G["Gripper"]
 G -->|/aiot/string/gripper_done| B
 ```
+
+</details>
 
 ### Component interfaces
 
