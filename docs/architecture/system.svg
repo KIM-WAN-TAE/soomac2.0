@@ -1,106 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
-<title id="title">Tool retrieval and return</title><desc id="desc">Arm and gripper commands originate at the mission coordinator.</desc>
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
-<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">ZEUS   /   ROS 2   /   COMPONENT VIEW</text>
-<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">Tool retrieval and return</text>
-<g transform="translate(895 0)">
-<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
-<path d="M45 99H264M59 93H121L114 78H66ZM76 74L103 27L128 37L104 76ZM132 18L202 42L198 60L122 39ZM205 58L216 70M189 77L215 62L237 77M189 77V89M237 77V89" fill="none" stroke="#74a6cd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="90" cy="73" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="90" cy="73" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="117" cy="28" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="117" cy="28" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="201" cy="50" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="201" cy="50" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<path d="M197 81L212 74L228 81V95L212 102L197 95ZM197 81L212 88L228 81M212 88V102" fill="none" stroke="#76e5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
+<title id="title">ZEUS tool selection and return</title><desc id="desc">The controller saves the pickup pose for a later return. Arm service results and gripper completion arrive on separate topics.</desc>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
+<path d="M190 96 L190 132 Q190 144 202 144 L372 144 Q384 144 384 156 L384 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M384 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="96" r="3.7" fill="#365573"/>
+<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="96" r="3.7" fill="#365573"/>
+<path d="M770 96 L770 132 Q770 144 758 144 L588 144 Q576 144 576 156 L576 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M576 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="96" r="3.7" fill="#365573"/>
+<path d="M384 236 L384 244 Q384 256 372 256 L202 256 Q190 256 190 268 L190 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="384" cy="236" r="3.7" fill="#365573"/>
+<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="236" r="3.7" fill="#365573"/>
+<path d="M576 236 L576 244 Q576 256 588 256 L758 256 Q770 256 770 268 L770 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="576" cy="236" r="3.7" fill="#365573"/>
+<path d="M190 376 L190 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="376" r="3.7" fill="#365573"/>
+<path d="M480 376 L480 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="376" r="3.7" fill="#365573"/>
+<path d="M770 376 L770 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="376" r="3.7" fill="#365573"/>
+<path d="M190 516 L190 552 Q190 564 202 564 L372 564 Q384 564 384 576 L384 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M384 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="516" r="3.7" fill="#365573"/>
+<path d="M480 516 L480 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="516" r="3.7" fill="#365573"/>
+<path d="M770 516 L770 552 Q770 564 758 564 L588 564 Q576 564 576 576 L576 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M576 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="516" r="3.7" fill="#365573"/>
+<path d="M480 656 L480 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="656" r="3.7" fill="#365573"/>
+<path d="M252 620 L34 620 Q22 620 22 608 L22 212 Q22 200 34 200 L245 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M251 200 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
+<circle cx="252" cy="620" r="3.7" fill="#365573"/>
+<text x="190" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">JSON</text>
+<text x="505" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">cm</text>
+<text x="770" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state</text>
+<text x="190" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">tool request</text>
+<text x="543" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">arm request</text>
+<text x="770" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">gripper request</text>
+<text x="254" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">RGB-D pose</text>
+<text x="550" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">ZeusExecutor</text>
+<text x="710" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">completion</text>
+<text x="190" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">target pose</text>
+<text x="556" y="555" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">result via client</text>
+<text x="770" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">gripper state</text>
+<text x="526" y="695" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">finished</text>
+<text x="33" y="410" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 410)"> dispatch next step</text>
+<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="64" y="24" width="252" height="72" rx="36"/>
 </g>
-<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
-<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
-<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">MISSION COORDINATION</text>
-<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(70 213) scale(0.9167)">
-<path d="M3 4h18v13H9l-5 4v-4H3ZM7 9h10M7 13h6" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="190" y="58" font-size="21" font-weight="700" fill="#132f4b">Language command</text>
+<text x="190" y="82" font-size="17.5" font-weight="400" fill="#284762">/zeus/string/llm_cmd</text>
+<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="354" y="24" width="252" height="72" rx="36"/>
 </g>
-<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">LANGUAGE INPUT</text>
-<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Tool request</text>
-<text x="70" y="299" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/zeus/string/llm_cmd</text>
-<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(470 213) scale(0.9167)">
-<path d="M3 12h5q4 0 4-4t4-4h5m-4-3 4 3-4 3M8 12q4 0 4 4t4 4h5m-4-3 4 3-4 3" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Measurement</text>
+<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">/zeus/float/length_val</text>
+<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="644" y="24" width="252" height="72" rx="36"/>
 </g>
-<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">COORDINATOR</text>
-<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Mission state</text>
-<text x="470" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Pickup and return phases</text>
-<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(870 213) scale(0.9167)">
-<path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="770" y="58" font-size="21" font-weight="700" fill="#132f4b">Arm feedback</text>
+<text x="770" y="82" font-size="17.5" font-weight="400" fill="#284762">joint_state · xy_state</text>
+<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="164" width="456" height="72" rx="9"/>
 </g>
-<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">TOOL DETECTION</text>
-<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Tool pose</text>
-<text x="870" y="299" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/zeus/array/tool_pos</text>
-<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
-<rect x="246" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
-<text x="263.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
-<text x="293" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="279">ARM AND GRIPPER CONTROL</text>
-<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(70 499) scale(0.9167)">
-<path d="M3 21h11M6 20l1-4 5-6-4-3M12 20l-1-4 5-7-6-5M5 3h5v5H5ZM5 6H3v5l2 2m-2-2-2 2M10 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">zeus_control_main</text>
+<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">llm_callback · return_goal_memory</text>
+<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="56" y="304" width="268" height="72" rx="9"/>
 </g>
-<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">GRIPPER</text>
-<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Finger control</text>
-<text x="70" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Separate actuator channel</text>
-<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(470 499) scale(0.9167)">
-<path d="M2 5h5v5H2ZM2 15h5v5H2ZM17 9h5v6h-5ZM7 7l10 4M7 17l10-4M12 5v14" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="190" y="338" font-size="21" font-weight="700" fill="#132f4b">tool_detect.py</text>
+<text x="190" y="362" font-size="17.5" font-weight="400" fill="#284762">/zeus/string/tool_info</text>
+<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="346" y="304" width="268" height="72" rx="9"/>
 </g>
-<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">SERVICE CLIENT</text>
-<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Dispatch motion</text>
-<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">ZeusMainCommand</text>
-<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(870 499) scale(0.9167)">
-<path d="M4 7h16v13H4ZM12 7V3m-2 0h4M8 12h1m6 0h1m-7 4h6M1 11v5m22-5v5" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">zeus_client</text>
+<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">/zeus/custom/client_command</text>
+<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="636" y="304" width="268" height="72" rx="9"/>
 </g>
-<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">SERVICE SERVER</text>
-<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Execute request</text>
-<text x="870" y="585" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/zeus_exec</text>
-<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">request</text>
-<path d="M751 241L847 241" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 241) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="227" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">select</text>
-<path d="M849 281L753 281" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(753 281) rotate(180.0)" fill="#b14c18"/>
-<text x="800.0" y="307" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#b14c18" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">pose</text>
-<path d="M586 326L586 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(586 481) rotate(90.0)" fill="#405573"/>
-<text x="573" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="168">arm target</text>
-<path d="M614 482L614 327" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(614 327) rotate(-90.0)" fill="#b14c18"/>
-<text x="627" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#b14c18" font-weight="600" letter-spacing="0" text-anchor="start" data-limit="168">completion</text>
-<path d="M751 547L847 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 547) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">service</text>
-<path d="M505 326V378.0Q505 391.0 492 391.0H213Q200 391.0 200 404.0" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M200 404.0L200 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(200 481) rotate(90.0)" fill="#405573"/>
-<text x="352.5" y="382.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="243">gripper</text>
-<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
-<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
-<path d="M248 681L293 681" fill="none" stroke="#b14c18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(293 681) rotate(0.0)" fill="#b14c18"/>
-<text x="305" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#b14c18" font-weight="600" letter-spacing="0" text-anchor="start">Return path</text>
-<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="710">Arm and gripper commands originate at the mission coordinator.</text>
-</svg>
+<text x="770" y="338" font-size="21" font-weight="700" fill="#132f4b">Gripper</text>
+<text x="770" y="362" font-size="17.5" font-weight="400" fill="#284762">/zeus/string/gripper_command</text>
+<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="56" y="444" width="268" height="72" rx="9"/>
+</g>
+<text x="190" y="478" font-size="21" font-weight="700" fill="#132f4b">tool_callback</text>
+<text x="190" y="502" font-size="17.5" font-weight="400" fill="#284762">/zeus/array/tool_pos</text>
+<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="346" y="444" width="268" height="72" rx="9"/>
+</g>
+<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">zeus_server</text>
+<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">/zeus_exec</text>
+<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="636" y="444" width="268" height="72" rx="9"/>
+</g>
+<text x="770" y="478" font-size="21" font-weight="700" fill="#132f4b">Gripper callback</text>
+<text x="770" y="502" font-size="17.5" font-weight="400" fill="#284762">/zeus/string/gripper_done</text>
+<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M275 584 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
+</g>
+<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">Controller · advance_step</text>
+<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">/zeus/string/service_done</text>
+<g id="node-L" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="260" y="724" width="440" height="72" rx="36"/>
+</g>
+<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">/task/done</text>
+<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">String · task complete</text>
+</g></svg>

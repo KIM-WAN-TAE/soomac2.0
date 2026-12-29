@@ -8,24 +8,41 @@ The robot must find a requested tool, hand it over and put it back. A return dep
 
 ## System architecture
 
-The controller owns task progress. The vision node resolves one requested tool, while the arm service and gripper return independent completion signals.
+The controller saves the pickup pose for a later return. Arm service results and gripper completion arrive on separate topics.
 
-[![Tool retrieval and return](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS tool selection and return](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["/zeus/string/llm_cmd"] --> B["zeus_control_main"]
-B -->|/zeus/string/tool_info| C["Tool detector"]
-C -->|/zeus/array/tool_pos| B
-B -->|/zeus/custom/client_command| D["Arm client"]
-D -->|/zeus_exec| E["Arm server"]
-D -->|/zeus/string/service_done| B
-B --> F["Gripper"]
-F -->|/zeus/string/gripper_done| B
-B --> G["/task/done"]
+flowchart TB
+    A(["Language command · /zeus/string/llm_cmd"])
+    B(["Measurement · /zeus/float/length_val"])
+    C(["Arm feedback · joint_state · xy_state"])
+    D["zeus_control_main · llm_callback · return_goal_memory"]
+    E["tool_detect.py · /zeus/string/tool_info"]
+    F["zeus_client · /zeus/custom/client_command"]
+    G["Gripper · /zeus/string/gripper_command"]
+    H["tool_callback · /zeus/array/tool_pos"]
+    I["zeus_server · /zeus_exec"]
+    J["Gripper callback · /zeus/string/gripper_done"]
+    K{"Controller · advance_step · /zeus/string/service_done"}
+    L(["/task/done · String · task complete"])
+    A -->|"JSON"| D
+    B -->|"cm"| D
+    C -->|"state"| D
+    D -->|"tool request"| E
+    D -->|"arm request"| F
+    D -->|"gripper request"| G
+    E -->|"RGB-D pose"| H
+    F -->|"ZeusExecutor"| I
+    G -->|"completion"| J
+    H -->|"target pose"| K
+    I -->|"result via client"| K
+    J -->|"gripper state"| K
+    K -->|"finished"| L
+    K -.->|" dispatch next step"| D
 ```
 
 </details>
