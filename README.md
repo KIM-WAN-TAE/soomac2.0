@@ -6,20 +6,31 @@
 
 ## System architecture
 
-This early design places block selection, drop-zone handling and service calls in the client. Later branches move the mission logic into its own coordinator.
+The client owns task progress in this prototype. It sends motion through `/zeus_exec` and addresses the gripper separately. The server uses joint and Cartesian feedback.
 
-[![Early ZEUS arm controller](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS client and executor](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Block pose and drop point"] --> B["ZeusClientNode"]
-C["Joint and Cartesian state"] --> B
-B -->|/zeus_exec| D["Zeus server"]
-B --> E["Gripper command and target angle"]
-D --> F["Binary command topic"]
+flowchart TB
+    A(["Block pose · /zeus/array/block_pose"])
+    B(["Drop zone · /zeus/array/drop_point"])
+    C(["Arm feedback · joint_state · xy_state"])
+    D["ZeusClientNode · Select block · transform pose · sequence moves"]
+    E(["Gripper · /zeus/string/gripper_command"])
+    F(["Wrist angle · /zeus/string/target_angle"])
+    G["zeus_server · ZeusExecutor"]
+    H(["/zeus/string/binary_command · String · arm motion"])
+    A -->|"pose"| D
+    B -->|"target"| D
+    C -->|"state"| D
+    D -->|"command"| E
+    D -->|"angle"| F
+    D -->|"/zeus_exec"| G
+    G -->|"publish"| H
+    C -.->|" joint_state · xy_state"| G
 ```
 
 </details>
