@@ -10,6 +10,11 @@ The team tracked the detected block and the drop zone separately. In the timed c
 
 The block task separates mission decisions from service execution. The mission requests a pose, sends the arm command and listens for completion before the next step.
 
+[![Picking and placing blocks](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["zeus_main_control"] -->|/zeus/string/block_order| B["Block vision"]
@@ -19,6 +24,8 @@ C -->|/zeus_exec| D["zeus_server"]
 C -->|/zeus/string/service_done| A
 A -->|/zeus/string/gripper_command| E["Gripper"]
 ```
+
+</details>
 
 ### Component interfaces
 
