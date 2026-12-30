@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="ko" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
 <title id="title">ZEUS · RGB-D · 블록의 표면 방향과 공구의 손잡이 추정</title><desc id="desc">블록 요청 · 컬러 영상에서 블록 영역 분리 · 공구 요청 · 공구 외곽에 회전 사각형 맞추기 · 윗면 추정 · 깊이로 3차원 점을 복원해 평면 추정 · 손잡이 판별 · 긴 축의 양 끝 모양을 비교 · 평면 위 점이 50개 이상일 때만 발행 · 윗면의 법선과 주축으로 방향 결정 · 공구 중심과 각도 계산 · 깊이 중앙값과 손잡이 방향 이용 · 블록 위치와 세 축 · /zeus/array/block_pose · 공구 중심과 손목 회전각 · /info/array/target_obj_array</desc>
-<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c5a8c"/></marker></defs>
 <rect x="0" y="0" width="920" height="566" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="693">블록의 표면 방향과 공구의 손잡이 추정</text>
-<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="140">ZEUS · RGB-D</text>
-<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
-<rect x="30.0" y="84" width="414.0" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="237.0" y="121" font-size="24" fill="#182e45" text-anchor="middle" font-weight="700" data-max="381.0">블록 요청</text>
-<text x="237.0" y="150" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">컬러 영상에서 블록 영역 분리</text>
-<rect x="476.0" y="84" width="414.0" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="683.0" y="121" font-size="24" fill="#182e45" text-anchor="middle" font-weight="700" data-max="381.0">공구 요청</text>
-<text x="683.0" y="150" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">공구 외곽에 회전 사각형 맞추기</text>
-<rect x="30.0" y="206" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="237.0" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">윗면 추정</text>
-<text x="237.0" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">깊이로 3차원 점을 복원해 평면 추정</text>
-<rect x="476.0" y="206" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="683.0" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">손잡이 판별</text>
-<text x="683.0" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">긴 축의 양 끝 모양을 비교</text>
-<path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="328" width="414.0" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
-<text x="237.0" y="365" font-size="24" fill="#754107" text-anchor="middle" font-weight="700" data-max="381.0">평면 위 점이 50개 이상일 때만 발행</text>
-<text x="237.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">윗면의 법선과 주축으로 방향 결정</text>
-<rect x="476.0" y="328" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="683.0" y="365" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">공구 중심과 각도 계산</text>
-<text x="683.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">깊이 중앙값과 손잡이 방향 이용</text>
-<path d="M237.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="237.0" y="487" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="381.0">블록 위치와 세 축</text>
-<text x="237.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">/zeus/array/block_pose</text>
-<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="683.0" y="487" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="381.0">공구 중심과 손목 회전각</text>
-<text x="683.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">/info/array/target_obj_array</text>
-<path d="M237.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="30" y="48" font-size="28" fill="#152b42" text-anchor="start" font-weight="700" data-max="693">블록의 표면 방향과 공구의 손잡이 추정</text>
+<text x="890" y="47" font-size="20" fill="#2c5a8c" text-anchor="end" font-weight="700" data-max="140">ZEUS · RGB-D</text>
+<path d="M30 67H890" fill="none" stroke="#cdddef" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="30.0" y="84" width="414.0" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="237.0" y="121" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">블록 요청</text>
+<text x="237.0" y="150" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">컬러 영상에서 블록 영역 분리</text>
+<rect x="476.0" y="84" width="414.0" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="683.0" y="121" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">공구 요청</text>
+<text x="683.0" y="150" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">공구 외곽에 회전 사각형 맞추기</text>
+<rect x="30.0" y="206" width="414.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="237.0" y="243" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">윗면 추정</text>
+<text x="237.0" y="272" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">깊이로 3차원 점을 복원해 평면 추정</text>
+<rect x="476.0" y="206" width="414.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="683.0" y="243" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">손잡이 판별</text>
+<text x="683.0" y="272" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">긴 축의 양 끝 모양을 비교</text>
+<path d="M237.0 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="328" width="414.0" height="88" rx="8" fill="#bdd3ea" stroke="#3c7bbe" stroke-width="1.6"/>
+<text x="237.0" y="365" font-size="24" fill="#162d46" text-anchor="middle" font-weight="700" data-max="381.0">평면 위 점이 50개 이상일 때만 발행</text>
+<text x="237.0" y="394" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">윗면의 법선과 주축으로 방향 결정</text>
+<rect x="476.0" y="328" width="414.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="683.0" y="365" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">공구 중심과 각도 계산</text>
+<text x="683.0" y="394" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">깊이 중앙값과 손잡이 방향 이용</text>
+<path d="M237.0 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="237.0" y="487" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="381.0">블록 위치와 세 축</text>
+<text x="237.0" y="516" font-size="20" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="382.0">/zeus/array/block_pose</text>
+<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="683.0" y="487" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="381.0">공구 중심과 손목 회전각</text>
+<text x="683.0" y="516" font-size="20" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="382.0">/info/array/target_obj_array</text>
+<path d="M237.0 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 </svg>
