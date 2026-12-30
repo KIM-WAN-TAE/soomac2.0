@@ -55,11 +55,11 @@ flowchart TB
     H["ControlNode.py · Move to the camera pose and handle targets"]
     J(["/action_req · Request a motion · action_info"])
     K(["/start · Start a motion · action_info"])
-    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    classDef source fill:#f3f7fb,stroke:#96b9de,color:#18324e,stroke-width:2px
     class A,B,C source
-    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    classDef operation fill:#e0eaf5,stroke:#709fd2,color:#18324e,stroke-width:2px
     class D,E,F,H operation
-    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    classDef result fill:#22466d,stroke:#22466d,color:#ffffff,stroke-width:2px
     class G,J,K result
     A -->|"name_callback"| D
     B -->|"RGB-D"| D
