@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-공구를 건네줄 때 본 위치가 나중에 돌려놓을 목적지가 됩니다. 제어기는 반납할 때 사용자가 내민 위치와 처음 보관했던 칸을 따로 관리합니다.
+처음 공구를 집을 때 가장 가까운 보관 칸을 **공구 이름과 함께 저장**합니다. 반납 시에는 영상으로 집을 위치를 다시 찾고, 저장한 칸을 내려놓을 위치로 사용합니다.
 
-[![ZEUS · 공구를 빌려준 뒤 원래 칸에 돌려놓기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ZEUS · 공구의 현재 위치와 반납 위치 관리](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

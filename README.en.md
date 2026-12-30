@@ -24,9 +24,9 @@ This robot retrieves a tool and returns it to its original storage slot. It keep
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-The original pickup location determines where a tool goes back. The controller keeps that storage slot separate from the position where the user hands it back.
+At pickup, the controller **stores the nearest slot under the tool’s name**. On return, a fresh detection tells the arm where to pick up the tool, and the saved slot tells it where to put it back.
 
-[![ZEUS · Returning a borrowed tool to its slot](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS · Tracking the tool and remembering its return slot](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
