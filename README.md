@@ -52,11 +52,11 @@ flowchart TB
     F(["Gripper target angle · /zeus/string/target_angle"])
     G["zeus_server · Execute the arm request"]
     H(["/zeus/string/binary_command · String · arm motion"])
-    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    classDef source fill:#f3f7fb,stroke:#96b9de,color:#18324e,stroke-width:2px
     class A,B,C source
-    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    classDef operation fill:#e0eaf5,stroke:#709fd2,color:#18324e,stroke-width:2px
     class D,G operation
-    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    classDef result fill:#22466d,stroke:#22466d,color:#ffffff,stroke-width:2px
     class E,F,H result
     A -->|"pose"| D
     B -->|"target"| D

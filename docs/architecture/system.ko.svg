@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="ko" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
 <title id="title">ZEUS · 팔 이동과 그리퍼 제어의 분리</title><desc id="desc">블록 자세 · 집을 위치와 방향 · 목적지 · 내려놓을 지점 · 로봇 상태 · 관절각과 팔 위치 · 다음 동작 선택 · ZEUS 클라이언트가 현재 자세에서 이동할 목표를 결정 · 팔 이동 요청 · /zeus_exec에 좌표계와 자세 전달 · 그리퍼 요청 · 열기·닫기 동작과 목표 각도 지정 · 팔 제어기에 명령 발행 · /zeus/string/binary_command · 두 토픽으로 나누어 발행 · gripper_command · target_angle</desc>
-<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c5a8c"/></marker></defs>
 <rect x="0" y="0" width="920" height="566" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="777">팔 이동과 그리퍼 제어의 분리</text>
-<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="56">ZEUS</text>
-<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
-<rect x="30.0" y="84" width="265.3333333333333" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="162.66666666666666" y="121" font-size="22.5" fill="#182e45" text-anchor="middle" font-weight="700" data-max="232.33333333333331">블록 자세</text>
-<text x="162.66666666666666" y="150" font-size="19" fill="#30465d" text-anchor="middle" font-weight="400" data-max="233.33333333333331">집을 위치와 방향</text>
-<rect x="327.3333333333333" y="84" width="265.3333333333333" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="460.0" y="121" font-size="22.5" fill="#182e45" text-anchor="middle" font-weight="700" data-max="232.33333333333331">목적지</text>
-<text x="460.0" y="150" font-size="19" fill="#30465d" text-anchor="middle" font-weight="400" data-max="233.33333333333331">내려놓을 지점</text>
-<rect x="624.6666666666666" y="84" width="265.3333333333333" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="757.3333333333333" y="121" font-size="22.5" fill="#182e45" text-anchor="middle" font-weight="700" data-max="232.33333333333331">로봇 상태</text>
-<text x="757.3333333333333" y="150" font-size="19" fill="#30465d" text-anchor="middle" font-weight="400" data-max="233.33333333333331">관절각과 팔 위치</text>
-<rect x="73.0" y="206" width="774.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="460.0" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="741.0">다음 동작 선택</text>
-<text x="460.0" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="742.0">ZEUS 클라이언트가 현재 자세에서 이동할 목표를 결정</text>
-<path d="M162.66666666666666 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M460.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M757.3333333333333 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="328" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="237.0" y="365" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">팔 이동 요청</text>
-<text x="237.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">/zeus_exec에 좌표계와 자세 전달</text>
-<rect x="476.0" y="328" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="683.0" y="365" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">그리퍼 요청</text>
-<text x="683.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">열기·닫기 동작과 목표 각도 지정</text>
-<path d="M237.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="237.0" y="487" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="381.0">팔 제어기에 명령 발행</text>
-<text x="237.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">/zeus/string/binary_command</text>
-<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="683.0" y="487" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="381.0">두 토픽으로 나누어 발행</text>
-<text x="683.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">gripper_command · target_angle</text>
-<path d="M237.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="30" y="48" font-size="28" fill="#152b42" text-anchor="start" font-weight="700" data-max="777">팔 이동과 그리퍼 제어의 분리</text>
+<text x="890" y="47" font-size="20" fill="#2c5a8c" text-anchor="end" font-weight="700" data-max="56">ZEUS</text>
+<path d="M30 67H890" fill="none" stroke="#cdddef" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="30.0" y="84" width="265.3333333333333" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="162.66666666666666" y="121" font-size="22.5" fill="#18324e" text-anchor="middle" font-weight="700" data-max="232.33333333333331">블록 자세</text>
+<text x="162.66666666666666" y="150" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="233.33333333333331">집을 위치와 방향</text>
+<rect x="327.3333333333333" y="84" width="265.3333333333333" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="460.0" y="121" font-size="22.5" fill="#18324e" text-anchor="middle" font-weight="700" data-max="232.33333333333331">목적지</text>
+<text x="460.0" y="150" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="233.33333333333331">내려놓을 지점</text>
+<rect x="624.6666666666666" y="84" width="265.3333333333333" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="757.3333333333333" y="121" font-size="22.5" fill="#18324e" text-anchor="middle" font-weight="700" data-max="232.33333333333331">로봇 상태</text>
+<text x="757.3333333333333" y="150" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="233.33333333333331">관절각과 팔 위치</text>
+<rect x="73.0" y="206" width="774.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="460.0" y="243" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="741.0">다음 동작 선택</text>
+<text x="460.0" y="272" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="742.0">ZEUS 클라이언트가 현재 자세에서 이동할 목표를 결정</text>
+<path d="M162.66666666666666 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M460.0 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M757.3333333333333 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="328" width="414.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="237.0" y="365" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">팔 이동 요청</text>
+<text x="237.0" y="394" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">/zeus_exec에 좌표계와 자세 전달</text>
+<rect x="476.0" y="328" width="414.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="683.0" y="365" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">그리퍼 요청</text>
+<text x="683.0" y="394" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">열기·닫기 동작과 목표 각도 지정</text>
+<path d="M237.0 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="237.0" y="487" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="381.0">팔 제어기에 명령 발행</text>
+<text x="237.0" y="516" font-size="20" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="382.0">/zeus/string/binary_command</text>
+<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="683.0" y="487" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="381.0">두 토픽으로 나누어 발행</text>
+<text x="683.0" y="516" font-size="20" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="382.0">gripper_command · target_angle</text>
+<path d="M237.0 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 </svg>
