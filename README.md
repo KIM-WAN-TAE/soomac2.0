@@ -18,16 +18,25 @@
 
 **팀 구현과 역할** · 팀 제어기와 도구 인식 모듈 사이의 연결을 다룹니다. 아래 예제로 장비를 연결하기 전에 좌표 계산부터 확인할 수 있습니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**How does a tool request turn into a completed delivery?** Read the three paths as separate exchanges. Vision returns the selected tool’s pose, the arm client reports motion completion and the gripper acknowledges its command. The coordinator uses the response for the active step before deciding whether to continue or publish `/task/done`.
+## 시스템 아키텍처
 
-[![DongSoo tool request and acknowledgements](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+공구 이름만으로는 팔을 움직일 수 없습니다. AIoT 제어기는 요청한 공구의 현재 위치를 알아낸 뒤 이동과 파지를 순서대로 지시합니다.
+
+1. **요청 해석** · `/aiot/string/llm_cmd`에서 작업 모드와 공구를 읽고 실행 순서를 정합니다. `/aiot/string/tool_info`로 찾을 공구를 인식기에 알립니다.
+2. **위치 변환** · 인식기가 `/aiot/array/tool_pose`로 카메라 기준 위치를 돌려줍니다. 제어기는 카메라 변환 행렬로 로봇 기준 좌표를 구하고 현재 모터 위치를 참고해 목표를 만듭니다.
+3. **동작 분배** · 팔 목표는 클라이언트가 `dongsoo_executor`로 전달합니다. 손가락을 열거나 닫는 단계에서는 `/aiot/string/gripper_command`를 사용합니다.
+4. **완료 처리** · 팔의 `client_done`과 그리퍼의 `gripper_done`은 같은 대기 상태를 갱신합니다. 성공 응답이 오면 다음 단계로 넘어가고 마지막 단계 뒤에 `/task/done`을 보냅니다.
+
+[![AIoT · 공구 전달 로봇 통합 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -70,15 +79,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Coordinator](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) | Intent, transform and tool pose | Dispatch arm and gripper requests using separate message types. |
-| [Tool detector](src/dongsoo_vision_pkg/dongsoo_vision_pkg/tool_detect.py) | Tool selection | Publish a pose under the AIoT namespace. |
-| [Client](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py) | DongSooCommand | Invoke the executor and report client completion. |
+| [제어기](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) | 의도·변환 행렬·공구 자세 | 팔과 그리퍼에 서로 다른 메시지를 보냅니다. |
+| [공구 인식기](src/dongsoo_vision_pkg/dongsoo_vision_pkg/tool_detect.py) | 공구 이름 | 카메라 기준 공구 자세를 발행합니다. |
+| [클라이언트](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py) | 팔 이동 명령 | 실행 서비스를 호출하고 이동 결과를 알립니다. |
 
-[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py)
+[`dongsoo_command_centor.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_command_centor.py) · [`tool_detect.py`](src/dongsoo_vision_pkg/dongsoo_vision_pkg/tool_detect.py) · [`dongsoo_client_node.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dongsoo_client_node.py) · [`dh_module.py`](src/dongsoo_control_pkg/dongsoo_control_pkg/dh_module.py)
 
 </details>
 
