@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-블록을 어디서 집고 어디에 놓을지는 미션 노드가 정합니다. 실제 팔 이동은 별도 서비스가 맡고, 이동 결과가 돌아와야 다음 단계가 시작됩니다.
+블록 자세와 내려놓을 위치는 서로 다른 시점에 도착할 수 있습니다. 제어기는 두 값을 따로 저장하고, **배치 지점이 비어 있으면 좌표를 다시 요청**합니다. 팔 이동은 서비스 완료 응답에 맞춰 진행합니다.
 
-[![ZEUS · 블록을 찾아 집고 지정한 곳에 놓기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ZEUS · 블록 위치와 배치 지점의 독립 처리](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

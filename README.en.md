@@ -24,9 +24,9 @@ This competition task sorts blocks by color. It converts a camera observation in
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-The mission node decides where to pick up and place each block. A separate service moves the arm, and its result determines when the sequence can advance.
+Block pose and drop position can arrive at different times. The controller stores them separately and **requests the drop coordinates again if missing**. Motion advances when the arm service reports completion.
 
-[![ZEUS · Picking a block and placing it at a target](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS · Handling pick and drop positions independently](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
