@@ -18,16 +18,24 @@
 
 **팀 구현과 역할** · 팀의 초기 실험입니다. `TaskTailor.py`의 빈 목록에 인덱스로 쓰는 부분과 반복 범위 계산은 수정이 필요합니다. 아래 예제는 서비스 정의만 확인합니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**How does a saved task reach the camera?** `TaskTailor` and `VisionNode` both listen to `/task_name`. The left path describes how the archive intends to save a task file. The right path loads that file and sends coordinates when the robot is ready. This snapshot has not been verified end to end.
+## 시스템 아키텍처
 
-[![Task preparation and ROS 1 vision callbacks](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+같은 작업 이름을 두 노드가 따로 받습니다. 하나는 시연 사진을 작업 파일로 만들고, 다른 하나는 이미 저장된 파일을 읽어 로봇에 좌표를 보내도록 설계했습니다.
+
+1. **작업 생성 경로** · `TaskTailor`가 시연 사진에서 물체를 분리하고 사진 사이에서 같은 물체를 찾습니다. 가장 크게 이동한 물체와 놓인 위치를 집기·놓기 단계로 저장하고 `/done`을 보내는 구조입니다.
+2. **저장 파일 선택** · `VisionNode`도 `/task_name`을 직접 받아 해당 작업의 JSON과 참조 영상을 읽습니다. 이 노드가 읽을 파일은 미리 준비해야 합니다. 현재 생성 코드에는 목록 처리 오류가 있습니다.
+3. **좌표 전달** · 팔에 관측 자세를 요청한 뒤 `/camera_ready`를 기다립니다. 준비 신호가 도착하면 현재 단계의 물체를 찾고 집기·놓기 좌표를 `/vision`으로 보냅니다. 전체 자동 실행은 검증되지 않았습니다.
+
+[![SooMAC · ROS 1 작업 선택과 카메라 관측 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -59,15 +67,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Task selection](src/vision/TaskTailor.py) | Task name | Inspect task loading and the completion topic. |
-| [Vision](src/vision/VisionNode.py) | Camera status and task events | Publish RGB and depth separately from vision results. |
-| [Control](src/control/ControlNode.py) | Action information | Inspect `/action_req` and `/start` against the [message types](msg/). |
+| [작업 선택](src/vision/TaskTailor.py) | 작업 이름 | 작업 파일을 생성하고 준비를 알리도록 설계한 초기 코드입니다. |
+| [비전 노드](src/vision/VisionNode.py) | 카메라와 작업 상태 | 영상과 물체 좌표를 별도 토픽으로 보냅니다. |
+| [제어 노드](src/control/ControlNode.py) | 동작 정보 | 동작 요청과 시작 신호를 메시지 정의와 대조합니다. |
 
-[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+[`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py) · [`msg/`](msg/) · [`DefineTask.srv`](srv/DefineTask.srv)
 
 </details>
 

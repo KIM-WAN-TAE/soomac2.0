@@ -22,7 +22,13 @@ This ROS 1 prototype explores how before-and-after images can describe a pick-an
 
 ## System architecture
 
-**How does a saved task reach the camera?** `TaskTailor` and `VisionNode` both listen to `/task_name`. The left path describes how the archive intends to save a task file. The right path loads that file and sends coordinates when the robot is ready. This snapshot has not been verified end to end.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+Two nodes receive the same task name independently. One is intended to turn demonstration images into a task file. The other reads an existing file and supplies coordinates to the robot.
+
+1. **Author a task** · The intended `TaskTailor` path segments and matches objects across images. It uses the largest displacement to infer a pick and a destination, writes the steps to JSON and signals preparation on `/done`.
+2. **Load an existing task** · `VisionNode` independently receives `/task_name` and loads the matching JSON and reference images. Prepare the file in advance because list-handling errors interrupt the authoring path in this snapshot.
+3. **Supply coordinates** · Request an observation pose and wait for `/camera_ready`. Once ready, locate the object for the current step and send pick and place coordinates on `/vision`. End-to-end execution remains unverified.
 
 [![Task preparation and ROS 1 vision callbacks](docs/architecture/system.svg)](docs/architecture/system.svg)
 
