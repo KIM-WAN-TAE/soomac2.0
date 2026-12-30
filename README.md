@@ -18,18 +18,25 @@
 
 **주요 기여** · 대회팀을 이끌며 블록과 공구의 파지 자세 추정을 맡았습니다. 아래 구조도는 팀의 ROS 1 시스템을 설명합니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects use different message interfaces.
+## 시스템 아키텍처
 
-**When does the camera send the next target?** `VisionNode` requests a camera pose. When `ControlNode` responds on `/camera_ready`, vision advances one step and publishes the object coordinates. Color and depth images continue to stream independently.
+**한국어** · [English](README.en.md#system-architecture)
 
-[![SooMAC ROS 1 camera and motion handshake](docs/architecture/system.svg)](docs/architecture/system.svg)
+기본 브랜치의 ROS 1 시스템은 영상을 계속 보내면서도 팔이 관측 자세에 도착했을 때만 다음 작업 좌표를 계산합니다. ROS 2 대회용 인식기는 별도 브랜치에 있습니다.
+
+1. **작업 불러오기** · `/task_name`이 들어오면 비전 노드가 해당 작업의 참조 이미지와 JSON을 엽니다. 각 단계에는 집을 물체와 놓을 위치가 있습니다. RealSense의 컬러·깊이 영상은 별도로 계속 발행합니다.
+2. **관측 시점 맞추기** · 비전 노드가 `/camera_pose`로 자세 변경을 요청합니다. 제어 노드는 팔이 관측 위치에 도착하면 `/camera_ready`로 응답합니다. 이 신호가 다음 단계로 넘어가는 기준입니다.
+3. **좌표에서 동작으로** · 비전 노드가 현재 영상에서 물체를 찾고 `/vision`으로 좌표를 보냅니다. 제어 노드는 이 좌표를 동작 요청으로 바꿔 `/action_req`와 `/start`로 전달합니다.
+4. **다음 단계 준비** · 동작 피드백에 따라 다시 관측 자세를 잡고 다음 물체를 찾습니다. `/task_complete`를 받으면 비전 노드가 작업 상태를 초기화합니다.
+
+[![SooMAC | 블록과 공구의 파지 자세 추정 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -65,15 +72,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [VisionNode](src/vision/VisionNode.py) | Task name, camera status and RGB-D | Expose vision results and image streams for inspection. |
-| [ControlNode](src/control/ControlNode.py) | `/vision`, `/camera_pose` and motion feedback | Publish `/camera_ready` for the next observation and send motion requests on `/action_req` and `/start`. |
-| [Interfaces](msg/) | ROS 1 message definitions | Compare with the [service definitions](srv/) before changing a node boundary. |
+| [비전 노드](src/vision/VisionNode.py) | 작업 이름·카메라 상태·컬러와 깊이 | 작업 좌표와 영상 스트림을 따로 보냅니다. |
+| [제어 노드](src/control/ControlNode.py) | 좌표·자세 요청·동작 피드백 | 관측 준비를 알리고 팔 동작을 요청합니다. |
+| [메시지 정의](msg/) | ROS 1 메시지 | 노드 사이의 필드와 서비스 정의를 함께 확인합니다. |
 
-[`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py) · [`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py)
+[`VisionNode.py`](src/vision/VisionNode.py) · [`ControlNode.py`](src/control/ControlNode.py) · [`msg/`](msg/) · [`srv/`](srv/) · [`DefineTask.srv`](srv/DefineTask.srv) · [`TaskTailor.py`](src/vision/TaskTailor.py)
 
 </details>
 

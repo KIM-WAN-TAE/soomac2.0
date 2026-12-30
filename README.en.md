@@ -22,9 +22,14 @@ This repository connects camera observations to pick-and-place actions. The defa
 
 ## System architecture
 
-This diagram covers the ROS 1 default branch. The ROS 2 ZEUS projects use different message interfaces.
+[한국어](README.md#시스템-아키텍처) · **English**
 
-**When does the camera send the next target?** `VisionNode` requests a camera pose. When `ControlNode` responds on `/camera_ready`, vision advances one step and publishes the object coordinates. Color and depth images continue to stream independently.
+The ROS 1 default branch streams images continuously but computes the next task coordinates only when the arm reaches its observation pose. The ROS 2 competition detectors live on a separate branch.
+
+1. **Load the task** · On `/task_name`, vision opens the reference images and JSON steps. Each step identifies an object and a destination. RealSense color and depth streams run independently.
+2. **Synchronize observation** · Vision requests a viewing pose on `/camera_pose`. Control moves the arm and responds on `/camera_ready`. That response advances the task step.
+3. **Turn coordinates into motion** · Vision locates the object in the current image and publishes coordinates on `/vision`. Control turns those coordinates into motion requests on `/action_req` and `/start`.
+4. **Advance or reset** · Motion feedback leads back to the observation pose for the next object. A `/task_complete` event resets the vision node’s task state.
 
 [![SooMAC ROS 1 camera and motion handshake](docs/architecture/system.svg)](docs/architecture/system.svg)
 
