@@ -24,9 +24,9 @@ This repository connects camera observations to pick-and-place actions. The defa
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-The ROS 1 default branch streams images continuously but computes the next task coordinates only when the arm reaches its observation pose. The ROS 2 competition detectors live on a separate branch.
+Images stream continuously. The ROS 1 vision node waits for **confirmation that the arm has reached the viewing pose** before locating the next object, avoiding measurements during motion. The ROS 2 detectors are on a separate branch.
 
-[![SooMac · ROS 1 · Timing vision with arm motion](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![SooMac · ROS 1 · Synchronizing vision with the arm pose](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>

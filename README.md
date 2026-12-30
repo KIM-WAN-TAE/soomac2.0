@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-기본 브랜치의 ROS 1 시스템은 영상을 계속 보내면서도 팔이 관측 자세에 도착했을 때만 다음 작업 좌표를 계산합니다. ROS 2 대회용 인식기는 별도 브랜치에 있습니다.
+카메라 영상은 계속 들어오지만 ROS 1 비전 노드는 **팔이 관측 자세에 도착했다는 응답**을 받은 뒤에야 다음 좌표를 계산합니다. 이동 중인 팔의 시점에서 다음 물체를 찾는 일을 피할 수 있습니다. ROS 2 인식기는 별도 브랜치에 있습니다.
 
-[![SooMac · ROS 1 · 팔이 관측 위치에 도착한 뒤의 동작](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![SooMac · ROS 1 · 팔의 관측 자세와 영상 처리 동기화](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
