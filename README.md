@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-공구 이름만으로는 팔을 움직일 수 없습니다. AIoT 제어기는 요청한 공구의 현재 위치를 알아낸 뒤 이동과 파지를 순서대로 지시합니다.
+공구 이름으로 인식 대상을 고르고 카메라 좌표를 로봇 좌표로 바꿉니다. 팔과 그리퍼는 서로 다른 토픽으로 응답하지만, 제어기는 **현재 동작의 성공 응답**을 받아야 다음 단계로 넘어갑니다.
 
-[![AIoT · 공구 요청이 팔 동작으로 바뀌는 과정](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![AIoT · 공구 위치 변환과 동작 순서 제어](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

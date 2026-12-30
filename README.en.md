@@ -24,9 +24,9 @@ This controller turns a request such as “bring the nippers” into a pickup se
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-A tool name alone gives the arm no destination. The AIoT coordinator first locates the requested tool and then sequences arm and gripper actions.
+The tool name selects the detection target. The controller converts its pose into robot coordinates. Arm and gripper responses arrive on different topics, but both paths require **a successful response for the current step** before advancing.
 
-[![AIoT · From a tool request to a robot action](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![AIoT · Tool localization and motion sequencing](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
