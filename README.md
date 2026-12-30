@@ -28,15 +28,20 @@
 
 기본 브랜치의 ROS 1 시스템은 영상을 계속 보내면서도 팔이 관측 자세에 도착했을 때만 다음 작업 좌표를 계산합니다. ROS 2 대회용 인식기는 별도 브랜치에 있습니다.
 
+[![SooMac · ROS 1 · 팔이 관측 위치에 도착한 뒤의 동작](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **작업 불러오기** · `/task_name`이 들어오면 비전 노드가 해당 작업의 참조 이미지와 JSON을 엽니다. 각 단계에는 집을 물체와 놓을 위치가 있습니다. RealSense의 컬러·깊이 영상은 별도로 계속 발행합니다.
 2. **관측 시점 맞추기** · 비전 노드가 `/camera_pose`로 자세 변경을 요청합니다. 제어 노드는 팔이 관측 위치에 도착하면 `/camera_ready`로 응답합니다. 이 신호가 다음 단계로 넘어가는 기준입니다.
 3. **좌표에서 동작으로** · 비전 노드가 현재 영상에서 물체를 찾고 `/vision`으로 좌표를 보냅니다. 제어 노드는 이 좌표를 동작 요청으로 바꿔 `/action_req`와 `/start`로 전달합니다.
 4. **다음 단계 준비** · 동작 피드백에 따라 다시 관측 자세를 잡고 다음 물체를 찾습니다. `/task_complete`를 받으면 비전 노드가 작업 상태를 초기화합니다.
 
-[![SooMAC | 블록과 공구의 파지 자세 추정 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
