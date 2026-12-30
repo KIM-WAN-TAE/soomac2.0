@@ -28,15 +28,20 @@
 
 공구를 건네줄 때 본 위치가 나중에 돌려놓을 목적지가 됩니다. 제어기는 반납할 때 사용자가 내민 위치와 처음 보관했던 칸을 따로 관리합니다.
 
+[![ZEUS · 공구를 빌려준 뒤 원래 칸에 돌려놓기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **작업 선택** · 언어 명령에서 공구와 전달·반납 모드를 읽습니다. 길이 측정값은 별도 입력입니다. 제어기가 `/zeus/string/tool_info`로 대상 이름을 보내면 인식기는 `/zeus/array/tool_pos`로 자세를 돌려줍니다.
 2. **보관 칸 기억** · 팔의 현재 관절각으로 카메라 좌표를 로봇 좌표로 바꿉니다. 처음 집을 때 `return_goal_memory()`가 물체의 y 좌표와 가장 가까운 보관 칸을 찾아 공구 이름에 연결합니다.
 3. **집기와 반납** · 전달할 때는 검출 위치에서 집어 사용자 쪽으로 이동합니다. 반납할 때는 공구를 새로 찾되 내려놓을 위치는 저장한 칸에서 가져옵니다. 팔 이동은 `/zeus_exec`, 그리퍼 동작은 별도 토픽을 사용합니다.
 4. **단계 완료** · 팔과 그리퍼의 응답은 서로 다른 토픽에서 같은 대기 상태를 갱신합니다. 응답을 받아 순서를 진행하고 마지막에 `/task/done`을 발행합니다.
 
-[![ZEUS 자유 미션 · 공구 요청부터 반납까지 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
