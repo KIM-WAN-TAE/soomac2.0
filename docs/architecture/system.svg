@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="734" viewBox="0 0 920 734" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
 <title id="title">AIoT · Tool localization and motion sequencing</title><desc id="desc">Select a tool and task · Read the tool name from the language command and request detection · Tool detection · Return the pose in the camera frame · Calibration and state · Camera transform and motor positions · Transform the pose and choose the next step · Dispatch an arm or gripper command for the current task step · Arm motion · dongsoo_executor → client_done · Open or close the gripper · gripper_command → gripper_done · Check the completion signal · Advance on success and publish /task/done after the last step · Next step</desc>
-<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c5a8c"/></marker></defs>
 <rect x="0" y="0" width="920" height="734" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="786">Tool localization and motion sequencing</text>
-<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="47">AIoT</text>
-<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
-<rect x="63.0" y="84" width="794.0" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="460.0" y="121" font-size="24" fill="#182e45" text-anchor="middle" font-weight="700" data-max="761.0">Select a tool and task</text>
-<text x="460.0" y="150" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="762.0">Read the tool name from the language command and request detection</text>
-<rect x="63.0" y="206" width="381.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="253.5" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="348.0">Tool detection</text>
-<text x="253.5" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="349.0">Return the pose in the camera frame</text>
-<rect x="476.0" y="206" width="381.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="666.5" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="348.0">Calibration and state</text>
-<text x="666.5" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="349.0">Camera transform and motor positions</text>
-<path d="M253.5 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M666.5 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="63.0" y="328" width="794.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="460.0" y="365" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="761.0">Transform the pose and choose the next step</text>
-<text x="460.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="762.0">Dispatch an arm or gripper command for the current task step</text>
-<path d="M253.5 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M666.5 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="63.0" y="450" width="381.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="253.5" y="487" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="348.0">Arm motion</text>
-<text x="253.5" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="349.0">dongsoo_executor → client_done</text>
-<rect x="476.0" y="450" width="381.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="666.5" y="487" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="348.0">Open or close the gripper</text>
-<text x="666.5" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="349.0">gripper_command → gripper_done</text>
-<path d="M253.5 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M666.5 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="63.0" y="572" width="794.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="460.0" y="609" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="761.0">Check the completion signal</text>
-<text x="460.0" y="638" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="762.0">Advance on success and publish /task/done after the last step</text>
-<path d="M253.5 538V569" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M666.5 538V569" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M857.0 616H884Q894 616 894 606V382Q894 372 884 372H860.0" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
-<path d="M369.239609375 703h36" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
-<text x="421.239609375" y="709" font-size="19" fill="#3a5872" text-anchor="start" font-weight="700" data-max="900">Next step</text>
+<text x="30" y="48" font-size="28" fill="#152b42" text-anchor="start" font-weight="700" data-max="786">Tool localization and motion sequencing</text>
+<text x="890" y="47" font-size="20" fill="#2c5a8c" text-anchor="end" font-weight="700" data-max="47">AIoT</text>
+<path d="M30 67H890" fill="none" stroke="#cdddef" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="63.0" y="84" width="794.0" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="460.0" y="121" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="761.0">Select a tool and task</text>
+<text x="460.0" y="150" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="762.0">Read the tool name from the language command and request detection</text>
+<rect x="63.0" y="206" width="381.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="253.5" y="243" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="348.0">Tool detection</text>
+<text x="253.5" y="272" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="349.0">Return the pose in the camera frame</text>
+<rect x="476.0" y="206" width="381.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="666.5" y="243" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="348.0">Calibration and state</text>
+<text x="666.5" y="272" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="349.0">Camera transform and motor positions</text>
+<path d="M253.5 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M666.5 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="63.0" y="328" width="794.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="460.0" y="365" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="761.0">Transform the pose and choose the next step</text>
+<text x="460.0" y="394" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="762.0">Dispatch an arm or gripper command for the current task step</text>
+<path d="M253.5 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M666.5 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="63.0" y="450" width="381.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="253.5" y="487" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="348.0">Arm motion</text>
+<text x="253.5" y="516" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="349.0">dongsoo_executor → client_done</text>
+<rect x="476.0" y="450" width="381.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="666.5" y="487" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="348.0">Open or close the gripper</text>
+<text x="666.5" y="516" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="349.0">gripper_command → gripper_done</text>
+<path d="M253.5 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M666.5 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="63.0" y="572" width="794.0" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="460.0" y="609" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="761.0">Check the completion signal</text>
+<text x="460.0" y="638" font-size="20" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="762.0">Advance on success and publish /task/done after the last step</text>
+<path d="M253.5 538V569" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M666.5 538V569" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M857.0 616H884Q894 616 894 606V382Q894 372 884 372H860.0" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+<path d="M369.239609375 703h36" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+<text x="421.239609375" y="709" font-size="19" fill="#1f3f61" text-anchor="start" font-weight="700" data-max="900">Next step</text>
 </svg>
