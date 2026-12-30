@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-카메라에서 찾은 공구의 위치가 하나의 서비스 요청이 되고, 서버에서 팔과 손목에 필요한 모터 명령으로 나뉩니다.
+카메라에서 본 공구 위치를 현재 관절값과 보정 행렬로 로봇 좌표로 변환합니다. 서버는 팔과 손목의 목표를 따로 보내고, 제어기는 **이동 완료 신호를 받은 뒤에만** 다음 자세를 요청합니다.
 
-[![Dongsoo · 카메라 좌표에서 팔과 손목 명령까지](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![Dongsoo · 검출 위치에서 팔과 손목의 목표 계산](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

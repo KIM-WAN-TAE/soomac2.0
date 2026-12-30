@@ -24,9 +24,9 @@ Use this ROS 2 branch to trace how one target becomes arm and wrist commands. A 
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-A tool location from the camera becomes one service request. The server splits it into separate arm and wrist motor commands.
+The controller combines joint feedback with camera calibration to express the tool pose in robot coordinates. The server sends separate arm and wrist targets, and the controller **waits for motion completion** before requesting the next pose.
 
-[![Dongsoo · From camera coordinates to motor targets](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Dongsoo · Converting tool detections into arm and wrist targets](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
