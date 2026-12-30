@@ -28,15 +28,20 @@
 
 블록을 어디서 집고 어디에 놓을지는 미션 노드가 정합니다. 실제 팔 이동은 별도 서비스가 맡고, 이동 결과가 돌아와야 다음 단계가 시작됩니다.
 
+[![ZEUS · 블록을 찾아 집고 지정한 곳에 놓기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **블록 요청** · `/zeus/string/block_order`로 인식할 대상을 요청합니다. 검출된 블록 자세와 내려놓을 지점은 서로 다른 토픽에서 받아 따로 저장합니다.
 2. **좌표 변환** · 카메라가 팔과 함께 움직이므로 관절각으로 카메라의 현재 자세를 구합니다. 화면에서 찾은 블록을 로봇 기준으로 옮겨 접근·집기·배치 목표를 정합니다.
 3. **명령 실행** · 미션 노드가 팔 목표를 클라이언트에 보내면 클라이언트는 `/zeus_exec`를 호출합니다. 서버가 하위 이동 명령을 발행하고, 그리퍼는 별도 토픽으로 열고 닫습니다.
 4. **순서 제어** · `/zeus/string/service_done`으로 이동 결과를 받습니다. 성공하면 다음 동작을 요청합니다. 놓을 위치가 아직 도착하지 않았다면 대기 뒤 `/zeus/string/drop_done`으로 `again`을 보내 좌표를 다시 요청합니다.
 
-[![ZEUS 공통 미션 · 블록 파지와 적재 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
