@@ -18,16 +18,25 @@
 
 **주요 기여** · 두 인식 방식을 구현했습니다. 공구 방향 평가에서 20회 중 18회 올바른 자세를 추정했습니다. 팔이 물체를 들기 전까지의 평가입니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Why do blocks and tools need different grasp estimates?** Read the two columns independently. A block has a flat top that defines a 3D frame. A tool has two ends, so the detector compares their shapes to identify the handle and estimate the roll angle.
+## 시스템 아키텍처
 
-[![Block frames and tool orientation from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+블록은 윗면에 수직으로 접근해야 하고 공구는 손잡이와 날을 구별해야 합니다. 두 인식 노드는 같은 종류의 컬러·깊이 영상을 각기 다른 파지 정보로 바꿉니다.
+
+1. **대상 선택** · 블록 요청은 `/zeus/string/block_order`, 공구 요청은 `/info/string/obj_name`으로 받습니다. 해당 노드가 영상에서 대상 영역을 분리한 뒤 같은 위치의 깊이를 읽습니다.
+2. **블록 경로** · 영역 안의 점을 3차원으로 복원하고 이상점을 제거합니다. RANSAC으로 윗면을 찾고 평면의 수직 방향과 면 위의 주축으로 좌표계를 만듭니다. 평면을 지지하는 점이 50개 미만이면 자세를 내보내지 않습니다.
+3. **공구 경로** · 회전 사각형의 긴 축 양끝을 비교해 손잡이 방향을 정합니다. 깊이의 중앙값과 카메라 보정값으로 공구 중심을 3차원으로 바꾸고 손목 회전각을 계산합니다.
+4. **결과 전달** · 블록은 `/zeus/array/block_pose`에 위치와 축을, 공구는 `/info/array/target_obj_array`에 중심 좌표(m)와 회전각(도)을 보냅니다. 팔의 이동 경로는 후속 제어기가 계산합니다.
+
+[![ZEUS · 블록과 공구의 파지 자세 추정 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -63,27 +72,14 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### 공구를 180도 돌려도 손잡이를 찾는 방법
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Block geometry](src/vision_node/vision_node/block_detect.py) | Masked depth and camera intrinsics | Estimate a surface frame. Resolve the sign of the principal axis relative to the camera. |
-| [Block node](src/vision_node/vision_node/block_detect_node.py) | `/zeus/string/block_order` and RGB-D | Publish matrix and pose on `/zeus/array/block_pose` and `/zeus/xyzrpy/block_pose`. |
-| [Tool node](src/vision_node/vision_node/tool_detect.py) | `/info/string/obj_name` and RGB-D | Send XYZ in meters and roll in degrees to `/info/array/target_obj_array`. |
+긴 축만 보면 두 끝의 방향이 모호합니다. 일반 공구는 폭 차이가 크면 넓은 쪽을 손잡이로 보고, 비슷하면 두께와 뾰족함까지 비교합니다. 버니어 캘리퍼스 전용 모드는 반대로 좁은 쪽을 선택합니다.
 
-[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
-
-</details>
-
-### Tool orientation
-
-**Which end is the handle?** A rotated rectangle shows the long axis but leaves two possible directions. The detector first compares widths at opposite ends. A close match brings thickness and taper into the decision. Depth then locates the midpoint in 3D.
-
-[![Disambiguating the tool axis](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![공구를 180도 돌려도 손잡이를 찾는 방법](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -112,6 +108,19 @@ flowchart TB
     F -->|"midpoint · roll"| H
     G -->|"recover 3D location"| H
 ```
+
+</details>
+
+<details>
+<summary>관련 소스와 인터페이스</summary>
+
+| 구성 요소 | 입력 | 처리와 출력 |
+| --- | --- | --- |
+| [블록 기하 계산](src/vision_node/vision_node/block_detect.py) | 깊이에서 복원한 점 | 특이점을 거르고 평면과 주축을 구합니다. |
+| [블록 노드](src/vision_node/vision_node/block_detect_node.py) | 블록 요청과 영상 | 중심과 직교하는 세 축으로 자세를 표현합니다. |
+| [공구 노드](src/vision_node/vision_node/tool_detect.py) | 공구 이름과 영상 | 중심은 미터, 손목 회전각은 도 단위로 보냅니다. |
+
+[`block_detect.py`](src/vision_node/vision_node/block_detect.py) · [`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
 
 </details>
 

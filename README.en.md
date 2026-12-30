@@ -22,7 +22,14 @@ After detecting an object, the robot still needs a wrist orientation. A block ca
 
 ## System architecture
 
-**Why do blocks and tools need different grasp estimates?** Read the two columns independently. A block has a flat top that defines a 3D frame. A tool has two ends, so the detector compares their shapes to identify the handle and estimate the roll angle.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+A block needs an approach axis perpendicular to its top. A tool needs a handle direction. Two independent detectors turn aligned color and depth images into different grasp descriptions.
+
+1. **Select the object** · Block requests arrive on `/zeus/string/block_order` and tool requests on `/info/string/obj_name`. The selected node isolates the object and samples aligned depth.
+2. **Block path** · Reconstruct 3D points and remove outliers. RANSAC fits the top plane. Its normal and in-plane principal axes define the grasp frame. Reject fits with fewer than 50 inliers.
+3. **Tool path** · Compare both ends of an oriented box to resolve the handle direction. Use median depth and camera calibration to reconstruct the 3D midpoint and compute wrist roll.
+4. **Send the result** · Publish the block frame on `/zeus/array/block_pose`, or the tool midpoint in meters and roll in degrees on `/info/array/target_obj_array`. The downstream controller plans the motion.
 
 [![Block frames and tool orientation from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -63,22 +70,9 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### Resolving the 180-degree ambiguity
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Block geometry](src/vision_node/vision_node/block_detect.py) | Masked depth and camera intrinsics | Estimate a surface frame. Resolve the sign of the principal axis relative to the camera. |
-| [Block node](src/vision_node/vision_node/block_detect_node.py) | `/zeus/string/block_order` and RGB-D | Publish matrix and pose on `/zeus/array/block_pose` and `/zeus/xyzrpy/block_pose`. |
-| [Tool node](src/vision_node/vision_node/tool_detect.py) | `/info/string/obj_name` and RGB-D | Send XYZ in meters and roll in degrees to `/info/array/target_obj_array`. |
-
-[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
-
-</details>
-
-### Tool orientation
-
-**Which end is the handle?** A rotated rectangle shows the long axis but leaves two possible directions. The detector first compares widths at opposite ends. A close match brings thickness and taper into the decision. Depth then locates the midpoint in 3D.
+The long axis alone has two possible directions. For ordinary tools, a clear width difference favors the wider end. Close widths trigger a comparison of thickness and taper. The caliper-specific mode selects the narrower end instead.
 
 [![Disambiguating the tool axis](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -112,6 +106,19 @@ flowchart TB
     F -->|"midpoint · roll"| H
     G -->|"recover 3D location"| H
 ```
+
+</details>
+
+<details>
+<summary>Component interfaces and source files</summary>
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Block geometry](src/vision_node/vision_node/block_detect.py) | Masked depth and camera intrinsics | Estimate a surface frame. Resolve the sign of the principal axis relative to the camera. |
+| [Block node](src/vision_node/vision_node/block_detect_node.py) | `/zeus/string/block_order` and RGB-D | Publish matrix and pose on `/zeus/array/block_pose` and `/zeus/xyzrpy/block_pose`. |
+| [Tool node](src/vision_node/vision_node/tool_detect.py) | `/info/string/obj_name` and RGB-D | Send XYZ in meters and roll in degrees to `/info/array/target_obj_array`. |
+
+[`block_detect_node.py`](src/vision_node/vision_node/block_detect_node.py) · [`tool_detect.py`](src/vision_node/vision_node/tool_detect.py) · [`setup.py`](src/vision_node/setup.py)
 
 </details>
 
