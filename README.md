@@ -28,15 +28,20 @@
 
 공구 이름만으로는 팔을 움직일 수 없습니다. AIoT 제어기는 요청한 공구의 현재 위치를 알아낸 뒤 이동과 파지를 순서대로 지시합니다.
 
+[![AIoT · 공구 요청이 팔 동작으로 바뀌는 과정](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **요청 해석** · `/aiot/string/llm_cmd`에서 작업 모드와 공구를 읽고 실행 순서를 정합니다. `/aiot/string/tool_info`로 찾을 공구를 인식기에 알립니다.
 2. **위치 변환** · 인식기가 `/aiot/array/tool_pose`로 카메라 기준 위치를 돌려줍니다. 제어기는 카메라 변환 행렬로 로봇 기준 좌표를 구하고 현재 모터 위치를 참고해 목표를 만듭니다.
 3. **동작 분배** · 팔 목표는 클라이언트가 `dongsoo_executor`로 전달합니다. 손가락을 열거나 닫는 단계에서는 `/aiot/string/gripper_command`를 사용합니다.
 4. **완료 처리** · 팔의 `client_done`과 그리퍼의 `gripper_done`은 같은 대기 상태를 갱신합니다. 성공 응답이 오면 다음 단계로 넘어가고 마지막 단계 뒤에 `/task/done`을 보냅니다.
 
-[![AIoT · 공구 전달 로봇 통합 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

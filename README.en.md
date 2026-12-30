@@ -26,15 +26,20 @@ This controller turns a request such as “bring the nippers” into a pickup se
 
 A tool name alone gives the arm no destination. The AIoT coordinator first locates the requested tool and then sequences arm and gripper actions.
 
+[![AIoT · From a tool request to a robot action](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Read the request** · Extract the mode and tool from `/aiot/string/llm_cmd`, choose the task sequence and tell the detector what to find on `/aiot/string/tool_info`.
 2. **Transform the pose** · The detector returns a camera-relative pose on `/aiot/array/tool_pose`. Apply the camera transform to obtain a robot-frame target and use current motor feedback to plan the move.
 3. **Dispatch each step** · The arm client forwards motion requests to `dongsoo_executor`. Opening or closing the fingers uses `/aiot/string/gripper_command` instead.
 4. **Finish the task** · Arm `client_done` and gripper `gripper_done` callbacks share one waiting state. A successful reply advances the sequence. The final step publishes `/task/done`.
 
-[![DongSoo tool request and acknowledgements](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
