@@ -26,14 +26,19 @@ This ROS 1 prototype explores how before-and-after images can describe a pick-an
 
 Two nodes receive the same task name independently. One is intended to turn demonstration images into a task file. The other reads an existing file and supplies coordinates to the robot.
 
+[![TaskTailor · Preparing and running a task](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Author a task** · The intended `TaskTailor` path segments and matches objects across images. It uses the largest displacement to infer a pick and a destination, writes the steps to JSON and signals preparation on `/done`.
 2. **Load an existing task** · `VisionNode` independently receives `/task_name` and loads the matching JSON and reference images. Prepare the file in advance because list-handling errors interrupt the authoring path in this snapshot.
 3. **Supply coordinates** · Request an observation pose and wait for `/camera_ready`. Once ready, locate the object for the current step and send pick and place coordinates on `/vision`. End-to-end execution remains unverified.
 
-[![Task preparation and ROS 1 vision callbacks](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB

@@ -28,14 +28,19 @@
 
 같은 작업 이름을 두 노드가 따로 받습니다. 하나는 시연 사진을 작업 파일로 만들고, 다른 하나는 이미 저장된 파일을 읽어 로봇에 좌표를 보내도록 설계했습니다.
 
+[![TaskTailor · 작업 만들기와 저장된 작업 실행하기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **작업 생성 경로** · `TaskTailor`가 시연 사진에서 물체를 분리하고 사진 사이에서 같은 물체를 찾습니다. 가장 크게 이동한 물체와 놓인 위치를 집기·놓기 단계로 저장하고 `/done`을 보내는 구조입니다.
 2. **저장 파일 선택** · `VisionNode`도 `/task_name`을 직접 받아 해당 작업의 JSON과 참조 영상을 읽습니다. 이 노드가 읽을 파일은 미리 준비해야 합니다. 현재 생성 코드에는 목록 처리 오류가 있습니다.
 3. **좌표 전달** · 팔에 관측 자세를 요청한 뒤 `/camera_ready`를 기다립니다. 준비 신호가 도착하면 현재 단계의 물체를 찾고 집기·놓기 좌표를 `/vision`으로 보냅니다. 전체 자동 실행은 검증되지 않았습니다.
 
-[![SooMAC · ROS 1 작업 선택과 카메라 관측 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
