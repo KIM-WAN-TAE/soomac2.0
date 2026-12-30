@@ -28,14 +28,19 @@ ZEUS 로봇이 블록을 본 뒤 목표 위치까지 팔을 옮기고 손가락�
 
 초기 ZEUS 제어기는 한 클라이언트가 블록과 목적지를 고른 뒤 팔과 그리퍼에 서로 다른 방식으로 명령합니다.
 
+[![ZEUS · 블록을 옮길 때 팔과 그리퍼의 역할](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **대상 결정** · 클라이언트가 `/zeus/array/block_pose`에서 블록 자세를, `/zeus/array/drop_point`에서 목적지를 받습니다. 현재 관절각과 팔 위치를 함께 읽어 다음 이동 목표를 고릅니다.
 2. **팔 이동** · 좌표계와 위치·방향 여섯 값을 `/zeus_exec` 서비스로 보냅니다. 서버가 로봇 상태를 읽고 하위 제어기용 문자열을 `/zeus/string/binary_command`에 발행합니다.
 3. **파지와 해제** · 손가락 동작과 목표 각도는 `gripper_command`와 `target_angle` 토픽으로 따로 보냅니다. 팔이 도착해도 블록이 잡히지 않는다면 두 토픽을 각각 확인해야 합니다.
 
-[![ZEUS · 초기 제어기와 서비스 연동 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
