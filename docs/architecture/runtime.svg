@@ -1,87 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
-<title id="title">Disambiguating the tool axis</title><desc id="desc">A rotated rectangle shows the long axis but leaves two possible directions. The detector first compares widths at opposite ends. A close match brings thickness and taper into the decision. Depth then locates the midpoint in 3D.</desc>
-<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
-<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<g id="key">
-<rect x="237" y="23" width="22" height="16" rx="8" fill="#728399"/>
-<text x="293.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
-<rect x="358" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
-<text x="426.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
-<path d="M502 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
-<text x="563.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check</text>
-<rect x="633" y="23" width="22" height="16" rx="8" fill="#238270"/>
-<text x="696.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
-</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
-<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
-<path d="M432 292 L432 300 Q432 312 420 312 L277 312 Q265 312 265 324 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="432" cy="292" r="3.7" fill="#425c75"/>
-<path d="M528 292 L528 300 Q528 312 540 312 L683 312 Q695 312 695 324 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="528" cy="292" r="3.7" fill="#425c75"/>
-<path d="M265 432 L265 468 Q265 480 277 480 L420 480 Q432 480 432 492 L432 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="432" r="3.7" fill="#425c75"/>
-<path d="M695 432 L695 468 Q695 480 683 480 L540 480 Q528 480 528 492 L528 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="432" r="3.7" fill="#425c75"/>
-<path d="M480 572 L480 594 Q480 606 468 606 L277 606 Q265 606 265 618 L265 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="572" r="3.7" fill="#425c75"/>
-<path d="M265 712 L265 748 Q265 760 277 760 L420 760 Q432 760 432 772 L432 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="712" r="3.7" fill="#425c75"/>
-<path d="M695 712 L695 748 Q695 760 683 760 L540 760 Q528 760 528 772 L528 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="712" r="3.7" fill="#425c75"/>
-<text x="544" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">mask points</text>
-<text x="265" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">end A</text>
-<text x="695" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">end B</text>
-<text x="265" y="458" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">shape A</text>
-<text x="695" y="458" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">shape B</text>
-<text x="372" y="596" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">handle · tip</text>
-<text x="265" y="738" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">midpoint · roll</text>
-<text x="695" y="738" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">recover 3D location</text>
-<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="260" y="80" width="440" height="72" rx="36"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">ZEUS · Which end of the tool is the handle?</title><desc id="desc">Fit a rotated rectangle to the tool outline · Compare width, thickness and taper at both ends · Standard tool · Favor the wider end, then compare shape · Vernier caliper · Choose the narrower end in caliper mode · Orient the axis from handle to tip · Compute wrist roll and smooth it across frames · Publish the center and wrist angle · Combine the center from calibrated depth (m) with the roll angle (°)</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="566" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="82" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="67.0" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="66">ZEUS</text>
+<text x="127" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="760">Which end of the tool is the handle?</text>
+<rect x="95.0" y="84" width="730.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(112.0 112.16) scale(1.32)" d="M15 3A6 6 0 0 0 10 11L3 18Q1 22 6 21L13 14A6 6 0 0 0 21 8L17 11L13 7L16 3Z" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(610.0 92)">
+<rect x="8" y="8" width="181" height="56" rx="6" fill="none" stroke="#788ba3" stroke-dasharray="5 4" stroke-width="1.5"/>
+<g transform=""><path d="M99 37Q140 12 181 29L148 36L111 41Z" fill="#496782"/><path d="M108 36Q70 36 51 22L20 19" fill="none" stroke="#1169b4" stroke-width="10" stroke-linecap="round"/></g>
+<g transform="translate(0 72) scale(1 -1)"><path d="M99 37Q140 12 181 29L148 36L111 41Z" fill="#496782"/><path d="M108 36Q70 36 51 22L20 19" fill="none" stroke="#1169b4" stroke-width="10" stroke-linecap="round"/></g>
+<circle cx="111" cy="36" r="8" fill="#152f49"/><circle cx="111" cy="36" r="3" fill="white"/>
+<path d="M18 36H187" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 6"/>
 </g>
-<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Tool mask</text>
-<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Fit a rotated rectangle to the outline</text>
-<g id="node-B" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="252" y="220" width="456" height="72" rx="9"/>
-</g>
-<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">Project along the long axis</text>
-<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">Sample a narrow region at each end</text>
-<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="360" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="394" font-size="21" font-weight="700" fill="#123f77">First end</text>
-<text x="265" y="418" font-size="17.5" font-weight="400" fill="#123f77">Width, radius and taper</text>
-<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="511" y="360" width="368" height="72" rx="9"/>
-</g>
-<text x="695" y="394" font-size="21" font-weight="700" fill="#123f77">Opposite end</text>
-<text x="695" y="418" font-size="17.5" font-weight="400" fill="#123f77">Width, radius and taper</text>
-<g id="node-E" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
-<path d="M275 500 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
-</g>
-<text x="480" y="534" font-size="21" font-weight="700" fill="#7a4505">choose_handle_tip</text>
-<text x="480" y="558" font-size="17.5" font-weight="400" fill="#7a4505">Compare widths, then resolve close scores</text>
-<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="640" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="674" font-size="21" font-weight="700" fill="#123f77">Handle-to-tip direction</text>
-<text x="265" y="698" font-size="17.5" font-weight="400" fill="#123f77">Smooth the roll angle</text>
-<g id="node-G" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="519" y="640" width="352" height="72" rx="36"/>
-</g>
-<text x="695" y="674" font-size="21" font-weight="700" fill="#2b435e">Aligned depth</text>
-<text x="695" y="698" font-size="17.5" font-weight="400" fill="#2b435e">Median depth and camera calibration</text>
-<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="260" y="780" width="440" height="72" rx="36"/>
-</g>
-<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">/info/array/target_obj_array</text>
-<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">3D midpoint (m) · roll (°)</text>
-</g></svg>
+<text x="158.0" y="121" font-size="22.8" fill="#182e45" text-anchor="start" font-weight="700" data-max="435.0">Fit a rotated rectangle to the tool outline</text>
+<text x="158.0" y="150" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="435.0">Compare width, thickness and taper at both ends</text>
+<rect x="30.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(47.0 234.16) scale(1.32)" d="M3 7H21M17 3L21 7L17 11M21 17H3M7 13L3 17L7 21" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">Standard tool</text>
+<text x="93.0" y="272" font-size="18.0" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Favor the wider end, then compare shape</text>
+<rect x="476.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(493.0 234.16) scale(1.32)" d="M2 16L16 2L22 8L8 22ZM6 12L9 15M10 8L13 11M14 4L17 7" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">Vernier caliper</text>
+<text x="539.0" y="272" font-size="18.2" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Choose the narrower end in caliper mode</text>
+<path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="328" width="730.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(112.0 356.16) scale(1.32)" d="M7 6A2.5 2.5 0 1 1 2 6A2.5 2.5 0 1 1 7 6H17A3 3 0 1 1 17 12H7A3 3 0 1 0 7 18H22M18 14L22 18L18 22" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="365" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="650.0">Orient the axis from handle to tip</text>
+<text x="158.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Compute wrist roll and smooth it across frames</text>
+<path d="M237.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="450" width="730.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(112.0 478.16) scale(1.32)" d="M21 12A9 9 0 1 1 12 3M8 11L12 15L22 4" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="650.0">Publish the center and wrist angle</text>
+<text x="158.0" y="516" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Combine the center from calibrated depth (m) with the roll angle (°)</text>
+<path d="M460.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+</svg>

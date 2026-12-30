@@ -28,15 +28,20 @@
 
 블록은 윗면에 수직으로 접근해야 하고 공구는 손잡이와 날을 구별해야 합니다. 두 인식 노드는 같은 종류의 컬러·깊이 영상을 각기 다른 파지 정보로 바꿉니다.
 
+[![ZEUS · RGB-D · 블록의 윗면과 공구의 손잡이를 찾는 법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **대상 선택** · 블록 요청은 `/zeus/string/block_order`, 공구 요청은 `/info/string/obj_name`으로 받습니다. 해당 노드가 영상에서 대상 영역을 분리한 뒤 같은 위치의 깊이를 읽습니다.
 2. **블록 경로** · 영역 안의 점을 3차원으로 복원하고 이상점을 제거합니다. RANSAC으로 윗면을 찾고 평면의 수직 방향과 면 위의 주축으로 좌표계를 만듭니다. 평면을 지지하는 점이 50개 미만이면 자세를 내보내지 않습니다.
 3. **공구 경로** · 회전 사각형의 긴 축 양끝을 비교해 손잡이 방향을 정합니다. 깊이의 중앙값과 카메라 보정값으로 공구 중심을 3차원으로 바꾸고 손목 회전각을 계산합니다.
 4. **결과 전달** · 블록은 `/zeus/array/block_pose`에 위치와 축을, 공구는 `/info/array/target_obj_array`에 중심 좌표(m)와 회전각(도)을 보냅니다. 팔의 이동 경로는 후속 제어기가 계산합니다.
 
-[![ZEUS · 블록과 공구의 파지 자세 추정 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -76,10 +81,10 @@ flowchart TB
 
 긴 축만 보면 두 끝의 방향이 모호합니다. 일반 공구는 폭 차이가 크면 넓은 쪽을 손잡이로 보고, 비슷하면 두께와 뾰족함까지 비교합니다. 버니어 캘리퍼스 전용 모드는 반대로 좁은 쪽을 선택합니다.
 
-[![공구를 180도 돌려도 손잡이를 찾는 방법](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ZEUS · 공구의 긴 축에서 손잡이 방향 구하기](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

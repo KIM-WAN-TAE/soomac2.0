@@ -26,15 +26,20 @@ After detecting an object, the robot still needs a wrist orientation. A block ca
 
 A block needs an approach axis perpendicular to its top. A tool needs a handle direction. Two independent detectors turn aligned color and depth images into different grasp descriptions.
 
+[![ZEUS · RGB-D · Finding a block face or a tool handle](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Select the object** · Block requests arrive on `/zeus/string/block_order` and tool requests on `/info/string/obj_name`. The selected node isolates the object and samples aligned depth.
 2. **Block path** · Reconstruct 3D points and remove outliers. RANSAC fits the top plane. Its normal and in-plane principal axes define the grasp frame. Reject fits with fewer than 50 inliers.
 3. **Tool path** · Compare both ends of an oriented box to resolve the handle direction. Use median depth and camera calibration to reconstruct the 3D midpoint and compute wrist roll.
 4. **Send the result** · Publish the block frame on `/zeus/array/block_pose`, or the tool midpoint in meters and roll in degrees on `/info/array/target_obj_array`. The downstream controller plans the motion.
 
-[![Block frames and tool orientation from RGB-D](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -74,10 +79,10 @@ flowchart TB
 
 The long axis alone has two possible directions. For ordinary tools, a clear width difference favors the wider end. Close widths trigger a comparison of thickness and taper. The caliper-specific mode selects the narrower end instead.
 
-[![Disambiguating the tool axis](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ZEUS · Which end of the tool is the handle?](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
