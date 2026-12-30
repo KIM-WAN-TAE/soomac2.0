@@ -24,9 +24,9 @@ After detecting an object, the robot still needs a wrist orientation. A block ca
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-A block needs an approach axis perpendicular to its top. A tool needs a handle direction. Two independent detectors turn aligned color and depth images into different grasp descriptions.
+Picking up a block from above requires its surface normal. A tool’s long axis leaves two possible orientations, so the detector **compares the width and shape of both ends** to identify the handle.
 
-[![ZEUS · RGB-D · Finding a block face or a tool handle](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS · RGB-D · Estimating block orientation and tool handles](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
@@ -79,7 +79,7 @@ flowchart TB
 
 The long axis alone has two possible directions. For ordinary tools, a clear width difference favors the wider end. Close widths trigger a comparison of thickness and taper. The caliper-specific mode selects the narrower end instead.
 
-[![ZEUS · Which end of the tool is the handle?](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ZEUS · Identifying the handle by comparing the two ends](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
 <summary>View detailed flow · Mermaid</summary>

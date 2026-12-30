@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-블록은 윗면에 수직으로 접근해야 하고 공구는 손잡이와 날을 구별해야 합니다. 두 인식 노드는 같은 종류의 컬러·깊이 영상을 각기 다른 파지 정보로 바꿉니다.
+블록을 위에서 집으려면 윗면의 수직 방향이 필요합니다. 공구는 긴 축만으로 양 끝을 구별할 수 없어 **끝의 폭과 모양을 비교**합니다. 두 경로는 같은 RGB-D 입력에서 서로 다른 파지 정보를 계산합니다.
 
-[![ZEUS · RGB-D · 블록의 윗면과 공구의 손잡이를 찾는 법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ZEUS · RGB-D · 블록의 표면 방향과 공구의 손잡이 추정](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
@@ -81,7 +81,7 @@ flowchart TB
 
 긴 축만 보면 두 끝의 방향이 모호합니다. 일반 공구는 폭 차이가 크면 넓은 쪽을 손잡이로 보고, 비슷하면 두께와 뾰족함까지 비교합니다. 버니어 캘리퍼스 전용 모드는 반대로 좁은 쪽을 선택합니다.
 
-[![ZEUS · 공구의 긴 축에서 손잡이 방향 구하기](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
+[![ZEUS · 공구 양 끝을 비교한 손잡이 판별](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
 <summary>세부 처리 흐름 보기 · Mermaid</summary>
