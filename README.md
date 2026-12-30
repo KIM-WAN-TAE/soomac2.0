@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-같은 작업 이름을 두 노드가 따로 받습니다. 하나는 시연 사진을 작업 파일로 만들고, 다른 하나는 이미 저장된 파일을 읽어 로봇에 좌표를 보내도록 설계했습니다.
+두 노드가 작업 이름을 각각 받기 때문에 실행 노드가 파일 생성 완료를 기다려 주지는 않습니다. **작업 JSON과 참조 사진을 미리 준비**해야 합니다. 현재 생성 경로에는 목록 처리 오류가 남아 있습니다.
 
-[![TaskTailor · 작업 만들기와 저장된 작업 실행하기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![TaskTailor · 시연에서 작업 생성과 저장된 작업 실행](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

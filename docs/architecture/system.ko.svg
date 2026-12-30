@@ -1,42 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="ko" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
-<title id="title">TaskTailor · 작업 만들기와 저장된 작업 실행하기</title><desc id="desc">작업 이름 선택 · /task_name을 두 노드가 각각 수신 · 시연 사진으로 작업 생성 · TaskTailor가 사진 간 물체를 연결 · 저장된 작업 읽기 · VisionNode가 JSON과 참조 사진 로드 · 물체 이동을 단계로 변환 · 집을 물체와 놓을 위치 추출 · 관측 자세로 이동 요청 · /camera_ready를 받은 뒤 물체 탐색 · 생성 경로에 알려진 오류 · 목록 처리 오류로 사전 준비 필요 · 작업 좌표 발행 · /vision으로 집기·놓기 좌표 전송</desc>
+<title id="title">TaskTailor · 시연에서 작업 생성과 저장된 작업 실행</title><desc id="desc">작업 이름을 두 노드에 전달 · /task_name으로 생성과 실행을 각자 시작 · 시연 사진으로 작업 생성 · TaskTailor가 사진 간 물체를 연결 · 저장된 작업 읽기 · VisionNode가 JSON과 참조 사진 로드 · 물체 이동을 단계로 변환 · 집을 물체와 놓을 위치 추출 · 관측 자세로 이동 요청 · /camera_ready를 받은 뒤 물체 탐색 · 생성 경로에 알려진 오류 · 작업 JSON과 참조 사진을 미리 준비 · 작업 좌표 발행 · /vision으로 집기·놓기 좌표 전송</desc>
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
-<rect x="0" y="0" width="920" height="566" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
-<rect x="26" y="23" width="131" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
-<text x="91.5" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="115">TaskTailor</text>
-<text x="176" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="711">작업 만들기와 저장된 작업 실행하기</text>
-<rect x="95.0" y="84" width="730.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<path transform="translate(112.0 112.16) scale(1.32)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="158.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="650.0">작업 이름 선택</text>
-<text x="158.0" y="150" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">/task_name을 두 노드가 각각 수신</text>
-<rect x="30.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<path transform="translate(47.0 234.16) scale(1.32)" d="M2 7H6L8 4H16L18 7H22V20H2Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="93.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">시연 사진으로 작업 생성</text>
-<text x="93.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">TaskTailor가 사진 간 물체를 연결</text>
-<rect x="476.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<path transform="translate(493.0 234.16) scale(1.32)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="539.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">저장된 작업 읽기</text>
-<text x="539.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">VisionNode가 JSON과 참조 사진 로드</text>
+<rect x="0" y="0" width="920" height="566" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="730">시연에서 작업 생성과 저장된 작업 실행</text>
+<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="103">TaskTailor</text>
+<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="73.0" y="84" width="774.0" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<text x="460.0" y="121" font-size="24" fill="#182e45" text-anchor="middle" font-weight="700" data-max="741.0">작업 이름을 두 노드에 전달</text>
+<text x="460.0" y="150" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="742.0">/task_name으로 생성과 실행을 각자 시작</text>
+<rect x="30.0" y="206" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<text x="237.0" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">시연 사진으로 작업 생성</text>
+<text x="237.0" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">TaskTailor가 사진 간 물체를 연결</text>
+<rect x="476.0" y="206" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<text x="683.0" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">저장된 작업 읽기</text>
+<text x="683.0" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">VisionNode가 JSON과 참조 사진 로드</text>
 <path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="328" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<path transform="translate(47.0 356.16) scale(1.32)" d="M7 6A2.5 2.5 0 1 1 2 6A2.5 2.5 0 1 1 7 6H17A3 3 0 1 1 17 12H7A3 3 0 1 0 7 18H22M18 14L22 18L18 22" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="93.0" y="365" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">물체 이동을 단계로 변환</text>
-<text x="93.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">집을 물체와 놓을 위치 추출</text>
-<rect x="476.0" y="328" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<path transform="translate(493.0 356.16) scale(1.32)" d="M2 7H6L8 4H16L18 7H22V20H2Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="539.0" y="365" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">관측 자세로 이동 요청</text>
-<text x="539.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">/camera_ready를 받은 뒤 물체 탐색</text>
+<rect x="30.0" y="328" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<text x="237.0" y="365" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">물체 이동을 단계로 변환</text>
+<text x="237.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">집을 물체와 놓을 위치 추출</text>
+<rect x="476.0" y="328" width="414.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<text x="683.0" y="365" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="381.0">관측 자세로 이동 요청</text>
+<text x="683.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">/camera_ready를 받은 뒤 물체 탐색</text>
 <path d="M237.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M683.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="450" width="414.0" height="88" rx="12" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
-<path transform="translate(47.0 478.16) scale(1.32)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16" fill="none" stroke="#995400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="93.0" y="487" font-size="24" fill="#754107" text-anchor="start" font-weight="700" data-max="334.0">생성 경로에 알려진 오류</text>
-<text x="93.0" y="516" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">목록 처리 오류로 사전 준비 필요</text>
-<rect x="476.0" y="450" width="414.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<path transform="translate(493.0 478.16) scale(1.32)" d="M21 12A9 9 0 1 1 12 3M8 11L12 15L22 4" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="539.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="334.0">작업 좌표 발행</text>
-<text x="539.0" y="516" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">/vision으로 집기·놓기 좌표 전송</text>
+<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
+<text x="237.0" y="487" font-size="24" fill="#754107" text-anchor="middle" font-weight="700" data-max="381.0">생성 경로에 알려진 오류</text>
+<text x="237.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">작업 JSON과 참조 사진을 미리 준비</text>
+<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<text x="683.0" y="487" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="381.0">작업 좌표 발행</text>
+<text x="683.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">/vision으로 집기·놓기 좌표 전송</text>
 <path d="M237.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M683.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 </svg>

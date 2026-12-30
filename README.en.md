@@ -24,9 +24,9 @@ This ROS 1 prototype explores how before-and-after images can describe a pick-an
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-Two nodes receive the same task name independently. One is intended to turn demonstration images into a task file. The other reads an existing file and supplies coordinates to the robot.
+Both nodes receive the task name independently. The execution node does not wait for file generation, so **prepare the task JSON and reference images in advance**. The generation path still has a list-handling error.
 
-[![TaskTailor · Preparing and running a task](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![TaskTailor · Task generation and playback from saved files](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
