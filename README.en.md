@@ -22,7 +22,14 @@ This robot retrieves a tool and returns it to its original storage slot. It keep
 
 ## System architecture
 
-**How does the robot know where to return a tool?** The controller saves the pickup pose in `return_goal_memory` before moving the tool. It can reuse that pose during return. The arm and gripper acknowledge their own commands, so the controller can tell which step has finished.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+The original pickup location determines where a tool goes back. The controller keeps that storage slot separate from the position where the user hands it back.
+
+1. **Select a task** · Read the tool and delivery or return mode from the language command. Measurements arrive separately. The detector receives a name on `/zeus/string/tool_info` and returns its pose on `/zeus/array/tool_pos`.
+2. **Remember the slot** · Convert camera coordinates to the robot frame using the current joints. At first pickup, `return_goal_memory()` associates the tool name with the storage slot nearest its y coordinate.
+3. **Deliver or return** · For delivery, pick up the detected tool and move toward the user. For return, locate it again but use the saved slot as the destination. Arm motion uses `/zeus_exec` and the gripper has its own topic.
+4. **Advance on replies** · Arm and gripper replies arrive on separate topics but update one shared waiting state. The sequence advances on acknowledgment and ends with `/task/done`.
 
 [![ZEUS tool selection and return](docs/architecture/system.svg)](docs/architecture/system.svg)
 

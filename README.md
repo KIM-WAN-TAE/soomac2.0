@@ -18,16 +18,25 @@
 
 **팀 구현과 역할** · 제가 맡은 공구 방향 추정이 팀의 전달·반납 로직에 연결되는 부분입니다. 보관 칸 좌표는 대회 작업대 기준입니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**How does the robot know where to return a tool?** The controller saves the pickup pose in `return_goal_memory` before moving the tool. It can reuse that pose during return. The arm and gripper acknowledge their own commands, so the controller can tell which step has finished.
+## 시스템 아키텍처
 
-[![ZEUS tool selection and return](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+공구를 건네줄 때 본 위치가 나중에 돌려놓을 목적지가 됩니다. 제어기는 반납할 때 사용자가 내민 위치와 처음 보관했던 칸을 따로 관리합니다.
+
+1. **작업 선택** · 언어 명령에서 공구와 전달·반납 모드를 읽습니다. 길이 측정값은 별도 입력입니다. 제어기가 `/zeus/string/tool_info`로 대상 이름을 보내면 인식기는 `/zeus/array/tool_pos`로 자세를 돌려줍니다.
+2. **보관 칸 기억** · 팔의 현재 관절각으로 카메라 좌표를 로봇 좌표로 바꿉니다. 처음 집을 때 `return_goal_memory()`가 물체의 y 좌표와 가장 가까운 보관 칸을 찾아 공구 이름에 연결합니다.
+3. **집기와 반납** · 전달할 때는 검출 위치에서 집어 사용자 쪽으로 이동합니다. 반납할 때는 공구를 새로 찾되 내려놓을 위치는 저장한 칸에서 가져옵니다. 팔 이동은 `/zeus_exec`, 그리퍼 동작은 별도 토픽을 사용합니다.
+4. **단계 완료** · 팔과 그리퍼의 응답은 서로 다른 토픽에서 같은 대기 상태를 갱신합니다. 응답을 받아 순서를 진행하고 마지막에 `/task/done`을 발행합니다.
+
+[![ZEUS 자유 미션 · 공구 요청부터 반납까지 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -70,15 +79,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Coordinator](src/zeus_controller/zeus_controller/zeus_control_main.py) | Intent, tool pose and robot state | Select a target and track arm and gripper acknowledgements independently. |
-| [Detector](src/zeus_vision/zeus_vision/tool_detect.py) | Requested tool and RGB-D | Return the estimate on `/zeus/array/tool_pos`. This namespace differs from the standalone vision branch. |
-| [Arm client](src/zeus_controller/zeus_controller/zeus_client.py) | Structured motion target | Call `/zeus_exec` and report the service result to the coordinator. |
+| [제어기](src/zeus_controller/zeus_controller/zeus_control_main.py) | 의도·공구 자세·로봇 상태 | 집을 때 공구별로 보관 칸을 저장합니다. |
+| [검출기](src/zeus_vision/zeus_vision/tool_detect.py) | 공구 이름과 영상 | 선택한 공구의 자세를 발행합니다. |
+| [팔 클라이언트](src/zeus_controller/zeus_controller/zeus_client.py) | 이동 목표 | 실행 서비스 호출 결과를 미션 노드에 돌려줍니다. |
 
-[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+[`zeus_control_main.py`](src/zeus_controller/zeus_controller/zeus_control_main.py) · [`tool_detect.py`](src/zeus_vision/zeus_vision/tool_detect.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py)
 
 </details>
 
