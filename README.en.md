@@ -22,7 +22,13 @@ Trace a ZEUS block pickup from detection to arm motion and gripper closure. Use 
 
 ## System architecture
 
-**Which commands go to the arm and which go to the gripper?** `ZeusClientNode` reads the detected block, its destination and the current arm state. Follow the right branch for motion through `/zeus_exec`. The other two branches send gripper commands and target angles.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+In this early ZEUS controller a single client chooses a block and destination, then dispatches arm and gripper commands through different interfaces.
+
+1. **Choose the target** · The client receives a block pose on `/zeus/array/block_pose` and destination on `/zeus/array/drop_point`. Current joints and arm position help determine the next target.
+2. **Move the arm** · Pass a coordinate frame and six pose values to `/zeus_exec`. The server reads robot feedback and publishes the low-level motion string on `/zeus/string/binary_command`.
+3. **Grasp and release** · Finger commands and desired angles travel on separate `gripper_command` and `target_angle` topics. If the arm arrives without grasping the block, inspect both streams independently.
 
 [![ZEUS client and executor](docs/architecture/system.svg)](docs/architecture/system.svg)
 

@@ -18,16 +18,24 @@ ZEUS 로봇이 블록을 본 뒤 목표 위치까지 팔을 옮기고 손가락�
 
 **팀 구현과 역할** · 팀의 초기 클라이언트가 인식과 실행을 함께 조율하는 방식입니다. 이후 공통 미션 브랜치에서 작업 순서 관리를 분리했습니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Which commands go to the arm and which go to the gripper?** `ZeusClientNode` reads the detected block, its destination and the current arm state. Follow the right branch for motion through `/zeus_exec`. The other two branches send gripper commands and target angles.
+## 시스템 아키텍처
 
-[![ZEUS client and executor](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+초기 ZEUS 제어기는 한 클라이언트가 블록과 목적지를 고른 뒤 팔과 그리퍼에 서로 다른 방식으로 명령합니다.
+
+1. **대상 결정** · 클라이언트가 `/zeus/array/block_pose`에서 블록 자세를, `/zeus/array/drop_point`에서 목적지를 받습니다. 현재 관절각과 팔 위치를 함께 읽어 다음 이동 목표를 고릅니다.
+2. **팔 이동** · 좌표계와 위치·방향 여섯 값을 `/zeus_exec` 서비스로 보냅니다. 서버가 로봇 상태를 읽고 하위 제어기용 문자열을 `/zeus/string/binary_command`에 발행합니다.
+3. **파지와 해제** · 손가락 동작과 목표 각도는 `gripper_command`와 `target_angle` 토픽으로 따로 보냅니다. 팔이 도착해도 블록이 잡히지 않는다면 두 토픽을 각각 확인해야 합니다.
+
+[![ZEUS · 초기 제어기와 서비스 연동 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -58,15 +66,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Client](src/zeus_controller/zeus_controller/zeus_client.py) | `/zeus/array/block_pose` and `/zeus/array/drop_point` | Track perception and arm state while dispatching the task. |
-| [Server](src/zeus_controller/zeus_controller/zeus_server.py) | ZeusExecutor request | Use joint and Cartesian feedback when handling motion commands. |
-| [Vision](src/zeus_vision/zeus_vision/) | Camera data | Compare the available block detection variants before choosing an entry point. |
+| [클라이언트](src/zeus_controller/zeus_controller/zeus_client.py) | 블록 자세와 목적지 | 팔 상태를 읽으며 다음 이동을 선택합니다. |
+| [서버](src/zeus_controller/zeus_controller/zeus_server.py) | 이동 요청 | 현재 관절각과 위치를 읽어 하위 제어기 명령을 만듭니다. |
+| [인식 모듈](src/zeus_vision/zeus_vision/) | 카메라 영상 | 블록 검출 구현별로 출력 형식을 확인합니다. |
 
-[`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py)
+[`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py) · [`zeus_vision/`](src/zeus_vision/zeus_vision/) · [`ZeusExecutor.srv`](src/zeus_interfaces/srv/ZeusExecutor.srv)
 
 </details>
 
