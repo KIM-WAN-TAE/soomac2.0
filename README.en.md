@@ -24,9 +24,9 @@ Trace a ZEUS block pickup from detection to arm motion and gripper closure. Use 
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-In this early ZEUS controller a single client chooses a block and destination, then dispatches arm and gripper commands through different interfaces.
+A service carries the arm pose, while separate topics carry the gripper action and target angle. **If the arm arrives but the grasp fails**, those two gripper inputs can be checked independently.
 
-[![ZEUS · Moving a block with the arm and gripper](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ZEUS · Separate commands for arm and gripper motion](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>

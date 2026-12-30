@@ -26,9 +26,9 @@ ZEUS 로봇이 블록을 본 뒤 목표 위치까지 팔을 옮기고 손가락�
 
 **한국어** · [English](README.en.md#system-architecture)
 
-초기 ZEUS 제어기는 한 클라이언트가 블록과 목적지를 고른 뒤 팔과 그리퍼에 서로 다른 방식으로 명령합니다.
+팔은 위치와 방향을 서비스로 받고, 그리퍼는 열고 닫는 동작과 목표 각도를 별도 토픽으로 받습니다. **팔이 도착해도 블록을 놓친다면** 그리퍼의 두 입력을 각각 확인할 수 있습니다.
 
-[![ZEUS · 블록을 옮길 때 팔과 그리퍼의 역할](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ZEUS · 팔 이동과 그리퍼 제어의 분리](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
