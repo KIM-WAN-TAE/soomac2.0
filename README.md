@@ -18,16 +18,25 @@
 
 **팀 구현과 역할** · 블록 자세 추정을 맡아 팀 제어기와 연동했습니다. 팀은 5분 동안 41개 중 24개를 집어 8팀 중 2위를 기록했습니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**What triggers the next block movement?** The mission requests a block and combines its pose with the drop location. The arm client calls `/zeus_exec` and reports the result on `/zeus/string/service_done`. Follow the dashed return path to see when the mission can advance.
+## 시스템 아키텍처
 
-[![ZEUS block selection and arm execution](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+블록을 어디서 집고 어디에 놓을지는 미션 노드가 정합니다. 실제 팔 이동은 별도 서비스가 맡고, 이동 결과가 돌아와야 다음 단계가 시작됩니다.
+
+1. **블록 요청** · `/zeus/string/block_order`로 인식할 대상을 요청합니다. 검출된 블록 자세와 내려놓을 지점은 서로 다른 토픽에서 받아 따로 저장합니다.
+2. **좌표 변환** · 카메라가 팔과 함께 움직이므로 관절각으로 카메라의 현재 자세를 구합니다. 화면에서 찾은 블록을 로봇 기준으로 옮겨 접근·집기·배치 목표를 정합니다.
+3. **명령 실행** · 미션 노드가 팔 목표를 클라이언트에 보내면 클라이언트는 `/zeus_exec`를 호출합니다. 서버가 하위 이동 명령을 발행하고, 그리퍼는 별도 토픽으로 열고 닫습니다.
+4. **순서 제어** · `/zeus/string/service_done`으로 이동 결과를 받습니다. 성공하면 다음 동작을 요청합니다. 놓을 위치가 아직 도착하지 않았다면 대기 뒤 `/zeus/string/drop_done`으로 `again`을 보내 좌표를 다시 요청합니다.
+
+[![ZEUS 공통 미션 · 블록 파지와 적재 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -61,15 +70,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Mission](src/zeus_controller/zeus_controller/zeus_main_control.py) | Block pose and arm state | Issue separate arm and gripper requests. Inspect the active phase when a pose arrives. |
-| [Client](src/zeus_controller/zeus_controller/zeus_client.py) | ZeusMainCommand | Translate the topic request into a ZeusExecutor call and relay completion. |
-| [Server](src/zeus_controller/zeus_controller/zeus_server.py) | Execution request and robot state | Publish the low-level command on `/zeus/string/binary_command`. |
+| [미션 노드](src/zeus_controller/zeus_controller/zeus_main_control.py) | 블록 자세와 팔 상태 | 현재 단계에 맞춰 팔과 그리퍼 동작을 선택합니다. |
+| [클라이언트](src/zeus_controller/zeus_controller/zeus_client.py) | 미션 명령 | 서비스 요청으로 변환하고 결과를 중계합니다. |
+| [서버](src/zeus_controller/zeus_controller/zeus_server.py) | 실행 요청과 로봇 상태 | 하위 이동 명령을 발행합니다. |
 
-[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py)
+[`zeus_main_control.py`](src/zeus_controller/zeus_controller/zeus_main_control.py) · [`zeus_client.py`](src/zeus_controller/zeus_controller/zeus_client.py) · [`zeus_server.py`](src/zeus_controller/zeus_controller/zeus_server.py) · [`dh_module.py`](src/zeus_controller/zeus_controller/dh_module.py)
 
 </details>
 

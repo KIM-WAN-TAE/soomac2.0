@@ -22,7 +22,14 @@ This competition task sorts blocks by color. It converts a camera observation in
 
 ## System architecture
 
-**What triggers the next block movement?** The mission requests a block and combines its pose with the drop location. The arm client calls `/zeus_exec` and reports the result on `/zeus/string/service_done`. Follow the dashed return path to see when the mission can advance.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+The mission node decides where to pick up and place each block. A separate service moves the arm, and its result determines when the sequence can advance.
+
+1. **Request a block** · Send the requested target on `/zeus/string/block_order`. Store the detected block pose and drop point separately as they arrive on distinct topics.
+2. **Transform coordinates** · The camera moves with the arm. Use joint angles to reconstruct its pose, transform the block into the robot frame and choose approach, pickup and placement targets.
+3. **Execute the step** · The mission sends the arm target to a client that calls `/zeus_exec`. The server publishes the low-level motion command. A separate topic opens and closes the gripper.
+4. **Advance the sequence** · Motion results return on `/zeus/string/service_done`. Success advances to the next action. If the drop location is still missing after the wait, the controller sends `again` on `/zeus/string/drop_done` to request it again.
 
 [![ZEUS block selection and arm execution](docs/architecture/system.svg)](docs/architecture/system.svg)
 
