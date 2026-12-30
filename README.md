@@ -18,16 +18,24 @@
 
 **팀 구현과 역할** · 팀의 초기 제어 구조입니다. 빠른 실행은 요청 형식을 확인합니다. 모의 노드로 피드백을 시험하는 방법은 그 아래에 있습니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**How does a camera target move the arm and wrist?** The coordinator converts the detected position into the robot’s frame. The client sends one pose request to the executor, which publishes separate arm and wrist targets. The dashed line signals when the next move can start.
+## 시스템 아키텍처
 
-[![DongSoo pose requests and motor commands](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+카메라에서 찾은 공구의 위치가 하나의 서비스 요청이 되고, 서버에서 팔과 손목에 필요한 모터 명령으로 나뉩니다.
+
+1. **목표 계산** · 제어기가 검출된 위치·회전각과 카메라 변환 행렬을 읽습니다. 현재 관절 위치를 반영해 로봇 기준 목표를 만들고 `/command/array/pose`로 보냅니다.
+2. **이동 요청** · 클라이언트가 위치, 바라볼 방향, 이동 시간, 손목 각도를 묶어 `dongsoo_executor`를 호출합니다. 서버는 목표 자세에 맞는 관절각과 중간 지점을 계산합니다.
+3. **모터별 실행** · 팔은 `/motor/command_position`, 손목은 `/motor/command_dxl5_position`으로 목표를 받습니다. `/info/string/movement_done`이 제어기에 돌아와야 다음 이동으로 넘어갑니다.
+
+[![DongSoo · 자세 명령과 모터 실행 분리 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -58,15 +66,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Coordinator](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_command_centor.py) | Target array and camera transform | Request a pose while listening for motion completion. |
-| [Client](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_client.py) | Pose, orientation and duration | Forward structured requests to the executor. |
-| [Server](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) | Gripper transform and joint feedback | Route arm and wrist commands separately and publish completion. |
+| [제어기](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_command_centor.py) | 목표 배열과 변환 행렬 | 팔의 좌표계에서 이동할 자세를 정합니다. |
+| [클라이언트](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_client.py) | 자세·시간·손목 각도 | 실행 서비스에 하나의 요청을 보냅니다. |
+| [서버](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) | 그리퍼 변환과 관절 피드백 | 팔과 손목 명령을 나누고 이동 완료를 알립니다. |
 
-[`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
+[`dongsoo_command_centor.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_command_centor.py) · [`dongsoo_client.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_client.py) · [`dongsoo_server.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/dongsoo_server.py) · [`DongSooExecutor.srv`](src/dongsoo_interfaces/srv/DongSooExecutor.srv) · [`motor_dummy.py`](src/dongsoo_py_pkg/dongsoo_py_pkg/motor_dummy.py)
 
 </details>
 

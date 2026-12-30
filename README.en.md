@@ -22,7 +22,13 @@ Use this ROS 2 branch to trace how one target becomes arm and wrist commands. A 
 
 ## System architecture
 
-**How does a camera target move the arm and wrist?** The coordinator converts the detected position into the robot’s frame. The client sends one pose request to the executor, which publishes separate arm and wrist targets. The dashed line signals when the next move can start.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+A tool location from the camera becomes one service request. The server splits it into separate arm and wrist motor commands.
+
+1. **Compute the target** · Combine the detected position and roll with the camera transform and joint feedback. Publish the target in robot coordinates on `/command/array/pose`.
+2. **Request motion** · The client passes position, viewing direction, duration and wrist angle to `dongsoo_executor`. The server solves for joint angles and interpolates intermediate targets.
+3. **Drive the motors** · The arm receives `/motor/command_position` and the wrist receives `/motor/command_dxl5_position`. The coordinator waits for `/info/string/movement_done` before advancing.
 
 [![DongSoo pose requests and motor commands](docs/architecture/system.svg)](docs/architecture/system.svg)
 
