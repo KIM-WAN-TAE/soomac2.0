@@ -26,14 +26,19 @@ Use this ROS 2 branch to trace how one target becomes arm and wrist commands. A 
 
 A tool location from the camera becomes one service request. The server splits it into separate arm and wrist motor commands.
 
+[![Dongsoo · From camera coordinates to motor targets](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Compute the target** · Combine the detected position and roll with the camera transform and joint feedback. Publish the target in robot coordinates on `/command/array/pose`.
 2. **Request motion** · The client passes position, viewing direction, duration and wrist angle to `dongsoo_executor`. The server solves for joint angles and interpolates intermediate targets.
 3. **Drive the motors** · The arm receives `/motor/command_position` and the wrist receives `/motor/command_dxl5_position`. The coordinator waits for `/info/string/movement_done` before advancing.
 
-[![DongSoo pose requests and motor commands](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB

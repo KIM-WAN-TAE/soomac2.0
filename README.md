@@ -28,14 +28,19 @@
 
 카메라에서 찾은 공구의 위치가 하나의 서비스 요청이 되고, 서버에서 팔과 손목에 필요한 모터 명령으로 나뉩니다.
 
+[![Dongsoo · 카메라 좌표에서 팔과 손목 명령까지](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **목표 계산** · 제어기가 검출된 위치·회전각과 카메라 변환 행렬을 읽습니다. 현재 관절 위치를 반영해 로봇 기준 목표를 만들고 `/command/array/pose`로 보냅니다.
 2. **이동 요청** · 클라이언트가 위치, 바라볼 방향, 이동 시간, 손목 각도를 묶어 `dongsoo_executor`를 호출합니다. 서버는 목표 자세에 맞는 관절각과 중간 지점을 계산합니다.
 3. **모터별 실행** · 팔은 `/motor/command_position`, 손목은 `/motor/command_dxl5_position`으로 목표를 받습니다. `/info/string/movement_done`이 제어기에 돌아와야 다음 이동으로 넘어갑니다.
 
-[![DongSoo · 자세 명령과 모터 실행 분리 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
